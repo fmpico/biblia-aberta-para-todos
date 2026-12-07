@@ -70,3 +70,109 @@ function proximoDoDia(p,k){
   const caps=diasDoPlano(p)[diaDoCap(p,k)],i=caps.indexOf(k);
   return caps.slice(i+1).find(x=>!plano.lidos.has(x))||caps.slice(0,i).find(x=>!plano.lidos.has(x))||null;
 }
+
+// ---- Telas (chamadas pelo roteador de js/biblia.js) --------------------------------------
+const fmt1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const mediaPorDia=p=>fmt1(Math.round(totalDoPlano(p)/p.dias*10)/10);
+// Lista de capítulos de um dia, com o estado de cada um no plano (marca e texto, não só cor)
+function listaDoDia(p,d){
+  const em=plano&&plano.id==p.id;
+  return`<ul class="dia-caps">${diasDoPlano(p)[d].map(k=>{const ok=em&&plano.lidos.has(k);
+    return`<li><a href="#${k}" class="${ok?'ok':''}">${ok?'<span aria-hidden="true">✓ </span>':''}${esc(nomeCap(k))}${ok?'<span class="oculto"> (lido)</span>':''}</a></li>`}).join('')}</ul>`;
+}
+// Destino do botão principal: primeiro capítulo não lido do dia atual
+const primeiroNaoLido=(p,d)=>diasDoPlano(p)[d].find(k=>!plano.lidos.has(k));
+let diaRecemConcluido=null; // índice do dia que o leitor acabou de concluir pelo leitor (mensagem no plano)
+
+// #planos — os três planos; o plano em andamento aparece primeiro
+function telaPlanos(){
+  const ids=Object.keys(PLANOS).sort((a,b)=>(plano&&b==plano.id)-(plano&&a==plano.id));
+  view.innerHTML=`<h1 class="t-livros">Planos de leitura</h1>
+  <p class="sub-planos">Escolha um plano e leia um pouco por dia. O site mostra a leitura de cada dia e guarda o que você já leu.</p>
+  <div class="planos">${ids.map(id=>{const p=PLANOS[id],em=plano&&plano.id==id;
+    return`<section class="plano-card${em?' em':''}"><h2>${esc(p.t)}</h2><p>${esc(p.frase)}</p>
+    <p class="small">${p.dias} dias · cerca de ${mediaPorDia(p)} capítulos por dia</p>
+    ${em?`<p class="small"><b>Em andamento:</b> ${porcentagem(p)} concluído</p><a class="btn main" href="#plano-${id}">Ver o plano</a>`
+      :`<button class="btn main" type="button" data-comecar="${id}">Começar este plano</button>`}</section>`}).join('')}</div>
+  <div id="confirmacao"></div>`;
+  view.querySelectorAll('[data-comecar]').forEach(b=>b.onclick=()=>pedirComeco(b.dataset.comecar,b));
+}
+function comecarPlano(id){plano={id,inicio:hojeISO(),lidos:new Set()};diaRecemConcluido=null;gravarPlano();location.hash='plano-'+id}
+// Começar com outro plano em andamento pede confirmação (FR-013); sem plano, um toque (FR-003)
+function pedirComeco(id,origem){
+  if(!plano)return comecarPlano(id);
+  confirmar(`Começar ${PLANOS[id].t}? Você vai deixar ${planoAtual().t}.`,'Sim, começar',()=>comecarPlano(id),origem);
+}
+
+// #plano-<id> — sem estar em andamento, apresenta o plano; em andamento, mostra o dia atual
+function telaPlano(p){
+  const crumb=`<div class="crumb"><a href="#planos">← Planos de leitura</a></div>`;
+  if(!plano||plano.id!=p.id){
+    view.innerHTML=`${crumb}<h1 class="bt">${esc(p.t)}</h1><p>${esc(p.frase)}</p>
+    <p class="small">${p.dias} dias · cerca de ${mediaPorDia(p)} capítulos por dia</p>
+    <p><button class="btn main" type="button" id="comecar">Começar este plano</button></p>
+    <h2 class="t-sec">Dia 1</h2>${listaDoDia(p,0)}<div id="confirmacao"></div>`;
+    const b=document.getElementById('comecar');b.onclick=()=>pedirComeco(p.id,b);return;
+  }
+  const d=diaAtual(p),fim=d>=p.dias;
+  const msgDia=diaRecemConcluido!==null&&diaRecemConcluido==d-1&&!fim
+    ?`<p class="ok-dia" role="status">Leitura do dia ${d} concluída!</p>`:'';
+  view.innerHTML=`${crumb}<h1 class="bt">${esc(p.t)}</h1>
+  ${fim?`<p class="ok-dia" role="status">Você concluiu ${esc(p.t)}! Que tal escolher outro plano?</p>
+    <p><a class="btn main" href="#planos">Ver os planos</a></p>`
+  :`<p class="plano-dia">Dia ${d+1} de ${p.dias}</p>${msgDia}
+    <h2 class="t-sec">Leitura de hoje</h2>${listaDoDia(p,d)}
+    <p><a class="btn main" href="#${primeiroNaoLido(p,d)}">${msgDia?'Ler o dia '+(d+1):'Ler a leitura de hoje'}</a></p>`}
+  <div id="confirmacao"></div>`;
+}
+
+// #plano-<id>-dia-<n> — os capítulos de um dia, passado ou futuro
+function telaDia(p,d){
+  const em=plano&&plano.id==p.id,feito=em&&diaConcluido(p,d),prox=d+1<p.dias;
+  view.innerHTML=`<div class="crumb"><a href="#planos">← Planos de leitura</a><a href="#plano-${p.id}">${esc(p.t)}</a></div>
+  <h1 class="bt">Dia ${d+1} de ${p.dias}</h1>
+  ${feito?`<p class="ok-dia" role="status">Leitura do dia concluída!</p>`:''}
+  ${listaDoDia(p,d)}
+  <p class="pager">${d>0?`<a class="btn" href="#plano-${p.id}-dia-${d}">← Dia ${d}</a>`:''}${prox?`<a class="btn${feito?' main':''}" href="#plano-${p.id}-dia-${d+2}">${feito?'Ler o dia '+(d+2):'Dia '+(d+2)+' →'}</a>`:''}</p>`;
+}
+
+// Roteador: #planos, #plano-<id>, #plano-<id>-dia-<n> (contracts/interface.md C1)
+function rotaPlano(h){
+  const m=h.match(/^plano-(.+?)(?:-dia-(\d+))?$/),p=m&&Object.hasOwn(PLANOS,m[1])?PLANOS[m[1]]:null;
+  if(!p)return telaPlanos();
+  const n=m[2]&&+m[2];
+  if(n>=1&&n<=p.dias)telaDia(p,n-1);else telaPlano(p);
+}
+function tituloPlano(h){
+  if(h=='planos')return'Planos de leitura';
+  const m=h.match(/^plano-(.+?)(?:-dia-(\d+))?$/),p=m&&Object.hasOwn(PLANOS,m[1])?PLANOS[m[1]]:null;
+  if(!p)return h.startsWith('plano-')?'Planos de leitura':null;
+  return m[2]&&+m[2]>=1&&+m[2]<=p.dias?p.t+', dia '+(+m[2]):p.t;
+}
+
+// ---- Leitor: botão seguindo o plano e link para o próximo do dia (FR-006, FR-010) ------------
+// Devolve null quando o capítulo não é do plano em andamento.
+function capituloNoPlano(k){const p=planoAtual();return p&&diaDoCap(p,k)!==undefined?p:null}
+function alternarNoPlano(p,k){
+  const d=diaDoCap(p,k);
+  if(plano.lidos.has(k)){plano.lidos.delete(k);done.delete(k)}
+  else{plano.lidos.add(k);done.add(k);if(diaConcluido(p,d))diaRecemConcluido=d}
+  gravarPlano();save();
+}
+function linkDoPlano(p,k){
+  const d=diaDoCap(p,k),prox=proximoDoDia(p,k);
+  return`<p class="p-plano">${prox?`<a class="btn" href="#${prox}">Próximo do dia ${d+1}: ${esc(nomeCap(prox))}</a>`
+    :`<a class="btn" href="#plano-${p.id}">Voltar ao plano</a>`}</p>`;
+}
+
+// ---- Confirmação na própria página (research.md D10) ------------------------------------
+function confirmar(texto,sim,acao,origem){
+  const box=document.getElementById('confirmacao');if(!box)return;
+  box.innerHTML=`<div class="confirma" role="alertdialog" aria-modal="false" aria-labelledby="confTxt" tabindex="-1">
+  <p id="confTxt">${esc(texto)}</p><p class="acoes"><button class="btn main" type="button" id="confSim">${esc(sim)}</button><button class="btn" type="button" id="confNao">Cancelar</button></p></div>`;
+  const fechar=()=>{box.innerHTML='';if(origem&&origem.isConnected)origem.focus()};
+  document.getElementById('confSim').onclick=()=>{box.innerHTML='';acao()};
+  document.getElementById('confNao').onclick=fechar;
+  box.querySelector('.confirma').onkeydown=e=>{if(e.key=='Escape')fechar()};
+  document.getElementById('confSim').focus();
+}

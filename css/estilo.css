@@ -120,3 +120,23 @@ footer{border-top:1px solid var(--line)}
 /* Sugestão da pesquisa ("Você quis dizer…?") */
 .sug{display:inline-flex;align-items:center;margin:10px 0 4px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:16px}
 .sug:hover{background:var(--card)}
+
+/* ---- Planos de leitura (feature 003) ---- */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sub-planos{max-width:40em;margin:-10px 0 20px;color:var(--soft)}
+.planos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.plano-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.plano-card.em{border-color:var(--gold)}
+.plano-card h2{font-size:28px}
+.plano-card p{margin:0}
+.plano-card .btn{margin-top:auto}
+.plano-dia{font:700 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:6px 0 0;color:var(--gold-txt)}
+.ok-dia{background:var(--card);border-left:4px solid var(--done);padding:10px 14px;border-radius:8px;font-weight:600}
+.dia-caps{list-style:none;padding:0;margin:12px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.dia-caps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.dia-caps a:hover{border-color:var(--gold)}
+.dia-caps a.ok{background:var(--done);border-color:var(--done);color:var(--bg)}
+.p-plano{margin:14px 0 0}
+.p-plano .btn{white-space:normal}
+.confirma{margin-top:18px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:14px 16px;max-width:36em}
+.confirma p{margin:0 0 10px}.confirma .acoes{margin:0}
