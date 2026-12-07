@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://biblia-aberta-para-todos.vercel.app/sitemap.xml
+Sitemap: https://www.bibliaparatodos.casa/sitemap.xml

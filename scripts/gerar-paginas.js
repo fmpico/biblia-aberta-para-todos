@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Endereço de produção: o único lugar do projeto com o domínio (sem barra final).
-const DOMINIO = 'https://biblia-aberta-para-todos.vercel.app';
+const DOMINIO = 'https://www.bibliaparatodos.casa';
 
 const RAIZ = path.resolve(__dirname, '..');
 const lerArq = f => fs.readFileSync(path.join(RAIZ, f), 'utf8').replace(/\r\n/g, '\n');

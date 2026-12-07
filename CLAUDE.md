@@ -17,7 +17,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 | Tradução | **Biblica® Open Nova Bíblia Viva (ONBV)**  A ONBV tem linguagem atual e licença aberta (CC BY-SA 4.0). |
 | Nome | **Bíblia Aberta para Todos** 
 | Mapas | Atlas de Shepherd (1923, domínio público) e mapas desenhados em SVG para o site | 
-| Hospedagem | **Vercel**, como site estático | Não precisa de servidor, banco de dados nem build. |
+| Hospedagem | **Vercel**, como site estático, em `www.bibliaparatodos.casa` | Não precisa de servidor, banco de dados nem build. |
 
 ---
 
@@ -341,7 +341,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 
 1. ~~**Aplicar a revisão de copy** da seção 5~~ — feito na feature `001-revisao-copy` (capa, botões, pesquisa, rodapé, títulos dos passos, ordem dos mapas e cabeçalhos de segurança).
 2. ~~**SEO e compartilhamento**~~ — feito na feature `002-seo-compartilhamento` (título da aba, Open Graph com imagem, `robots.txt`, `sitemap.xml`, páginas `/ler/<livro>/<cap>/` e botão Compartilhar). Falta só enviar o sitemap ao Google Search Console, com a conta do responsável.
-3. **Domínio próprio** na Vercel e, se quiser, Vercel Web Analytics.
+3. ~~**Domínio próprio**~~ — feito: o site está em `https://www.bibliaparatodos.casa` (`bibliaparatodos.casa` redireciona para o `www`). Falta, se quiser, a Vercel Web Analytics.
 4. **Novas rotas:** Elias e Eliseu, os reinos divididos de Israel e Judá, o exílio e o retorno, e as sete igrejas do Apocalipse. Os mapas de base `reino`, `mundo` e `mediterraneo` já servem para elas.
 5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
 6. **Busca por palavra** em todo o texto. Exigiria um índice e carregar cerca de 5 MB, então vale avaliar com cuidado.
