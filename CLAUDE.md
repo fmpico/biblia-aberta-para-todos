@@ -80,7 +80,8 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 ├── data/                 66 arquivos <livro>.json com o texto bíblico (CC BY-SA 4.0)
 ├── mapas/                7 mapas de Shepherd (.jpg) e as miniaturas (-mini.jpg)
 └── scripts/
-    └── usfm2json.py      Conversor do texto (USFM do eBible.org) para data/*.json
+    ├── usfm2json.py      Conversor do texto (USFM do eBible.org) para data/*.json
+    └── verificar.js      Verificação automática (node scripts/verificar.js), não publicada
 ```
 
 ### 3.3 Rotas da página (`location.hash`)
@@ -130,7 +131,8 @@ Todos os dados ficam em `js/mapas-dados.js`.
   - `lab`: rótulos `[texto, lon, lat, tamanho]`. Texto em MAIÚSCULAS vira nome de região; o resto vira nome de água, em itálico.
 - **`CUSTOM`** guarda desenhos livres em pixels. Hoje só a planta de Jerusalém usa.
 - **`ROUTES`** guarda as rotas e mapas com passos. Cada rota tem estes campos:
-  - `t`, `intro` e `legend`: título, introdução e legenda.
+  - `t`, `intro` e `legend`: título, introdução e legenda. A introdução começa pela história; avisos de incerteza vão na `legend`. Nas rotas com `path`, a legenda mostra também a chave de marcadores (local provável, incerto, percurso).
+  - Título do passo (2º item de cada `S`): conta o acontecimento e não repete o nome do lugar (exceto na planta de Jerusalém).
   - `base`: o mapa de fundo.
   - `books`: livros relacionados. A rota aparece na página de cada um.
   - `zoom`: quanto ampliar em cada passo, em múltiplos do mapa inteiro.
@@ -143,6 +145,7 @@ Todos os dados ficam em `js/mapas-dados.js`.
   - `A` e `AP` (opcionais): cor e polígono de áreas, como as tribos e o reino. Um passo cujo id existe em `AP` destaca aquela área.
   - `C` (opcional): cidades e montes de apoio, no formato `[nome, lon, lat, 'm' se for monte]`.
 - **`ATLAS`** guarda os mapas de Shepherd sem passos.
+- **`GRUPOS`** ordena a página de mapas e os mapas de cada livro na ordem da história: Patriarcas, Êxodo e conquista, Reino, Jesus, Igreja. O atlas vem sempre por último. **Toda rota nova precisa entrar em um grupo**, senão não aparece na lista (o script de verificação acusa).
 - **Rótulos:** o visualizador esconde os nomes que se sobrepõem. O nome do passo atual tem prioridade, e os outros reaparecem ao ampliar.
 
 **Para criar uma rota nova num mapa já desenhado:**
@@ -168,6 +171,16 @@ python3 -m http.server 8000
 
 Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia o `fetch` dos arquivos em `data/`.
 
+Antes de cada commit, rode a verificação automática (Node 18+, sem instalar nada):
+
+```bash
+node scripts/verificar.js
+```
+
+Ela confere títulos dos passos, grupos dos mapas, versículos dos passos, textos antigos, estilos inline e o `vercel.json`. O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+
+O `python3 -m http.server` não aplica os cabeçalhos do `vercel.json`; a política de segurança (CSP) só vale na Vercel. Por isso, confira o console na prévia da Vercel antes de juntar na `main`.
+
 ### 3.7 Deploy na Vercel
 
 1. Crie um repositório no GitHub com esta pasta na raiz.
@@ -176,6 +189,8 @@ Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia 
 4. Clique em **Deploy**. Cada `git push` publica uma versão nova.
 
 Pela linha de comando, a alternativa é `npx vercel` (prévia) e `npx vercel --prod` (produção).
+
+O `vercel.json` também envia cabeçalhos de segurança em todas as respostas: CSP que só permite o próprio site e o Google Fonts (sem scripts nem estilos inline), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` e `X-Frame-Options`. Consequência prática: **não use `style="…"`, `<style>`, `onclick="…"` nem `<script>` inline**; use classes em `css/estilo.css` e `element.style` via JavaScript quando o valor for dinâmico.
 
 O `vercel.json` guarda o texto em cache por 1 dia (e o revalida em segundo plano) e os mapas por 7 dias. Se você mudar uma imagem em `mapas/`, troque o nome do arquivo para que os leitores vejam a versão nova.
 
@@ -295,7 +310,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 
 ## 6. Próximos passos (em ordem de prioridade)
 
-1. **Aplicar a revisão de copy** da seção 5: capa, botões, títulos dos passos e ordem dos mapas.
+1. ~~**Aplicar a revisão de copy** da seção 5~~ — feito na feature `001-revisao-copy` (capa, botões, pesquisa, rodapé, títulos dos passos, ordem dos mapas e cabeçalhos de segurança).
 2. **SEO e compartilhamento:**
    - Atualizar `document.title` a cada rota (por exemplo "João 3 · Bíblia Aberta para Todos").
    - Acrescentar tags Open Graph e uma imagem de compartilhamento.

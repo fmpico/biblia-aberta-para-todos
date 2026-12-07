@@ -164,8 +164,8 @@ qualquer tela com a CSP ativa
 
 **Purpose**: documentação, validação final e publicação
 
-- [ ] T044 [P] Atualizar `CLAUDE.md`: seção 3.5 com `GRUPOS` (como incluir uma rota nova num grupo) e o novo comportamento de `legend`; seção 3.6 com `node scripts/verificar.js`; seção 3.7 com os cabeçalhos de segurança; seção 6 marcando o item 1 como feito
-- [ ] T045 Rodar `node scripts/verificar.js` com todas as regras `ok` em < 10 s (SC-010) e percorrer quickstart.md seção 2 inteira (itens 1 a 18, incluindo teclado, contraste e links diretos) em computador e 360 px, temas claro e escuro, console sem erros (SC-001 a SC-009, constituição Princípio V); revisar os textos sem tabela na spec (erro de capítulo, parabéns, rótulos) contra o guia de voz (FR-020); commit
+- [X] T044 [P] Atualizar `CLAUDE.md`: seção 3.5 com `GRUPOS` (como incluir uma rota nova num grupo) e o novo comportamento de `legend`; seção 3.6 com `node scripts/verificar.js`; seção 3.7 com os cabeçalhos de segurança; seção 6 marcando o item 1 como feito
+- [X] T045 Rodar `node scripts/verificar.js` com todas as regras `ok` em < 10 s (SC-010) e percorrer quickstart.md seção 2 inteira (itens 1 a 18, incluindo teclado, contraste e links diretos) em computador e 360 px, temas claro e escuro, console sem erros (SC-001 a SC-009, constituição Princípio V); revisar os textos sem tabela na spec (erro de capítulo, parabéns, rótulos) contra o guia de voz (FR-020); commit
 - [ ] T046 Publicar no GitHub (exige login do responsável): criar o repositório, enviar a `master` local como `main` e enviar a branch `001-revisao-copy`
 - [ ] T047 Importar o repositório na Vercel (exige login do responsável; Framework "Other", sem build, saída na raiz) e obter a URL da prévia da branch `001-revisao-copy`
 - [ ] T048 Conferir a prévia conforme quickstart.md seção 3: cabeçalhos com `curl -sI` na página inicial, em `data/joao.json` e em `mapas/palestina-mini.jpg` (SC-011) e itens 1, 3, 12 e 13 no navegador sem bloqueios da CSP (FR-027)
