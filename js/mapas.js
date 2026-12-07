@@ -131,7 +131,11 @@ function atlasView(id){
   view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#mapas">Todos os mapas</a></div>
   <h1 class="bt">${esc(A.t)}</h1><p class="lead">${esc(A.d)} Arraste para mover e use a roda do mouse, os botões ou dois dedos para ampliar. Os nomes estão em inglês, como no atlas original.</p>
   <div class="mapwrap one">${mapShell}</div>
+  <section class="atlas-itens" aria-labelledby="atlas-o-que"><h2 id="atlas-o-que">O que aparece neste mapa</h2><p>${esc(A.desc)}</p>
+   <ul>${A.itens.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></section>
   <p class="small cred">Mapa: ${esc(B.cr)}</p><p class="small">Livros relacionados: ${related(A.books)}</p>`;
-  curViewer=viewer(view.querySelector('.mv'),A.base,null);
+  // A imagem fica escondida (desenho em .mz); a caixa diz o que o mapa mostra (feature 006, research R8)
+  const box=view.querySelector('.mv');box.setAttribute('role','img');box.setAttribute('aria-label',`${A.t}: ${A.desc}`);
+  curViewer=viewer(box,A.base,null);
 }
 

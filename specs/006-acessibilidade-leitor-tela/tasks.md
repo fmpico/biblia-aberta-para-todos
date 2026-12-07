@@ -102,10 +102,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: listar títulos e regiões em cada tela; abrir um atlas e ouvir a descrição.
 
-- [ ] T022 [US4] Ler as 7 imagens de `mapas/` e escrever, em `js/mapas-dados.js`, `desc` e `itens` de cada mapa do `ATLAS` (data-model.md `Mapa do atlas.desc`, `Mapa do atlas.itens`; research R8)
-- [ ] T023 [US4] Em `js/mapas.js`, `atlasView`: imagem escondida do leitor de tela, caixa com `role="img"` e nome "<título>: <desc>", e o bloco visível "O que aparece neste mapa" com `desc` e a lista; estilo do bloco em `css/estilo.css`
-- [ ] T024 [US4] Conferir por script no navegador, em todas as telas do quickstart.md seção 2: um só `h1` visível, níveis sem salto, regiões, nomes, foco no `h1` ao navegar, `aria-current` na navegação; corrigir o que aparecer (em `js/biblia.js`, `js/planos.js`, `js/mapas.js`)
-- [ ] T025 [US4] Conferir quickstart.md seção 5 (movimento reduzido, zoom de 200%) e o contraste dos itens novos nos dois temas; medir a altura de todos os elementos clicáveis fora do texto corrido (trilha "← Todos os livros", lista de passos, livros do filtro da busca, referência dos resultados e outros) e levar a 44 px em `css/estilo.css` os que ficarem abaixo (FR-015); `node scripts/verificar.js` com "Tudo certo"; commit da fase
+- [X] T022 [US4] Ler as 7 imagens de `mapas/` e escrever, em `js/mapas-dados.js`, `desc` e `itens` de cada mapa do `ATLAS` (data-model.md `Mapa do atlas.desc`, `Mapa do atlas.itens`; research R8)
+- [X] T023 [US4] Em `js/mapas.js`, `atlasView`: imagem escondida do leitor de tela, caixa com `role="img"` e nome "<título>: <desc>", e o bloco visível "O que aparece neste mapa" com `desc` e a lista; estilo do bloco em `css/estilo.css`
+- [X] T024 [US4] Conferir por script no navegador, em todas as telas do quickstart.md seção 2: um só `h1` visível, níveis sem salto, regiões, nomes, foco no `h1` ao navegar, `aria-current` na navegação; corrigir o que aparecer (em `js/biblia.js`, `js/planos.js`, `js/mapas.js`)
+- [X] T025 [US4] Conferir quickstart.md seção 5 (movimento reduzido, zoom de 200%) e o contraste dos itens novos nos dois temas; medir a altura de todos os elementos clicáveis fora do texto corrido (trilha "← Todos os livros", lista de passos, livros do filtro da busca, referência dos resultados e outros) e levar a 44 px em `css/estilo.css` os que ficarem abaixo (FR-015); `node scripts/verificar.js` com "Tudo certo"; commit da fase
 
 **Checkpoint**: todas as histórias completas.
 

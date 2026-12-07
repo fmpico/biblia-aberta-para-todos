@@ -15,7 +15,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--ind);color:#f3f1ea;position:sticky;top:0;z-index:5}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
-.logo{font:700 26px/1 "Cormorant Garamond",serif;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
+.logo{font:700 26px/1 "Cormorant Garamond",serif;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto;min-height:44px}
 .logo b{color:var(--gold)}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}nav a:hover,nav a[aria-current]{background:#ffffff1f}
 form.search{display:flex;flex:1 1 320px;max-width:460px}
@@ -43,7 +43,7 @@ main{min-height:60vh}
 .books span{display:block;font-size:13px;color:var(--soft)}
 .meter{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--done)}
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;margin-bottom:18px}
-.crumb a{text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.crumb a{text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .crumb a:hover{border-color:var(--gold)}
 .bt{font-size:clamp(40px,6vw,52px)}
 .chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:18px 0}
@@ -88,7 +88,7 @@ a.fn{text-decoration:none}
 .vref{display:inline-block;margin-top:6px;font-size:14px;color:var(--gold-txt);font-weight:600;text-decoration:none}
 .nav2{display:flex;gap:8px;align-items:center;justify-content:space-between}.nav2 .btn{padding:8px 12px;white-space:nowrap}.nav2 .small{white-space:nowrap}
 .slist{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:260px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
-.slist button{width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:40px;font-size:15px}
+.slist button{width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:44px;font-size:15px}
 .slist button b{display:inline-block;width:1.8em;color:var(--gold-txt)}.slist button:hover{background:var(--bg)}.slist button[aria-current]{background:var(--bg);outline:1px solid var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:6px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:50%}.lg.ok{background:#b3261e;border:2px solid #fff;box-shadow:0 0 0 1px #b3261e}.lg.unk{background:#fff;border:2px dashed #b3261e}.lg.ln{width:22px;height:3px;border-radius:2px;background:light-dark(#b3261e,#e5534b)}
@@ -168,7 +168,7 @@ mark{background:light-dark(#f6dd8c,#6b5214);color:var(--ink);border-radius:3px;p
 .bres{list-style:none;padding:0;margin:0 0 18px;max-width:46em}
 .bres li{padding:12px 0;border-bottom:1px solid var(--line)}
 .bres .v{margin:4px 0 0}
-.bref{font-weight:600;color:var(--gold-txt);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.bref{font-weight:600;color:var(--gold-txt);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .bref:hover{text-decoration:underline}
 .bmais:empty{display:none}
 .bdica{max-width:46em;margin-top:18px}
@@ -179,7 +179,7 @@ mark{background:light-dark(#f6dd8c,#6b5214);color:var(--ink);border-radius:3px;p
 .bpor{margin:0 0 16px}
 .bpor summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gold-txt)}
 .bfil{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
-.blivros .bfil{min-height:40px;padding:6px 12px;font-size:14px}
+.blivros .bfil{min-height:44px;padding:6px 12px;font-size:14px}
 .bfil:hover:not(:disabled){border-color:var(--gold)}
 .bfil[aria-pressed=true]{background:light-dark(#1d2547,#e0b45a);border-color:light-dark(#1d2547,#e0b45a);color:light-dark(#f3f1ea,#1b1e2e)}
 .bfil[aria-pressed=true] .bn{color:light-dark(#e0b45a,#1b1e2e)}
@@ -202,3 +202,7 @@ main:focus{outline:none}
 .rota-texto p{margin:0 0 6px}
 .rota-texto .vermapa{min-height:44px}
 .stepcard:focus{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+.atlas-itens{margin-top:18px;max-width:46em}
+.atlas-itens h2{font-size:26px;margin:0 0 6px}
+.atlas-itens ul{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0;margin:10px 0 0;list-style:none}
+.atlas-itens li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;background:var(--card)}
