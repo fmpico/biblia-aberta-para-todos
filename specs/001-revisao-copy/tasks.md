@@ -169,7 +169,7 @@ qualquer tela com a CSP ativa
 - [X] T046 Publicar no GitHub (exige login do responsável): criar o repositório, enviar a `master` local como `main` e enviar a branch `001-revisao-copy`
 - [X] T047 Importar o repositório na Vercel (exige login do responsável; Framework "Other", sem build, saída na raiz) e obter a URL da prévia da branch `001-revisao-copy`
 - [X] T048 Conferir a prévia conforme quickstart.md seção 3: cabeçalhos com `curl -sI` na página inicial, em `data/joao.json` e em `mapas/palestina-mini.jpg` (SC-011) e itens 1, 3, 12 e 13 no navegador sem bloqueios da CSP (FR-027)
-- [ ] T049 Juntar `001-revisao-copy` na `main` (pull request ou merge, com aprovação do responsável)
+- [X] T049 Juntar `001-revisao-copy` na `main` (pull request ou merge, com aprovação do responsável)
 
 ---
 
