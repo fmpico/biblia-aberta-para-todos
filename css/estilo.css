@@ -194,3 +194,11 @@ main:focus{outline:none}
 .volta{border:0;background:none;padding:2px 4px;margin:0;color:var(--gold-txt);font-size:14px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .volta:hover{text-decoration-thickness:2px}
 .notes li:focus{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.rota-texto{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--card)}
+.rota-texto summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.rota-texto ol{padding-left:0;list-style:none;margin:8px 0}
+.rota-texto li{border-top:1px solid var(--line);padding:12px 0}
+.rota-texto h3{font:600 18px Literata,serif;margin:0 0 4px}
+.rota-texto p{margin:0 0 6px}
+.rota-texto .vermapa{min-height:44px}
+.stepcard:focus{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}

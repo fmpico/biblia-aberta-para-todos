@@ -85,12 +85,12 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: abrir "Viagem a Roma" e "As 12 tribos"; percorrer os passos ouvindo o anúncio; abrir a rota em texto e usar "Ver no mapa".
 
-- [ ] T016 [US3] Em `js/mapas.js`, desenho: caixa do mapa com `role="group"`, nome "Mapa: <resumo>" (data-model.md `Resumo do desenho`) e descrição "Use as setas para mudar de passo, ou a rota em texto abaixo do mapa."; SVG desenhado, imagem de base e camada de marcadores com `aria-hidden="true"`; marcadores sem `role="button"` (research R7)
-- [ ] T017 [US3] Em `js/mapas.js`, passo: o cartão deixa de ser `aria-live`; `show(i)` chama `anunciar` com o texto de data-model.md `Anúncio do passo`; o botão atual da lista com `aria-current="step"`; anúncio só quando o passo muda por ação do leitor (não ao abrir a rota, quando o foco vai ao título)
-- [ ] T018 [US3] Em `js/mapas.js`, bloco `details.rota-texto` "Ver a rota em texto" abaixo da legenda: legenda em palavras e lista de passos (data-model.md `Versão em texto da rota`), cada um com "Ver no mapa" que chama `show(i)`, leva o foco ao cartão do passo (`tabindex="-1"`) e anuncia (contracts/interface.md, "Mapas")
-- [ ] T019 [US3] Em `js/mapas.js`, miniaturas dos cartões da página de mapas com `aria-hidden="true"` (desenho e imagem)
-- [ ] T020 [P] [US3] Em `css/estilo.css`, o bloco da rota em texto (lista legível em 360 px, "Ver no mapa" com 44 px, contraste AA nos dois temas)
-- [ ] T021 [US3] Conferir quickstart.md seção 3.6 em uma rota com percurso, uma com áreas (tribos) e Jerusalém, em 360 e 1280 px, claro e escuro; confirmar que o desenho para quem enxerga não mudou (comparar com capturas de antes); commit da fase
+- [X] T016 [US3] Em `js/mapas.js`, desenho: caixa do mapa com `role="group"`, nome "Mapa: <resumo>" (data-model.md `Resumo do desenho`) e descrição "Use as setas para mudar de passo, ou a rota em texto abaixo do mapa."; SVG desenhado, imagem de base e camada de marcadores com `aria-hidden="true"`; marcadores sem `role="button"` (research R7)
+- [X] T017 [US3] Em `js/mapas.js`, passo: o cartão deixa de ser `aria-live`; `show(i)` chama `anunciar` com o texto de data-model.md `Anúncio do passo`; o botão atual da lista com `aria-current="step"`; anúncio só quando o passo muda por ação do leitor (não ao abrir a rota, quando o foco vai ao título)
+- [X] T018 [US3] Em `js/mapas.js`, bloco `details.rota-texto` "Ver a rota em texto" abaixo da legenda: legenda em palavras e lista de passos (data-model.md `Versão em texto da rota`), cada um com "Ver no mapa" que chama `show(i)`, leva o foco ao cartão do passo (`tabindex="-1"`) e anuncia (contracts/interface.md, "Mapas")
+- [X] T019 [US3] Em `js/mapas.js`, miniaturas dos cartões da página de mapas com `aria-hidden="true"` (desenho e imagem)
+- [X] T020 [P] [US3] Em `css/estilo.css`, o bloco da rota em texto (lista legível em 360 px, "Ver no mapa" com 44 px, contraste AA nos dois temas)
+- [X] T021 [US3] Conferir quickstart.md seção 3.6 em uma rota com percurso, uma com áreas (tribos) e Jerusalém, em 360 e 1280 px, claro e escuro; confirmar que o desenho para quem enxerga não mudou (comparar com capturas de antes); commit da fase
 
 **Checkpoint**: as três histórias P1 completas.
 

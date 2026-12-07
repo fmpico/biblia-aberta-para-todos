@@ -3,7 +3,7 @@
 
 function mapCard(m){
   const B=BASES[m.base];
-  const pic=B.svg?`<div class="mini">${drawnSVG(B.svg)}</div>`:`<div class="mini"><img src="mapas/${m.base}-mini.jpg" alt="" loading="lazy"></div>`;
+  const pic=B.svg?`<div class="mini" aria-hidden="true">${drawnSVG(B.svg)}</div>`:`<div class="mini" aria-hidden="true"><img src="mapas/${m.base}-mini.jpg" alt="" loading="lazy"></div>`;
   return`<a class="map" href="#${m.id}">${pic}<span class="tag">${m.rota?'Passo a passo':'Atlas histórico'}</span><h3>${esc(m.t)}</h3></a>`;
 }
 function maps(){view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">Mapas bíblicos</h1>
@@ -39,10 +39,24 @@ function viewer(box,baseId,onScale){
   const ro=new ResizeObserver(()=>fit());ro.observe(box);
   return{fit,fly,min:()=>min,stop:()=>ro.disconnect()};
 }
-const mapShell=`<div class="mv"><div class="mz"><svg class="ov" xmlns="http://www.w3.org/2000/svg"></svg></div>
+const mapShell=`<div class="mv"><div class="mz" aria-hidden="true"><svg class="ov" xmlns="http://www.w3.org/2000/svg"></svg></div>
  <div class="zc"><button data-z="in" aria-label="Ampliar">+</button><button data-z="out" aria-label="Reduzir">−</button><button data-z="fit" aria-label="Mostrar o mapa inteiro">⤢</button></div></div>`;
 let curViewer=null;
 const refName=r=>`${BY[r[0]].name} ${r[1]}:${r[2]}${r[3]>r[2]?'-'+r[3]:''}`;
+// Acessibilidade dos mapas (feature 006): resumo do desenho, anúncio do passo e rota em texto
+function resumoRota(R){const lugares=new Set(R.S.map(s=>s[0]).filter(k=>R.P[k][0])).size,areas=R.AP?Object.keys(R.AP).length:0;
+  return`Mapa da rota “${R.t}”, com ${R.S.length} passos e ${lugares} lugares marcados${areas?` e ${areas} áreas coloridas`:''}`}
+const anuncioPasso=(R,i)=>{const s=R.S[i],p=R.P[s[0]];return`Passo ${i+1} de ${R.S.length}: ${p[0]}${p[3]?'':', localização incerta'}. ${s[1]}. ${s[2]}`};
+function rotaEmTexto(R){
+  const leg=[];
+  if(R.path.length)leg.push('Marcador cheio: local provável. Marcador vazado: local incerto. Linha contínua: o caminho já feito, na ordem do relato; linha tracejada: o caminho que falta.');
+  (R.extra||[]).forEach(e=>leg.push(`Linha pontilhada azul: ${e.nome}.`));
+  if(R.AP)leg.push('Cada área colorida é destacada no passo que fala dela.');
+  if(R.legend)leg.push(R.legend);
+  return`<details class="rota-texto"><summary>Ver a rota em texto</summary>${leg.map(t=>`<p class="small">${esc(t)}</p>`).join('')}
+  <ol>${R.S.map((s,i)=>{const p=R.P[s[0]],r=s[3];return`<li><h3>Passo ${i+1}: ${esc(p[0])}${p[3]?'':' <span class="small">(localização incerta)</span>'}</h3>
+    <p><b>${esc(s[1])}.</b> ${esc(s[2])}</p><p class="small">Versículo: <a href="#${r[0]}-${r[1]}.${r[2]}">${esc(refName(r))}</a></p>
+    <button class="btn vermapa" type="button" data-ver="${i}" aria-label="Ver no mapa o passo ${i+1}, ${esc(p[0])}">Ver no mapa</button></li>`}).join('')}</ol></details>`}
 const related=bs=>bs.map(id=>`<a href="#${id}">${esc(BY[id].name)}</a>`).join(', ');
 
 function routeView(id){
@@ -50,11 +64,12 @@ function routeView(id){
   view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#mapas">Todos os mapas</a></div>
   <h1 class="bt">${esc(R.t)}</h1><p class="lead">${esc(R.intro)}</p>
   <div class="mapwrap">${mapShell}
-   <aside class="steps"><div class="stepcard" id="sc" aria-live="polite"></div>
+   <aside class="steps"><div class="stepcard" id="sc" tabindex="-1"></div>
     <div class="nav2"><button class="btn" id="pv">← Anterior</button><span id="pc" class="small"></span><button class="btn main" id="nx">Próximo →</button></div>
     <ol class="slist" id="sl">${R.S.map((s,i)=>`<li><button data-i="${i}"><b>${i+1}</b> ${esc(R.P[s[0]][0])}</button></li>`).join('')}</ol>
    </aside></div>
   <div class="legend small">${R.path.length?`<span><i class="lg ok"></i>Local provável</span><span><i class="lg unk"></i>Local incerto</span><span><i class="lg ln"></i>Percurso na ordem do relato</span>${(R.extra||[]).map(e=>`<span><i class="lg ex"></i>${esc(e.nome)}</span>`).join('')}`:''}${R.legend?`<span class="lg-txt">${esc(R.legend)}</span>`:''}</div>
+  ${rotaEmTexto(R)}
   <p class="small cred">Mapa: ${esc(B.cr)} Nomes e percursos em português acrescentados para este site.</p>
   <p class="small">Livros relacionados: ${related(R.books)}</p>`;
   const box=view.querySelector('.mv'),ov=box.querySelector('.ov');
@@ -76,12 +91,12 @@ function routeView(id){
     if(!R.AP)used.forEach(k=>{const p=R.P[k],r=8*K;boxes.push([p[1]-r,p[2]-r,p[1]+r,p[2]+r])});
     const out=order.map(k=>{const p=R.P[k],on=R.S[cur][0]==k,i=R.S.findIndex(s=>s[0]==k),fs=(on?17:14)*K,w=.56*fs*p[0].length,x=p[1],y=p[2];
       if(R.AP&&R.AP[k]){const fz=(on?17:13)*K,ww=.56*fz*p[0].length,bx=[x-ww/2,y-fz*.7,x+ww/2,y+fz*.5];const show=on||!hit(bx);if(show)boxes.push(bx);
-        return`<g class="pt tl ${on?'on':''}" data-i="${i}" transform="translate(${x},${y})" role="button" aria-label="${esc(p[0])}">${show?`<text class="lb" text-anchor="middle" y="${f(5)}" font-size="${f(on?17:13)}" stroke-width="${f(4)}">${esc(p[0])}</text>`:''}</g>`}
+        return`<g class="pt tl ${on?'on':''}" data-i="${i}" transform="translate(${x},${y})">${show?`<text class="lb" text-anchor="middle" y="${f(5)}" font-size="${f(on?17:13)}" stroke-width="${f(4)}">${esc(p[0])}</text>`:''}</g>`}
       const R1=[x+12*K,y-fs*.75,x+12*K+w,y+fs*.4],L1=[x-12*K-w,y-fs*.75,x-12*K,y+fs*.4];
       let side=p[4]=='l'?'l':'r',lab=true;const first=side=='l'?L1:R1,second=side=='l'?R1:L1;
       if(!hit(first))boxes.push(first);else if(!on&&!hit(second)){side=side=='l'?'r':'l';boxes.push(second)}else if(on)boxes.push(first);else lab=false;
       const tx=side=='l'?`x="${f(-12)}" text-anchor="end"`:`x="${f(12)}"`;
-      return`<g class="pt ${p[3]?'':'unk'} ${on?'on':''}" data-i="${i}" transform="translate(${x},${y})" role="button" aria-label="${esc(p[0])}"><circle class="hit" r="${f(18)}"/><circle class="dot" r="${f(on?10:7)}" stroke-width="${f(2.5)}" ${p[3]?'':`stroke-dasharray="${f(3)} ${f(2)}"`}/>${lab?`<text class="lb" ${tx} y="${f(5)}" font-size="${f(on?17:14)}" stroke-width="${f(4)}">${esc(p[0])}</text>`:''}</g>`});
+      return`<g class="pt ${p[3]?'':'unk'} ${on?'on':''}" data-i="${i}" transform="translate(${x},${y})"><circle class="hit" r="${f(18)}"/><circle class="dot" r="${f(on?10:7)}" stroke-width="${f(2.5)}" ${p[3]?'':`stroke-dasharray="${f(3)} ${f(2)}"`}/>${lab?`<text class="lb" ${tx} y="${f(5)}" font-size="${f(on?17:14)}" stroke-width="${f(4)}">${esc(p[0])}</text>`:''}</g>`});
     // cidades e montes: rótulos menores, só onde há espaço
     const cs=(R.C||[]).map(([n,x,y,t])=>{const fz=11.5*K,w=.55*fz*n.length,r=4*K;
       const Rb=[x+7*K,y-fz*.75,x+7*K+w,y+fz*.4],Lb=[x-7*K-w,y-fz*.75,x-7*K,y+fz*.4];let tx='';
@@ -89,9 +104,10 @@ function routeView(id){
       const mk=t=='m'?`<path d="M${f(-5)},${f(4)} L0,${f(-5)} L${f(5)},${f(4)}Z" class="mt"/>`:`<circle r="${f(3.5)}" class="cd" stroke-width="${f(1.2)}"/>`;
       return`<g class="ct" transform="translate(${x},${y})">${mk}${tx?`<text ${tx} y="${f(4)}" font-size="${f(11.5)}" stroke-width="${f(3)}" font-style="${t=='m'?'italic':'normal'}">${esc(n)}</text>`:''}</g>`}).join('');
     return cs+out.slice(1).join('')+out[0]};
-  const show=async i=>{cur=(i+R.S.length)%R.S.length;const s=R.S[cur],p=R.P[s[0]],r=s[3];draw();
+  const show=async(i,falar=true)=>{cur=(i+R.S.length)%R.S.length;const s=R.S[cur],p=R.P[s[0]],r=s[3];draw();
+    if(falar)anunciar(anuncioPasso(R,cur));
     document.getElementById('pc').textContent=`Passo ${cur+1} de ${R.S.length}`;
-    view.querySelectorAll('#sl button').forEach((b,k)=>b.toggleAttribute('aria-current',k==cur));
+    view.querySelectorAll('#sl button').forEach((b,k)=>{if(k==cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
     const sc=document.getElementById('sc');
     sc.innerHTML=`<div class="small">Passo ${cur+1}${p[3]?'':' · localização incerta'}</div><h2>${esc(p[0])}</h2><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p>
       <blockquote id="vq"><p class="small">Carregando o versículo…</p></blockquote>`;
@@ -103,9 +119,12 @@ function routeView(id){
   ov.addEventListener('click',e=>{const g=e.target.closest('.pt,.ar');if(g)show(+g.dataset.i)});
   document.getElementById('pv').onclick=()=>show(cur-1);document.getElementById('nx').onclick=()=>show(cur+1);
   document.getElementById('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-  box.tabIndex=0;box.setAttribute('aria-label','Mapa. Use as setas para mudar de passo.');
+  view.querySelector('.rota-texto').addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(!b)return;
+    show(+b.dataset.ver);const sc=document.getElementById('sc');sc.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});sc.focus({preventScroll:true})});
+  box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Mapa: '+resumoRota(R));
+  box.insertAdjacentHTML('beforeend','<p class="oculto" id="mapadica">Use as setas para mudar de passo, ou a rota em texto abaixo do mapa.</p>');box.setAttribute('aria-describedby','mapadica');
   box.addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
-  requestAnimationFrame(()=>{v.fit();show(0)});
+  requestAnimationFrame(()=>{v.fit();show(0,false)});
 }
 function atlasView(id){
   const A=ATLAS[id],B=BASES[A.base];
