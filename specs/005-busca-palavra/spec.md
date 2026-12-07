@@ -18,6 +18,11 @@
   mostrando o progresso; depois fica no cache do navegador.
 - Q: Como refinar resultados numerosos? → A: Filtro por Antigo/Novo Testamento e, dentro dele, a
   contagem por livro, que também filtra.
+- Q: O que a busca faz com palavras muito comuns ("de", "o", "que")? → A: Uma lista curta (cerca de 40
+  artigos, preposições e conjunções) é ignorada nas palavras soltas e mantida nas expressões entre
+  aspas; uma busca só com essas palavras recebe o aviso.
+- Q: Na lista de resultados, o versículo aparece inteiro ou só um trecho? → A: Sempre o versículo
+  inteiro.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -126,7 +131,7 @@ obtendo a mesma lista.
   ordem; palavras entre aspas MUST trazer só os versículos com a expressão exata, na ordem.
 - **FR-005**: Os resultados MUST aparecer numa tela própria do site (não no painel lateral da pesquisa
   por referência), na ordem da Bíblia, com o total, a referência, o texto do
-  versículo com o termo destacado e um link para o capítulo no versículo.
+  versículo inteiro (nunca um trecho cortado) com o termo destacado e um link para o capítulo no versículo.
 - **FR-006**: O texto mostrado MUST ser o da NBV, sem alteração; o destaque não pode trocar letras,
   acentos nem pontuação.
 - **FR-007**: O texto completo (cerca de 1,6 MB compactado) MUST ser baixado automaticamente na
@@ -138,8 +143,10 @@ obtendo a mesma lista.
   ver o que aconteceu e um botão para tentar de novo.
 - **FR-010**: Toda busca MUST ter endereço próprio, que abre a mesma busca (e o mesmo refinamento,
   quando houver) e pode ser compartilhado.
-- **FR-011**: Termos com menos de 3 letras, ou só com palavras muito comuns, MUST receber uma
-  mensagem pedindo um termo mais específico.
+- **FR-011**: Uma lista fixa de cerca de 40 palavras comuns (artigos, preposições, conjunções e
+  contrações como "de", "da", "o", "que", "e", "em", "no") MUST ser ignorada nas palavras soltas e
+  mantida nas expressões entre aspas. Uma busca que, sem essas palavras, fica vazia ou só com termos de
+  menos de 3 letras MUST receber uma mensagem pedindo um termo mais específico.
 - **FR-012**: Listas longas MUST ser mostradas aos poucos ("Mostrar mais"), mantendo o total visível.
 - **FR-013**: A busca por palavra MUST funcionar a partir de 360 px, nos temas claro e escuro, pelo
   teclado, e anunciar o total de resultados para leitores de tela.
