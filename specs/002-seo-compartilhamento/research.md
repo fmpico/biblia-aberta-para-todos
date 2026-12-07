@@ -26,6 +26,10 @@ de implementação levantados na leitura do código e da spec.
   atualiza o bloco de metadados da página inicial entre os marcadores
   `<!-- metadados:inicio -->` e `<!-- metadados:fim -->` em `index.html`. A saída é determinística
   (mesma entrada, mesmos bytes), com finais de linha LF.
+- **Finais de linha:** o Git deste computador converte LF em CRLF ao gravar os arquivos na pasta
+  (`core.autocrlf`). Um `.gitattributes` novo fixa `eol=lf` para `ler/**`, `sitemap.xml`,
+  `robots.txt`, `index.html` e `404.html`; e a regra `paginas` compara o conteúdo ignorando a
+  diferença entre CRLF e LF, para não acusar falso erro em outro computador.
 - **Motivo:** cumpre "sem build na Vercel" (Princípio I): o resultado é commitado e publicado como
   arquivos estáticos. Um comando só regenera tudo o que depende do domínio.
 - **Alternativas descartadas:** Python (o texto é montado em JS, D1); build na Vercel (descartado

@@ -93,6 +93,7 @@ js/texto.js            # novo; RAW, BOOKS, BY, TOTAL, ORDEM, key, esc, vtext, ve
 js/biblia.js           # sem as funções movidas; tituloTela() em route(); botão Compartilhar
 js/iniciar.js          # pesquisa vinda de ?q=
 vercel.json            # trailingSlash; cache longo para compartilhar-v1.png
+.gitattributes         # novo; eol=lf nos arquivos gerados
 scripts/gerar-paginas.js   # novo; gerador (DOMINIO)
 scripts/compartilhar.svg   # novo; fonte da imagem
 scripts/verificar.js   # regras paginas, metadados, sitemap; estilos-inline cobre ler/ e 404.html
