@@ -21,8 +21,13 @@ arquivos".
 ### II. Site estático, serviços externos opcionais
 
 - O site MUST ser hospedado como site estático na Vercel.
-- A navegação MUST usar `location.hash` (`#joao-3`, `#mapa-exodo`), sem regras de reescrita no
-  servidor; todo estado de tela relevante MUST ter um link compartilhável.
+- A navegação do leitor MUST usar `location.hash` (`#joao-3`, `#mapa-exodo`), sem regras de
+  reescrita no servidor; todo estado de tela relevante MUST ter um link compartilhável.
+- Páginas estáticas para buscadores e compartilhamento (por exemplo `/ler/joao/3/`) MAY existir,
+  desde que sejam geradas por script local sem dependências a partir de `data/`, commitadas e
+  publicadas como arquivos, sem build na Vercel e sem `<script>`. Elas MUST levar ao leitor por
+  hash e MUST NOT ser editadas à mão; a verificação automática MUST acusar quando estiverem
+  desatualizadas.
 - O texto bíblico MUST ser carregado sob demanda, um JSON por livro em `data/`.
 - O progresso de leitura MUST funcionar só com `localStorage`, sem conta de usuário.
 - Serviços externos (por exemplo Supabase, para sincronizar progresso ou busca por palavra) MAY ser
@@ -126,4 +131,4 @@ Todo texto de interface e de conteúdo próprio MUST seguir o guia de voz (CLAUD
 - Toda revisão de plano, tarefa ou mudança MUST verificar a conformidade com os princípios;
   violações só são aceitas com justificativa registrada no plano.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
+**Version**: 1.1.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07

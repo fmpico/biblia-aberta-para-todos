@@ -58,6 +58,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Na Vercel**, o deploy é só "subir os arquivos". Não há `package.json`, comando de build nem pasta de saída.
 - **Scripts clássicos, sem módulos.** Os arquivos JS são carregados em ordem e compartilham o escopo global. Isso evita ferramentas de empacotamento.
 - **Navegação pelo `#hash`** (por exemplo `#joao-3` ou `#mapa-exodo`). Não precisa de regras de reescrita no servidor, e qualquer link pode ser compartilhado.
+- **Páginas estáticas para buscadores e compartilhamento.** Cada capítulo também tem um endereço próprio, `/ler/<livro>/<cap>/`, com o texto completo, legível sem JavaScript. Essas páginas são geradas por `scripts/gerar-paginas.js` e vão para o repositório; a Vercel só as publica. A leitura com progresso continua no leitor por hash.
 - **Dados sob demanda.** Cada livro é um JSON separado (de 2 a 300 KB), carregado só quando o livro é aberto.
 - **Progresso no navegador** (`localStorage`). Não existe conta de usuário. O progresso fica no aparelho e no navegador do leitor.
 
@@ -65,22 +66,32 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 
 ```
 /
-├── index.html            Estrutura da página (cabeçalho, capa, área de conteúdo, painel de pesquisa, rodapé)
+├── index.html            Estrutura da página (cabeçalho, capa, área de conteúdo, painel de pesquisa, rodapé);
+│                         o bloco de metadados é gerado, e o cabeçalho e o rodapé são copiados para as páginas geradas
+├── 404.html              Página "não encontrada" (gerada)
+├── robots.txt            Permissão para buscadores e endereço do sitemap (gerado)
+├── sitemap.xml           Página inicial e os 1.189 capítulos (gerado)
+├── compartilhar-v1.png   Imagem das prévias de compartilhamento (1200×630)
 ├── favicon.svg
-├── vercel.json           Cache longo para data/ e mapas/
+├── vercel.json           Cabeçalhos de segurança, barra final nos endereços e cache longo para data/, mapas/ e a imagem
+├── .gitattributes        Finais de linha LF nos arquivos gerados
 ├── .vercelignore         Não publica scripts/ nem arquivos .md
 ├── CLAUDE.md             Este guia
 ├── css/
 │   └── estilo.css        Todos os estilos (claro e escuro), organizados por seção
 ├── js/                   Carregados nesta ordem pelo index.html:
-│   ├── biblia.js         1. Livros, índice de nomes, leitura, notas, progresso, sumário, roteador (#hash), pesquisa
-│   ├── mapas-dados.js    2. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
-│   ├── mapas.js          3. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
-│   └── iniciar.js        4. Eventos (pesquisa, painel, notas) e a primeira chamada de route()
+│   ├── texto.js          1. Livros e montagem do texto (versículos, notas); usado também pelo gerador
+│   ├── biblia.js         2. Índice de nomes, leitura, progresso, sumário, roteador (#hash), título da aba, pesquisa, Compartilhar
+│   ├── mapas-dados.js    3. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
+│   ├── mapas.js          4. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
+│   └── iniciar.js        5. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
+├── ler/                  1.189 páginas <livro>/<cap>/index.html geradas (não edite à mão)
 ├── data/                 66 arquivos <livro>.json com o texto bíblico (CC BY-SA 4.0)
 ├── mapas/                7 mapas de Shepherd (.jpg) e as miniaturas (-mini.jpg)
 └── scripts/
     ├── usfm2json.py      Conversor do texto (USFM do eBible.org) para data/*.json
+    ├── gerar-paginas.js  Gerador de ler/, 404.html, sitemap.xml, robots.txt e metadados (tem o DOMINIO)
+    ├── compartilhar.svg  Fonte da imagem compartilhar-v1.png
     └── verificar.js      Verificação automática (node scripts/verificar.js), não publicada
 ```
 
@@ -94,6 +105,13 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 | `#mapas` | Lista de rotas e do atlas |
 | `#mapa-<id>` (ex.: `#mapa-exodo`) | Rota interativa |
 | `#atlas-<id>` (ex.: `#atlas-persia`) | Mapa histórico para ampliar |
+
+Além do hash, o site publica endereços próprios:
+
+| Endereço | Página |
+|---|---|
+| `/ler/<livro>/<cap>/` (ex.: `/ler/joao/3/`) | Página estática do capítulo, para buscadores e compartilhamento |
+| `/?q=<termo>` | Abre o leitor já com a pesquisa do termo (usado pela pesquisa das páginas `/ler/`) |
 
 Os identificadores dos livros são o nome sem acentos, minúsculo e sem espaços. Quando o nome começa com número, ganha um hífen: `1-samuel`, `canticodoscanticos`.
 
@@ -178,6 +196,8 @@ node scripts/verificar.js
 ```
 
 Ela confere títulos dos passos, grupos dos mapas, versículos dos passos, textos antigos, estilos inline e o `vercel.json`. O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+
+**Páginas geradas.** Rode `node scripts/gerar-paginas.js` sempre que mudar `data/`, `js/texto.js`, o cabeçalho ou o rodapé de `index.html`, ou o domínio. Ele recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html`; a regra `paginas` da verificação acusa quando você esquece. Para trocar de domínio (por exemplo, ao configurar um domínio próprio), mude a constante `DOMINIO` no topo do gerador e rode-o. Para trocar a imagem de compartilhamento, edite `scripts/compartilhar.svg`, gere um PNG de 1200×630 com outro nome (`compartilhar-v2.png`) e atualize o nome no gerador, na verificação e no `vercel.json`.
 
 O `python3 -m http.server` não aplica os cabeçalhos do `vercel.json`; a política de segurança (CSP) só vale na Vercel. Por isso, confira o console na prévia da Vercel antes de juntar na `main`.
 
@@ -311,11 +331,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 ## 6. Próximos passos (em ordem de prioridade)
 
 1. ~~**Aplicar a revisão de copy** da seção 5~~ — feito na feature `001-revisao-copy` (capa, botões, pesquisa, rodapé, títulos dos passos, ordem dos mapas e cabeçalhos de segurança).
-2. **SEO e compartilhamento:**
-   - Atualizar `document.title` a cada rota (por exemplo "João 3 · Bíblia Aberta para Todos").
-   - Acrescentar tags Open Graph e uma imagem de compartilhamento.
-   - Gerar um `sitemap.xml` com os livros.
-   - Observação: links com `#hash` não viram páginas separadas para os buscadores. Se o SEO por capítulo for importante, gerar páginas estáticas `/joao/3/` com um script (sem framework) é o próximo passo natural.
+2. ~~**SEO e compartilhamento**~~ — feito na feature `002-seo-compartilhamento` (título da aba, Open Graph com imagem, `robots.txt`, `sitemap.xml`, páginas `/ler/<livro>/<cap>/` e botão Compartilhar). Falta só enviar o sitemap ao Google Search Console, com a conta do responsável.
 3. **Domínio próprio** na Vercel e, se quiser, Vercel Web Analytics.
 4. **Novas rotas:** Elias e Eliseu, os reinos divididos de Israel e Judá, o exílio e o retorno, e as sete igrejas do Apocalipse. Os mapas de base `reino`, `mundo` e `mediterraneo` já servem para elas.
 5. **Plano de leitura** (por exemplo, a Bíblia em um ano), usando o mesmo sistema de capítulos lidos.

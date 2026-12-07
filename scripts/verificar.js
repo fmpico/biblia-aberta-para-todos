@@ -17,10 +17,10 @@ function carregarMapas() {
   const f = new Function(src + ';return {ROUTES,ATLAS,MAPS,GRUPOS:typeof GRUPOS!=="undefined"?GRUPOS:undefined};');
   return f();
 }
-// Lista de livros: extraída da constante RAW de js/biblia.js (o arquivo usa o DOM, então não é executado).
+// Lista de livros: extraída da constante RAW de js/texto.js.
 function carregarLivros() {
-  const m = ler('js/biblia.js').match(/const RAW="([^"]+)"/);
-  if (!m) throw new Error('constante RAW não encontrada em js/biblia.js');
+  const m = ler('js/texto.js').match(/const RAW="([^"]+)"/);
+  if (!m) throw new Error('constante RAW não encontrada em js/texto.js');
   const key = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const livros = {};
   m[1].split('#').forEach(parte => parte.split(':')[1].split(';').forEach(x => {
@@ -40,7 +40,8 @@ function lerLivro(id) {
 }
 // Arquivos de código publicados (onde os textos da interface vivem)
 function arquivosDoSite() {
-  return ['index.html', ...fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
+  const gerados = ['404.html'].filter(f => fs.existsSync(path.join(RAIZ, f)));
+  return ['index.html', ...gerados, ...fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
 }
 const normalizar = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -189,6 +190,109 @@ regra('vercel', c => {
   if (!d || !/max-age=86400/.test(d['cache-control'] || '')) erros.push('o cache de /data/ mudou ou sumiu');
   if (!m || !/max-age=604800.*immutable/.test(m['cache-control'] || '')) erros.push('o cache de /mapas/ mudou ou sumiu');
   return erros;
+});
+
+// 002 · metadados — prévia de compartilhamento da página inicial (FR-005 a FR-008, contracts C2 e C3)
+const { DOMINIO } = require('./gerar-paginas.js');
+const IMAGEM = 'compartilhar-v1.png';
+const ESPERADO_INICIAL = {
+  title: 'Bíblia Aberta para Todos · A Bíblia inteira em linguagem de hoje',
+  description: 'Leia a Bíblia inteira em linguagem de hoje, grátis e sem cadastro. Ache qualquer versículo em segundos e siga Abraão, Moisés, Jesus e Paulo no mapa.',
+  alt: 'Bíblia aberta com fita dourada e o nome Bíblia Aberta para Todos',
+};
+// Lê as tags de um <head>: title, meta name/property e link rel=canonical
+function lerMetadados(html) {
+  const des = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const m = { title: (html.match(/<title>([^<]*)<\/title>/) || [])[1] };
+  for (const t of html.matchAll(/<meta (name|property)="([^"]+)" content="([^"]*)">/g)) m[t[2]] = des(t[3]);
+  m.canonical = (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+  if (m.title) m.title = des(m.title);
+  return m;
+}
+regra('metadados', c => {
+  const erros = [];
+  const html = c.ler('index.html');
+  const bloco = html.match(/<!-- metadados:inicio -->([\s\S]*?)<!-- metadados:fim -->/);
+  if (!bloco) return ['index.html não tem o bloco <!-- metadados:inicio/fim -->'];
+  const m = lerMetadados(bloco[1]), E = ESPERADO_INICIAL;
+  const deve = {
+    title: E.title, description: E.description, canonical: DOMINIO + '/',
+    'og:type': 'website', 'og:title': E.title, 'og:description': E.description, 'og:url': DOMINIO + '/',
+    'og:image': `${DOMINIO}/${IMAGEM}`, 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': E.alt,
+    'og:site_name': 'Bíblia Aberta para Todos', 'og:locale': 'pt_BR', 'twitter:card': 'summary_large_image',
+  };
+  for (const [k, v] of Object.entries(deve)) if (m[k] !== v) erros.push(`index.html: ${k} = ${JSON.stringify(m[k])}, esperado ${JSON.stringify(v)}`);
+  if ((m.description || '').length > 160) erros.push(`a descrição tem ${m.description.length} caracteres (máximo 160)`);
+  const f = path.join(RAIZ, IMAGEM);
+  if (!fs.existsSync(f)) erros.push(`${IMAGEM} não existe`);
+  else {
+    const b = fs.readFileSync(f);
+    if (b.toString('latin1', 1, 4) !== 'PNG') erros.push(`${IMAGEM} não é PNG`);
+    else {
+      const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+      if (w !== 1200 || h !== 630) erros.push(`${IMAGEM} tem ${w}×${h}, esperado 1200×630`);
+    }
+    if (b.length >= 300 * 1024) erros.push(`${IMAGEM} tem ${Math.round(b.length / 1024)} KB (máximo 300 KB)`);
+  }
+  return erros;
+});
+
+// 002 · sitemap — robots.txt e sitemap.xml coerentes com o domínio e com os arquivos (FR-009, FR-010)
+// Endereço publicado → arquivo no disco: "/" é index.html; "/ler/x/y/" é ler/x/y/index.html.
+const arquivoDoEndereco = u => u === '/' ? 'index.html' : u.replace(/^\//, '') + (u.endsWith('/') ? 'index.html' : '');
+regra('sitemap', c => {
+  const erros = [];
+  const existe = f => fs.existsSync(path.join(RAIZ, f));
+  if (!existe('robots.txt')) erros.push('robots.txt não existe');
+  else {
+    const r = c.ler('robots.txt');
+    if (!/^User-agent: \*$/m.test(r) || !/^Allow: \/$/m.test(r)) erros.push('robots.txt não permite a visita de todos');
+    if (!r.includes(`Sitemap: ${DOMINIO}/sitemap.xml`)) erros.push(`robots.txt não aponta para ${DOMINIO}/sitemap.xml`);
+  }
+  if (!existe('404.html')) erros.push('404.html não existe');
+  if (!existe('sitemap.xml')) return erros.concat('sitemap.xml não existe');
+  const xml = c.ler('sitemap.xml');
+  if (!xml.startsWith('<?xml') || !xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) erros.push('sitemap.xml sem cabeçalho XML ou urlset');
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  if (!locs.length) erros.push('sitemap.xml sem endereços');
+  if (new Set(locs).size !== locs.length) erros.push('sitemap.xml tem endereços repetidos');
+  for (const u of locs) {
+    if (!u.startsWith(DOMINIO + '/')) { erros.push(`endereço fora do domínio: ${u}`); continue; }
+    if (u.includes('#')) { erros.push(`endereço com #: ${u}`); continue; }
+    const f = arquivoDoEndereco(u.slice(DOMINIO.length));
+    if (!existe(f)) erros.push(`${u} não corresponde a nenhum arquivo (${f})`);
+  }
+  return erros;
+});
+
+// 002 · paginas — os arquivos gerados no disco são iguais ao que o gerador produz hoje (FR-015, SC-008).
+// Acusa páginas faltando, sobrando ou desatualizadas (data/, js/texto.js, cabeçalho ou rodapé mudaram
+// e scripts/gerar-paginas.js não foi rodado). CRLF e LF contam como iguais.
+function listarLer(dir = 'ler') {
+  const abs = path.join(RAIZ, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs, { withFileTypes: true }).flatMap(e => e.isDirectory() ? listarLer(dir + '/' + e.name) : [dir + '/' + e.name]);
+}
+regra('paginas', c => {
+  const erros = [];
+  const { gerarTudo } = require('./gerar-paginas.js');
+  const esperados = gerarTudo();
+  const capitulos = Object.keys(esperados).filter(f => f.startsWith('ler/')).length;
+  const total = Object.values(c.livros).reduce((a, l) => a + l.n, 0);
+  if (capitulos !== total) erros.push(`o gerador produz ${capitulos} páginas de capítulo, e não ${total}`);
+  for (const [f, conteudo] of Object.entries(esperados)) {
+    const abs = path.join(RAIZ, f);
+    if (!fs.existsSync(abs)) { erros.push(`${f} não existe (rode node scripts/gerar-paginas.js)`); continue; }
+    if (fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') !== conteudo) erros.push(`${f} está desatualizado (rode node scripts/gerar-paginas.js)`);
+  }
+  for (const f of listarLer()) if (!(f in esperados)) erros.push(`${f} sobrou de uma geração antiga`);
+  // Páginas geradas: sem <script>, <style>, style= nem on*= (CSP)
+  for (const f of [...listarLer(), '404.html']) {
+    if (!fs.existsSync(path.join(RAIZ, f))) continue;
+    const t = c.ler(f);
+    if (/<script|<style|\sstyle\s*=|\son[a-z]+\s*=/i.test(t)) erros.push(`${f} tem script, style ou manipulador inline`);
+  }
+  return erros.length > 20 ? erros.slice(0, 20).concat(`… e mais ${erros.length - 20} falha(s)`) : erros;
 });
 
 // ---- Execução ---------------------------------------------------------------------------

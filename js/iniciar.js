@@ -10,3 +10,6 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')fecharPainel()});
 document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value;if(q.trim())search(q)});
 view.addEventListener('click',e=>{const f=e.target.closest('.fn');if(!f)return;const li=document.getElementById('n'+f.dataset.fn);document.querySelectorAll('.notes li.hi').forEach(x=>x.classList.remove('hi'));li.classList.add('hi');li.scrollIntoView({behavior:'smooth',block:'center'})});
 addEventListener('hashchange',route);route();
+// Pesquisa vinda das páginas /ler/ (formulário sem JavaScript): /?q=<termo>. O termo sai do endereço depois.
+{const q=new URLSearchParams(location.search).get('q');
+ if(q!==null){history.replaceState(null,'',location.pathname+location.hash);if(q.trim()){document.getElementById('q').value=q;search(q)}}}

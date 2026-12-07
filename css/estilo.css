@@ -52,7 +52,8 @@ main{min-height:60vh}
 .chaps a.ok{background:var(--done);color:var(--bg)}
 .chaps a.ok::after{content:"✓";position:absolute;top:2px;right:6px;font-size:12px}
 .read{max-width:42em;margin:0 auto}
-.read h2{font-size:clamp(40px,6vw,52px);margin-bottom:4px}
+.read h1,.read h2{font-size:clamp(40px,6vw,52px);margin-bottom:4px}
+a.fn{text-decoration:none}
 .v{margin:0 0 .7em}.v.q1{padding-left:1.5em}.v.q2{padding-left:3em}.v.li{padding-left:1.5em}
 .vn{font:600 11px Literata,serif;color:var(--gold-txt);margin-right:3px}
 .nd{font-variant:small-caps;letter-spacing:.02em}
@@ -104,7 +105,11 @@ footer{border-top:1px solid var(--line)}
 .t-sec.grupo{margin-top:30px}.t-sec.grupo:first-of-type{margin-top:22px}
 .lg-txt{flex-basis:100%;max-width:60em}
 .sub{margin-bottom:18px}.sub.sm{margin-bottom:10px}
-.pager{display:flex;gap:10px}
+.pager{display:flex;flex-wrap:wrap;gap:10px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.aviso-comp{margin:12px 0 0;min-height:1.5em;color:var(--done);font-weight:600}
+.aviso-comp label{color:var(--ink);font-weight:400}
+.link-comp{display:block;width:100%;margin-top:6px;padding:10px;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .p-acao{margin-top:20px}
 .f1{margin:0 0 8px}.f2{margin:0}
 /* Rodapé de uma linha; os créditos completos abrem logo abaixo */
