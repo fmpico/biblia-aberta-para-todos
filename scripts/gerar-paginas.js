@@ -54,6 +54,49 @@ function trocarBloco(html, nome, conteudo) {
   return html.slice(0, a + ini.length) + '\n' + conteudo + '\n' + html.slice(b);
 }
 
+// Trecho entre os marcadores de index.html (cabeçalho e rodapé vêm de lá, para as páginas não divergirem)
+function bloco(html, nome) {
+  const ini = `<!-- ${nome}:inicio -->\n`, fim = `\n<!-- ${nome}:fim -->`;
+  const a = html.indexOf(ini), b = html.indexOf(fim);
+  if (a < 0 || b < a) throw new Error(`index.html não tem o bloco ${nome}`);
+  return html.slice(a + ini.length, b);
+}
+// Moldura de uma página estática: mesmo <head> de fontes, CSS e favicon do site (caminhos absolutos),
+// cabeçalho e rodapé de index.html. Sem <script> e sem estilos inline (CSP).
+function pagina(index, { cabeca, corpo }) {
+  const fontes = index.split('\n').filter(l => l.includes('fonts.googleapis.com')).join('\n');
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${cabeca}
+${fontes}
+<link rel="stylesheet" href="/css/estilo.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+${bloco(index, 'cabecalho')}
+
+<main class="band"><div class="wrap">
+${corpo}
+</div></main>
+
+${bloco(index, 'rodape')}
+</body>
+</html>
+`;
+}
+// Endereços do mapa do site, na ordem: página inicial e, depois, os capítulos
+function sitemap(enderecos) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${enderecos.map(u => `<url><loc>${DOMINIO}${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+}
+
 // Monta todos os arquivos gerados em memória: { 'caminho/relativo': 'conteúdo' }.
 // O verificar.js usa esta mesma função para comparar com o que está no disco.
 function gerarTudo() {
@@ -61,6 +104,19 @@ function gerarTudo() {
   const index = lerArq('index.html');
   arquivos['index.html'] = trocarBloco(index, 'metadados',
     metadados({ titulo: TITULO_INICIAL, descricao: DESCRICAO_INICIAL, url: DOMINIO + '/', tipo: 'website' }));
+  arquivos['404.html'] = pagina(index, {
+    cabeca: `<title>Página não encontrada · ${SITE}</title>
+<meta name="robots" content="noindex">`,
+    corpo: `<h1 class="bt">Página não encontrada</h1>
+<p>Este endereço não existe. Veja <a href="/#sumario">todos os livros</a> ou busque um versículo.</p>`,
+  });
+  const enderecos = ['/'];
+  arquivos['sitemap.xml'] = sitemap(enderecos);
+  arquivos['robots.txt'] = `User-agent: *
+Allow: /
+
+Sitemap: ${DOMINIO}/sitemap.xml
+`;
   return arquivos;
 }
 

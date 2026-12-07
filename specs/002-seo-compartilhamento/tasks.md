@@ -101,10 +101,10 @@ merge, quickstart.md seção 4
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Gerar `robots.txt` e `sitemap.xml` em `scripts/gerar-paginas.js` (por ora só com `<DOMINIO>/`), conforme research.md D9
-- [ ] T019 [US3] Gerar `404.html` em `scripts/gerar-paginas.js`, sem JavaScript, com o cabeçalho e o rodapé copiados de `index.html` (T007) e os textos de contracts/interface.md C2, usando caminhos absolutos para CSS, fontes e favicon; incluí-la na comparação da regra `paginas` quando ela existir (T023)
-- [ ] T020 [P] [US3] Acrescentar `"trailingSlash": true` em `vercel.json` e confirmar que a regra `vercel` de `scripts/verificar.js` continua aceitando o arquivo
-- [ ] T021 [US3] Incluir `404.html` na varredura de `estilos-inline` em `scripts/verificar.js`; rodar o gerador e a verificação (todas `ok`); abrir `404.html` no navegador em 360 px; commit da fase
+- [X] T018 [US3] Gerar `robots.txt` e `sitemap.xml` em `scripts/gerar-paginas.js` (por ora só com `<DOMINIO>/`), conforme research.md D9
+- [X] T019 [US3] Gerar `404.html` em `scripts/gerar-paginas.js`, sem JavaScript, com o cabeçalho e o rodapé copiados de `index.html` (T007) e os textos de contracts/interface.md C2, usando caminhos absolutos para CSS, fontes e favicon; incluí-la na comparação da regra `paginas` quando ela existir (T023)
+- [X] T020 [P] [US3] Acrescentar `"trailingSlash": true` em `vercel.json` e confirmar que a regra `vercel` de `scripts/verificar.js` continua aceitando o arquivo
+- [X] T021 [US3] Incluir `404.html` na varredura de `estilos-inline` em `scripts/verificar.js`; rodar o gerador e a verificação (todas `ok`); abrir `404.html` no navegador em 360 px; commit da fase
 
 **Checkpoint**: Histórias 1 a 3 funcionando
 
@@ -119,7 +119,7 @@ merge, quickstart.md seção 4
 
 ### Governança
 
-- [ ] T022 [US4] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (research.md D11): o Princípio II passa a permitir páginas estáticas geradas por script local a partir de `data/`, commitadas e publicadas sem build, mantendo o hash como navegação do leitor; atualizar a data de emenda e registrar o relatório de impacto na mensagem do commit; commit isolado
+- [X] T022 [US4] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (research.md D11): o Princípio II passa a permitir páginas estáticas geradas por script local a partir de `data/`, commitadas e publicadas sem build, mantendo o hash como navegação do leitor; atualizar a data de emenda e registrar o relatório de impacto na mensagem do commit; commit isolado
 
 ### Tests for User Story 4
 

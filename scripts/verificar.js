@@ -40,7 +40,8 @@ function lerLivro(id) {
 }
 // Arquivos de código publicados (onde os textos da interface vivem)
 function arquivosDoSite() {
-  return ['index.html', ...fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
+  const gerados = ['404.html'].filter(f => fs.existsSync(path.join(RAIZ, f)));
+  return ['index.html', ...gerados, ...fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
 }
 const normalizar = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -232,6 +233,34 @@ regra('metadados', c => {
       if (w !== 1200 || h !== 630) erros.push(`${IMAGEM} tem ${w}×${h}, esperado 1200×630`);
     }
     if (b.length >= 300 * 1024) erros.push(`${IMAGEM} tem ${Math.round(b.length / 1024)} KB (máximo 300 KB)`);
+  }
+  return erros;
+});
+
+// 002 · sitemap — robots.txt e sitemap.xml coerentes com o domínio e com os arquivos (FR-009, FR-010)
+// Endereço publicado → arquivo no disco: "/" é index.html; "/ler/x/y/" é ler/x/y/index.html.
+const arquivoDoEndereco = u => u === '/' ? 'index.html' : u.replace(/^\//, '') + (u.endsWith('/') ? 'index.html' : '');
+regra('sitemap', c => {
+  const erros = [];
+  const existe = f => fs.existsSync(path.join(RAIZ, f));
+  if (!existe('robots.txt')) erros.push('robots.txt não existe');
+  else {
+    const r = c.ler('robots.txt');
+    if (!/^User-agent: \*$/m.test(r) || !/^Allow: \/$/m.test(r)) erros.push('robots.txt não permite a visita de todos');
+    if (!r.includes(`Sitemap: ${DOMINIO}/sitemap.xml`)) erros.push(`robots.txt não aponta para ${DOMINIO}/sitemap.xml`);
+  }
+  if (!existe('404.html')) erros.push('404.html não existe');
+  if (!existe('sitemap.xml')) return erros.concat('sitemap.xml não existe');
+  const xml = c.ler('sitemap.xml');
+  if (!xml.startsWith('<?xml') || !xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) erros.push('sitemap.xml sem cabeçalho XML ou urlset');
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  if (!locs.length) erros.push('sitemap.xml sem endereços');
+  if (new Set(locs).size !== locs.length) erros.push('sitemap.xml tem endereços repetidos');
+  for (const u of locs) {
+    if (!u.startsWith(DOMINIO + '/')) { erros.push(`endereço fora do domínio: ${u}`); continue; }
+    if (u.includes('#')) { erros.push(`endereço com #: ${u}`); continue; }
+    const f = arquivoDoEndereco(u.slice(DOMINIO.length));
+    if (!existe(f)) erros.push(`${u} não corresponde a nenhum arquivo (${f})`);
   }
   return erros;
 });
