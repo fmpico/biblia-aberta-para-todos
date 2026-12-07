@@ -22,6 +22,9 @@
 - Q: A feature só termina depois de conferida numa prévia publicada na Vercel? → A: Sim:
   conferência local completa e, no fim, repositório conectado ao GitHub e à Vercel, com uma
   prévia conferida antes de juntar a branch à principal.
+- Q: Estilos inline existentes conflitam com a CSP; liberar ou mover? → A: Mover todos para o
+  `estilo.css`; a CSP não libera estilos inline.
+- Q: Qual é a branch principal no GitHub? → A: `main`; a `master` local é enviada como `main`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -327,6 +330,9 @@ de FR-018.
   site e do Google Fonts, sem scripts inline nem `eval`; `X-Content-Type-Options: nosniff`;
   `Referrer-Policy: strict-origin-when-cross-origin`; `Permissions-Policy` negando câmera,
   microfone, geolocalização e pagamento; e proibição de exibição em frames de outros sites.
+- **FR-022a**: Nenhum estilo inline (atributo `style` ou bloco de estilo na página) MUST
+  permanecer no site; todos os estilos MUST ficar em `css/estilo.css`, para que a política de
+  segurança não precise liberar estilos inline.
 - **FR-023**: Os cabeçalhos de cache atuais de `data/` e `mapas/` MUST continuar valendo junto com
   os de segurança.
 - **FR-024**: Texto digitado pelo leitor (pesquisa) e dados lidos do navegador (progresso) MUST
@@ -386,6 +392,8 @@ de FR-018.
 
 - Criar o repositório no GitHub e o projeto na Vercel exige login nas contas do responsável; essas
   etapas são feitas por ele ou com a autorização dele no momento.
+- A branch principal no GitHub é `main`; a `master` local é publicada como `main`, e a branch
+  desta feature é juntada a ela.
 
 - Os 6 títulos de tribo do CLAUDE.md eram exemplos; os demais títulos de tribo em FR-018 foram
   propostos com base em Josué 13 a 19 e Juízes 18 e podem ser ajustados na revisão.
