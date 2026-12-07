@@ -36,6 +36,13 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Pesquisa:** aceita formatos como `João 3:16`, `Jo 3.16`, `Sl 23`, `1 Coríntios 13:4-7` e `Gn 1`.
   - O resultado abre num painel lateral só com o que foi pedido, incluindo as notas desses versículos.
   - Distingue Jó (`Jó`) de João (`Jo`).
+  - Só o nome de um livro (`Atos`) mostra o livro e o botão "Buscar “Atos” no texto".
+- **Busca por palavra** em todo o texto, no mesmo campo: o que não é referência vira busca numa tela própria (`#busca-<termo>`).
+  - Ignora acentos e maiúsculas e acha palavras inteiras. Várias palavras exigem todas; aspas pedem a expressão exata; `amor*` acha o começo da palavra.
+  - Palavras comuns ("de", "o", "que") são ignoradas fora das aspas.
+  - Mostra o versículo inteiro com o termo destacado, 50 por vez, com filtro por Testamento e contagem por livro (o filtro entra no endereço: `#busca-amor~nt`).
+  - Na primeira busca, o site baixa o texto completo (cerca de 1,6 MB compactado), com progresso; quem não busca não baixa nada a mais.
+  - Cada resultado abre o capítulo com o versículo em evidência (`#joao-3.16`).
 - **15 rotas interativas,** com passos, versículos e zoom:
   1. Êxodo (15 passos)
   2. Vida de Jesus (15)
@@ -90,9 +97,10 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 │   ├── texto.js          1. Livros e montagem do texto (versículos, notas); usado também pelo gerador
 │   ├── biblia.js         2. Índice de nomes, leitura, progresso, sumário, roteador (#hash), título da aba, pesquisa, Compartilhar
 │   ├── planos.js         3. Planos de leitura: definição e cálculo dos dias, andamento, telas, bloco da capa, confirmações
-│   ├── mapas-dados.js    4. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
-│   ├── mapas.js          5. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
-│   └── iniciar.js        6. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
+│   ├── busca.js          4. Busca por palavra: normalização, termo, destaque, endereço, download do texto, tela #busca-…
+│   ├── mapas-dados.js    5. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
+│   ├── mapas.js          6. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
+│   └── iniciar.js        7. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
 ├── ler/                  1.189 páginas <livro>/<cap>/index.html geradas (não edite à mão)
 ├── data/                 66 arquivos <livro>.json com o texto bíblico (CC BY-SA 4.0)
 ├── mapas/                7 mapas de Shepherd (.jpg) e as miniaturas (-mini.jpg)
@@ -116,6 +124,8 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 | `#planos` | Lista de planos de leitura |
 | `#plano-<id>` (ex.: `#plano-biblia-em-um-ano`) | Página do plano: dia atual, leitura de hoje, todos os dias |
 | `#plano-<id>-dia-<n>` (ex.: `#plano-evangelhos-dia-3`) | Um dia do plano |
+| `#busca-<termo>` (ex.: `#busca-p%C3%A3o+da+vida`) | Busca por palavra; filtro opcional depois de `~`: `~at`, `~nt` ou `~<livro>` |
+| `#<livro>-<cap>.<v>` (ex.: `#joao-3.16`) | Leitura do capítulo com o versículo em evidência |
 
 Os planos ficam em `PLANOS`, no topo de `js/planos.js`. Cada plano tem trilhas (faixas de livros) que o site reparte pelos dias, sem lista gravada. Os identificadores de plano não podem terminar em dígito, para não se confundir com `#<livro>-<cap>`. Para criar um plano novo, acrescente-o em `PLANOS` e na lista `esperados` da regra `planos` do `verificar.js`.
 
@@ -124,7 +134,7 @@ Além do hash, o site publica endereços próprios:
 | Endereço | Página |
 |---|---|
 | `/ler/<livro>/<cap>/` (ex.: `/ler/joao/3/`) | Página estática do capítulo, para buscadores e compartilhamento |
-| `/?q=<termo>` | Abre o leitor já com a pesquisa do termo (usado pela pesquisa das páginas `/ler/`) |
+| `/?q=<termo>` | Abre o leitor já com a pesquisa do termo (usado pela pesquisa das páginas `/ler/`); se não for referência, termina em `#busca-<termo>` |
 
 Os identificadores dos livros são o nome sem acentos, minúsculo e sem espaços. Quando o nome começa com número, ganha um hífen: `1-samuel`, `canticodoscanticos`.
 
@@ -209,7 +219,7 @@ Antes de cada commit, rode a verificação automática (Node 18+, sem instalar n
 node scripts/verificar.js
 ```
 
-Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas e os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados) e a busca por palavra (10 termos comparados com uma contagem direta no texto, acentos, aspas, asterisco, palavras comuns, destaque que não altera o texto e o endereço `#busca-…`). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
 
 **Páginas geradas.** Rode `node scripts/gerar-paginas.js` sempre que mudar `data/`, `js/texto.js`, o cabeçalho ou o rodapé de `index.html`, ou o domínio. Ele recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html`; a regra `paginas` da verificação acusa quando você esquece. Para trocar de domínio (por exemplo, ao configurar um domínio próprio), mude a constante `DOMINIO` no topo do gerador e rode-o. Para trocar a imagem de compartilhamento, edite `scripts/compartilhar.svg`, gere um PNG de 1200×630 com outro nome (`compartilhar-v2.png`) e atualize o nome no gerador, na verificação e no `vercel.json`.
 
@@ -349,7 +359,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 3. ~~**Domínio próprio**~~ — feito: o site está em `https://www.bibliaparatodos.casa` (`bibliaparatodos.casa` redireciona para o `www`). Falta, se quiser, a Vercel Web Analytics.
 4. ~~**Novas rotas**~~ — feito na feature `004-novas-rotas` (Elias e Eliseu, os reinos de Israel e Judá, o exílio e o retorno, as sete igrejas do Apocalipse).
 5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
-6. **Busca por palavra** em todo o texto. Exigiria um índice e carregar cerca de 5 MB, então vale avaliar com cuidado.
+6. ~~**Busca por palavra**~~ — feito na feature `005-busca-palavra` (tela `#busca-…`, filtro por Testamento e livro, texto baixado só na primeira busca, sem índice).
 7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
 8. **Acessibilidade:** testar com leitor de tela, principalmente os mapas.
 9. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
@@ -358,6 +368,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 
 - **Progresso de leitura:** fica no navegador. Se o leitor trocar de aparelho ou limpar os dados, perde o progresso e o plano de leitura.
 - **Planos de leitura:** são divididos por número de capítulos, não pelo tamanho deles; um dia com o Salmo 119 é mais longo que os outros. Não há lembretes nem notificações.
+- **Busca por palavra:** procura só no texto dos versículos (não em títulos nem notas) e não conhece sinônimos nem variações da palavra ("amar" não acha "amou"; use `am*`). A primeira busca baixa o texto completo, o que pode levar alguns segundos numa conexão lenta.
 - **Fontes:** vêm do Google Fonts. Sem internet, o site usa fontes do sistema.
 - **Mapas desenhados:** os litorais foram traçados à mão, ponto a ponto, a partir de coordenadas aproximadas.
 - **Texto da ONBV:** a grafia de alguns nomes é diferente da mais comum (por exemplo "Galiléia" em alguns versículos). O site não altera o texto, por causa da licença.

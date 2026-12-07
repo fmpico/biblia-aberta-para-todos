@@ -378,6 +378,66 @@ regra('percursos', c => {
   return erros;
 });
 
+// 005 · busca — o motor da busca por palavra (js/busca.js) confere com uma contagem independente feita
+// direto no texto; acentos, maiúsculas, asterisco, aspas, palavras comuns, destaque fiel ao texto e
+// endereço #busca-… de ida e volta (FR-003, FR-004, FR-006, FR-010, FR-011, SC-003).
+regra('busca', c => {
+  const erros = [];
+  const B = new Function(ler('js/texto.js') + '\n' + ler('js/busca.js') + ';return {BOOKS,' +
+    ['normalizarBusca', 'lerConsulta', 'versiculoAtende', 'faixasDe', 'destacar', 'hashDaBusca', 'lerHashDaBusca', 'montarPrep']
+      .map(n => `${n}:typeof ${n}!=="undefined"?${n}:undefined`).join(',') + '};')();
+  const faltam = Object.keys(B).filter(k => !B[k]);
+  if (faltam.length) return ['js/busca.js não define: ' + faltam.join(', ')];
+  const prep = B.montarPrep(B.BOOKS.map(b => c.lerLivro(b.id)));
+  if (prep.vs.length !== 31105) erros.push(`o texto preparado tem ${prep.vs.length} versículos, e não 31.105`);
+  const vsErr = prep.vs.find(v => v.s.length !== v.t.length);
+  if (vsErr) erros.push(`${vsErr.b} ${vsErr.c}:${vsErr.n}: texto comparável com comprimento diferente do original`);
+  const buscar = q => { const k = B.lerConsulta(q); return k.valida ? prep.vs.filter(v => B.versiculoAtende(v.s, k)) : null; };
+  const ref = v => `${v.b}-${v.c}.${v.n}`;
+  // (1) Contagem independente: sem acento por outro caminho (NFD) e limite de palavra ASCII (\b)
+  const simples = t => t.replace(/⟦\d+⟧/g, ' ').replace(/[⟨⟩¶]/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const TEXTO = prep.vs.map(v => simples(v.t));
+  for (const w of ['misericórdia', 'amor', 'luz', 'pastor', 'graça', 'fé', 'jerusalém', 'senhor', 'paz', 'coração']) {
+    const re = new RegExp('\\b' + simples(w) + '\\b'), esperado = TEXTO.filter(t => re.test(t)).length, r = buscar(w);
+    if (!r) erros.push(`"${w}" foi recusado`);
+    else if (!esperado || r.length !== esperado) erros.push(`"${w}": ${r.length} versículos, a contagem direta dá ${esperado}`);
+  }
+  // (2) Acento, maiúsculas e asterisco
+  const n = q => (buscar(q) || []).length;
+  if (!(n('misericordia') === n('misericórdia') && n('MISERICÓRDIA') === n('misericórdia'))) erros.push('acento ou maiúsculas mudam o resultado de "misericórdia"');
+  if (!(n('amor*') > n('amor'))) erros.push('"amor*" não traz mais versículos que "amor"');
+  // (3) Expressão entre aspas: na ordem, atravessando as marcas de versalete
+  const exp = buscar('“o Senhor é o meu pastor”') || [];
+  if (!exp.some(v => ref(v) === 'salmos-23.1')) erros.push('a expressão “o Senhor é o meu pastor” não acha Salmos 23:1');
+  if (exp.some(v => !/\bo senhor e o meu pastor\b/.test(simples(v.t).replace(/[^a-z0-9]+/g, ' ')))) erros.push('a expressão entre aspas trouxe versículo sem a expressão');
+  // (4) Palavras comuns ignoradas fora das aspas
+  const pv = buscar('pão da vida') || [];
+  if (pv.length !== n('pão vida') || !pv.some(v => ref(v) === 'joao-6.35')) erros.push('"pão da vida" difere de "pão vida" ou não acha João 6:35');
+  // (5) Destaque: tirando as marcas, o texto é o original; nenhuma marca dentro de ⟨⟩, ¶ ou ⟦n⟧
+  for (const q of ['senhor', '“o Senhor é o meu pastor”', 'amor*']) {
+    const k = B.lerConsulta(q);
+    for (const v of prep.vs.filter(x => B.versiculoAtende(x.s, k))) {
+      const fx = B.faixasDe(v.s, k), d = B.destacar(v.t, fx);
+      if (!fx.length) { erros.push(`${q}: ${ref(v)} atende à busca, mas não tem trecho a destacar`); break; }
+      if (d.replace(/[\uE000\uE001]/g, '') !== v.t) { erros.push(`${q}: o destaque alterou ${ref(v)}`); break; }
+      if (/[⟨⟩¶⟦⟧\d]\uE001|\uE000[⟨⟩¶⟦⟧]|\uE000[^\uE001]*[⟨⟩¶⟦][^\uE001]*\uE001/.test(d)) { erros.push(`${q}: marca de destaque mal colocada em ${ref(v)}`); break; }
+    }
+  }
+  // (6) Termos recusados e palavras com acento que não são comuns
+  for (const q of ['de', 'o que', 'a', '  ']) if (B.lerConsulta(q).valida) erros.push(`"${q}" deveria pedir um termo mais específico`);
+  for (const q of ['"o que"', 'fé', 'Jó']) if (!B.lerConsulta(q).valida) erros.push(`"${q}" foi recusado`);
+  for (const [q, w] of [['pôr do sol', 'por'], ['dá', 'da'], ['é bom', 'e'], ['dê', 'de']])
+    if (!B.lerConsulta(q).palavras.includes(w)) erros.push(`"${q}": "${w}" foi tratado como palavra comum`);
+  // (7) Endereço de ida e volta
+  for (const [t, f] of [['amor', 'toda'], ['pão da vida', 'nt'], ['a~b + "c"', 'joao'], ['100% fé', 'at'], ['1 João', '1-joao']]) {
+    const h = B.hashDaBusca(t, f), r = B.lerHashDaBusca(h);
+    if (!h.startsWith('#busca-') || r.termo !== t || r.filtro !== f) erros.push(`endereço "${h}" volta como "${r.termo}" / ${r.filtro}`);
+  }
+  const r2 = B.lerHashDaBusca('#busca-pão%20da%20vida~xyz');
+  if (r2.termo !== 'pão da vida' || r2.filtro !== 'toda') erros.push('endereço digitado à mão (%20, filtro desconhecido) mal lido');
+  return erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {

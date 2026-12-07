@@ -109,7 +109,8 @@ function capa(){
 const SITE='Bíblia Aberta para Todos';
 function tituloTela(h){
   const pl=tituloPlano(h);if(pl)return pl+' · '+SITE;
-  const m=h.match(/^(.+)-(\d+)$/);
+  if(h.startsWith('busca-'))return tituloBusca()+' · '+SITE;
+  const m=h.match(/^(.+)-(\d+)(?:\.\d+)?$/);
   const nome=m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n?BY[m[1]].name+' '+(+m[2])
     :BY[h]?BY[h].name:h=='mapas'?'Mapas bíblicos':ROUTES[h]?ROUTES[h].t:ATLAS[h]?ATLAS[h].t:null;
   return nome?nome+' · '+SITE:SITE+' · A Bíblia inteira em linguagem de hoje';
@@ -120,8 +121,10 @@ function route(){
   hero.hidden=h!='sumario';
   document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
-  const m=h.match(/^(.+)-(\d+)$/);
+  const m=h.match(/^(.+)-(\d+)$/),mv=h.match(/^(.+)-(\d+)\.(\d+)$/);
   if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
+  else if(h.startsWith('busca-'))telaBusca();
+  else if(mv&&BY[mv[1]]&&+mv[2]>=1&&+mv[2]<=BY[mv[1]].n)lerVersiculo(BY[mv[1]],+mv[2],+mv[3]);
   else if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
   if(h=='sumario')capa();
@@ -147,11 +150,11 @@ async function search(q){
   const res=document.getElementById('res');q=q.trim();
   const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
   const b=m&&findBook(m[1]);
-  const help='<p>Formatos que funcionam: <b>João 3:16</b>, <b>Salmos 23</b>, <b>1 Coríntios 13:4-7</b>, <b>Gn 1:1</b>.</p>';
-  if(!b){const s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
-    res.innerHTML=`<h2 id="rt">Não encontrado</h2><div class="err">Não encontrei o livro “${esc(q)}”.${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:help}</div>`;return abrirPainel()}
+  // Sem livro reconhecido: busca por palavra na tela #busca-… (feature 005), que também sugere um livro parecido
+  if(!b){const h=hashDaBusca(q);if(location.hash==h)route();else location.hash=h;return}
   const c=+m[2]||0;
-  if(!c){res.innerHTML=`<h2 id="rt">${esc(b.name)}</h2><p>${b.n} capítulos.</p><a class="btn main" href="#${b.id}" data-close>Abrir catálogo de capítulos</a>`;return abrirPainel()}
+  if(!c){res.innerHTML=`<h2 id="rt">${esc(b.name)}</h2><p>${b.n} capítulos.</p><a class="btn main" href="#${b.id}" data-close>Abrir catálogo de capítulos</a>
+    <p><a class="btn" href="${esc(hashDaBusca(q))}" data-close>Buscar “${esc(q)}” no texto</a></p>`;return abrirPainel()}
   if(c>b.n){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2><div class="err">${esc(b.name)} tem ${b.n>1?b.n+' capítulos. Tente um número de 1 a '+b.n:'só 1 capítulo. Tente '+esc(b.name)+' 1'}.</div>`;return abrirPainel()}
   res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${loading}`;abrirPainel();
   let ch;try{ch=await chapter(b,c)}catch(e){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${failed}`;return}

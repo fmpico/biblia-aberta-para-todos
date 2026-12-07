@@ -161,3 +161,29 @@ footer{border-top:1px solid var(--line)}
 .dias a[aria-current]{outline:2px solid var(--gold)}
 .acoes-plano{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
 .confirma:focus{outline:none}
+/* ---- Busca por palavra (feature 005) ---- */
+mark{background:light-dark(#f6dd8c,#6b5214);color:var(--ink);border-radius:3px;padding:0 1px}
+.bstatus{font-weight:600;margin:10px 0 14px}
+.bprog{width:min(100%,320px);height:10px;accent-color:var(--gold);vertical-align:middle}
+.bres{list-style:none;padding:0;margin:0 0 18px;max-width:46em}
+.bres li{padding:12px 0;border-bottom:1px solid var(--line)}
+.bres .v{margin:4px 0 0}
+.bref{font-weight:600;color:var(--gold-txt);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.bref:hover{text-decoration:underline}
+.bmais:empty{display:none}
+.bdica{max-width:46em;margin-top:18px}
+.vfoco{background:light-dark(#fbefc7,#3a3218);border-radius:4px;box-shadow:0 0 0 3px light-dark(#fbefc7,#3a3218)}
+.vfoco:focus{outline:none}
+.bfiltro,.blivros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.blivros{margin:10px 0 4px}
+.bpor{margin:0 0 16px}
+.bpor summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gold-txt)}
+.bfil{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.blivros .bfil{min-height:40px;padding:6px 12px;font-size:14px}
+.bfil:hover:not(:disabled){border-color:var(--gold)}
+.bfil[aria-pressed=true]{background:light-dark(#1d2547,#e0b45a);border-color:light-dark(#1d2547,#e0b45a);color:light-dark(#f3f1ea,#1b1e2e)}
+.bfil[aria-pressed=true] .bn{color:light-dark(#e0b45a,#1b1e2e)}
+.bfil:disabled{opacity:.55;cursor:default}
+.bn{font-weight:600;color:var(--gold-txt)}
+.bpor summary{list-style:none}.bpor summary::-webkit-details-marker{display:none}
+.bpor summary::before{content:"▸";margin-right:6px}.bpor[open] summary::before{content:"▾"}

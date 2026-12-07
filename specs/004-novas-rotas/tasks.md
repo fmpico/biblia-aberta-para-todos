@@ -115,7 +115,7 @@ gerador.
 - [X] T022 [P] Atualizar `CLAUDE.md`: seção 2 (15 rotas, com as quatro novas), 3.5 (campo `extra` e a regra do andamento de passos fora do percurso), 3.6 (regras `narracao`, `limites` e `percursos`) e seção 6 (item 4 concluído)
 - [X] T023 Rodar `node scripts/verificar.js` ("Tudo certo", 14 regras), commit, push da branch e PR para a `main`
 - [X] T024 Conferir a prévia da Vercel pelo quickstart.md seção 7 (CSP real, console limpo) e marcar no PR
-- [ ] T025 Depois da aprovação do responsável: merge na `main`, conferir a produção em `https://www.bibliaparatodos.casa/#mapas` e apagar a branch
+- [X] T025 Depois da aprovação do responsável: merge na `main`, conferir a produção em `https://www.bibliaparatodos.casa/#mapas` e apagar a branch
 
 ---
 
