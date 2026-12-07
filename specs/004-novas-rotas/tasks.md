@@ -58,9 +58,9 @@ gerador.
 
 **Independent Test**: abrir `#mapa-elias`, avançar todos os passos e conferir lugar, título, narração e versículo; cartão no grupo "Reino" e nas páginas de 1 Reis e 2 Reis.
 
-- [ ] T008 [US1] Declarar `ROUTES['mapa-elias']` em `js/mapas-dados.js`, antes do segundo laço de conversão: `t`, `intro` que começa pela história, `legend` com o aviso de locais incertos, `base:'reino'`, `books:['1-reis','2-reis']`, `zoom`, `P` com as posições e certezas de research.md R4 (grafia de R3: Tesbi, Querite, Sarepta, Abel-Meolá…), `path` na ordem do relato e 12 a 15 passos `S` (data-model.md `Passo`), incluindo Berseba com a narração que cita os 40 dias até o Horebe (spec, Clarifications) e versículos de 1Rs 17–19 e 2Rs 2–8
-- [ ] T009 [US1] Incluir `mapa-elias` no segundo laço de conversão e em `GRUPOS`, grupo "Reino", depois de `mapa-davi` (data-model.md, Grupo; a posição final em relação a `mapa-reinos` fica para o T013) em `js/mapas-dados.js`
-- [ ] T010 [US1] Rodar `node scripts/verificar.js` ("Tudo certo") e conferir `#mapa-elias` pelo quickstart.md, seção 3 (360 px e 1280 px, claro e escuro, todos os passos, zoom, console), e o cartão em `#1-reis` e `#2-reis` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); ajustar `zoom`, lados de rótulo (`'l'`) e textos; commit da fase
+- [X] T008 [US1] Declarar `ROUTES['mapa-elias']` em `js/mapas-dados.js`, antes do segundo laço de conversão: `t`, `intro` que começa pela história, `legend` com o aviso de locais incertos, `base:'reino'`, `books:['1-reis','2-reis']`, `zoom`, `P` com as posições e certezas de research.md R4 (grafia de R3: Tesbi, Querite, Sarepta, Abel-Meolá…), `path` na ordem do relato e 12 a 15 passos `S` (data-model.md `Passo`), incluindo Berseba com a narração que cita os 40 dias até o Horebe (spec, Clarifications) e versículos de 1Rs 17–19 e 2Rs 2–8
+- [X] T009 [US1] Incluir `mapa-elias` no segundo laço de conversão e em `GRUPOS`, grupo "Reino", depois de `mapa-davi` (data-model.md, Grupo; a posição final em relação a `mapa-reinos` fica para o T013) em `js/mapas-dados.js`
+- [X] T010 [US1] Rodar `node scripts/verificar.js` ("Tudo certo") e conferir `#mapa-elias` pelo quickstart.md, seção 3 (360 px e 1280 px, claro e escuro, todos os passos, zoom, console), e o cartão em `#1-reis` e `#2-reis` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); ajustar `zoom`, lados de rótulo (`'l'`) e textos; commit da fase
 
 **Checkpoint**: Elias e Eliseu completa e comitada.
 

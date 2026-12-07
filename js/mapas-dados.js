@@ -383,7 +383,29 @@ Object.assign(ROUTES,{
    ['gio','A fonte de Giom','Na fonte de Giom, Salomão foi ungido rei. O túnel de Ezequias leva a sua água até Siloé.',['2-cronicas',32,30,30]],
    ['hin','O vale de Hinom','No vale ao sul da cidade, reis de Judá chegaram a queimar crianças em sacrifício a deuses pagãos.',['jeremias',7,31,31]]]}
 });
-{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at']){const r=ROUTES[id],pj=PROJ(r.base);
+// 004 · Elias e Eliseu (mapa do reino). O Horebe fica fora do mapa: o passo da fuga é Berseba.
+Object.assign(ROUTES,{
+ 'mapa-elias':{t:'Elias e Eliseu',base:'reino',books:['1-reis','2-reis'],zoom:2.2,
+  intro:'Elias enfrenta um rei e os profetas de Baal; depois, Eliseu recebe o seu manto e continua a obra. Siga os dois profetas pelo reino de Israel, de Sarepta a Damasco.',
+  legend:'Marcador vazado: localização incerta (Tesbi, o córrego de Querite, Abel-Meolá e o ponto da travessia do Jordão). O monte Horebe fica ao sul, fora deste mapa; a rota marca Berseba, onde começa o deserto.',
+  P:{tes:['Tesbi',35.72,32.43,0],que:['Córrego de Querite',35.62,32.2,0],sar:['Sarepta',35.31,33.46,1],car:['Monte Carmelo',35.08,32.67,1,'l'],jez:['Jezreel',35.33,32.56,1],ber:['Berseba',34.8,31.24,1],abe:['Abel-Meolá',35.55,32.38,0],bet:['Betel',35.22,31.93,1,'l'],jer:['Jericó',35.44,31.87,1,'l'],jor:['Jordão',35.56,31.84,0],sun:['Suném',35.33,32.61,1],dot:['Dotã',35.24,32.42,1,'l'],dam:['Damasco',36.3,33.51,1]},
+  path:['tes','que','sar','car','jez','ber','abe','jez','bet','jer','jor','jer','sun','dot','dam'],
+  S:[['tes','A seca anunciada','Elias, profeta de Tesbi, em Gileade, avisa o rei Acabe: não haverá orvalho nem chuva enquanto ele não disser.',['1-reis',17,1,1]],
+   ['que','Pão trazido pelos corvos','Escondido junto ao córrego, a leste do Jordão, Elias bebe da sua água, e os corvos lhe trazem pão e carne.',['1-reis',17,5,6]],
+   ['sar','A farinha que não acaba','Na aldeia perto de Sidom, uma viúva divide o pouco que tem com Elias. A farinha e o azeite não faltam até a chuva voltar.',['1-reis',17,14,16]],
+   ['car','Fogo do céu','Diante do povo e dos profetas de Baal, Elias ora, e o fogo do Senhor queima o sacrifício. O povo grita: “O Senhor é Deus!”',['1-reis',18,38,39]],
+   ['jez','Correndo à frente do rei','A chuva forte chega. Com o poder do Senhor, Elias corre à frente do carro de Acabe até a entrada de Jezreel.',['1-reis',18,45,46]],
+   ['ber','Fuga para o deserto','Ameaçado por Jezabel, Elias foge até Berseba e entra no deserto. Dali caminha 40 dias até o monte Horebe, o monte de Deus.',['1-reis',19,3,4]],
+   ['abe','A capa sobre os ombros','Elias encontra Eliseu arando com doze parelhas de bois e joga a sua capa sobre ele. Eliseu deixa tudo e o segue.',['1-reis',19,19,19]],
+   ['jez','A plantação de Nabote','Acabe e Jezabel matam Nabote para tomar a sua plantação de uvas. Elias vai ao encontro do rei com a sentença de Deus.',['1-reis',21,17,19]],
+   ['bet','A última caminhada juntos','Elias sabe que vai partir. De Gilgal a Betel e a Jericó, Eliseu jura que não vai deixá-lo sozinho.',['2-reis',2,1,2]],
+   ['jor','O carro de fogo','Os dois atravessam o Jordão a seco. Do outro lado, um carro de fogo os separa, e Elias é levado ao céu num redemoinho.',['2-reis',2,8,11]],
+   ['jer','A fonte purificada','Eliseu volta com o manto de Elias. Em Jericó, joga sal na fonte, e a água fica boa de novo.',['2-reis',2,21,22]],
+   ['sun','O menino que volta a viver','Uma mulher rica sempre recebe Eliseu. Anos depois, o filho dela morre, e o profeta ora até o menino espirrar sete vezes e abrir os olhos.',['2-reis',4,32,35]],
+   ['dot','Cavalos e carros de fogo','O rei da Síria cerca a cidade para prender Eliseu. O profeta ora, e o servo vê as colinas cheias de cavalos e carros de fogo.',['2-reis',6,15,17]],
+   ['dam','Visita ao rei inimigo','Eliseu vai à capital da Síria, onde o rei Ben-Hadade está doente, e chora ao anunciar que Hazael vai reinar.',['2-reis',8,11,13]]]}
+});
+{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias']){const r=ROUTES[id],pj=PROJ(r.base);
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
@@ -391,7 +413,7 @@ Object.assign(ROUTES,{
 const GRUPOS=[
  ['Patriarcas',['mapa-mundo-at','mapa-abraao']],
  ['Êxodo e conquista',['mapa-exodo','mapa-tribos']],
- ['Reino',['mapa-davi']],
+ ['Reino',['mapa-davi','mapa-elias']],
  ['Jesus',['mapa-jesus','mapa-jerusalem']],
  ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
 ];
