@@ -40,6 +40,20 @@ let ticket=0;
 // Progresso salvo no navegador
 let done=new Set(),last=null;
 try{done=new Set(JSON.parse(localStorage.getItem('biblia-lidos')||'[]'));last=localStorage.getItem('biblia-ultimo')}catch(e){}
+// Só valem capítulos que existem: valores inválidos ou adulterados no navegador são ignorados
+const capValido=k=>{const m=typeof k=='string'&&k.match(/^(.+)-(\d+)$/);return!!(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)};
+done=new Set([...done].filter(capValido));if(!capValido(last))last=null;
+// Ordem da Bíblia, capítulo a capítulo (para "Continuar")
+const ORDEM=BOOKS.flatMap(b=>Array.from({length:b.n},(_,i)=>b.id+'-'+(i+1)));
+const nomeCap=k=>{const m=k.match(/^(.+)-(\d+)$/);return BY[m[1]].name+' '+m[2]};
+// Destino de "Continuar": o último capítulo aberto; se já foi lido, o seguinte; no fim, o primeiro não lido
+function destinoContinuar(){
+  if(!last&&!done.size)return null;
+  if(last&&!done.has(last))return last;
+  const i=last?ORDEM.indexOf(last):-1;
+  if(i>=0&&i<ORDEM.length-1)return ORDEM[i+1];
+  return ORDEM.find(k=>!done.has(k))||null;
+}
 const save=()=>{try{localStorage.setItem('biblia-lidos',JSON.stringify([...done]));if(last)localStorage.setItem('biblia-ultimo',last)}catch(e){}};
 const bookDone=b=>{let k=0;for(let c=1;c<=b.n;c++)if(done.has(b.id+'-'+c))k++;return k};
 
@@ -56,9 +70,9 @@ function home(){
 function book(b){
   const d=bookDone(b),rel=MAPS.filter(m=>m.b.includes(b.id));
   view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral da Bíblia</a></div>
-  <h1 class="bt">${esc(b.name)}</h1><div class="small">${b.t=='AT'?'Antigo':'Novo'} Testamento · ${b.n} capítulo${b.n>1?'s':''} · ${d} concluído${d==1?'':'s'}</div>${meter(d/b.n*100)}
+  <h1 class="bt">${esc(b.name)}</h1><div class="small">${b.t=='AT'?'Antigo':'Novo'} Testamento · ${b.n} capítulo${b.n>1?'s':''} · ${d} lido${d==1?'':'s'}</div>${meter(d/b.n*100)}
   <h2 class="t-sec">Capítulos</h2>
-  <nav class="chaps" aria-label="Capítulos de ${esc(b.name)}">${Array.from({length:b.n},(_,i)=>{const c=i+1,ok=done.has(b.id+'-'+c);return`<a href="#${b.id}-${c}" class="${ok?'ok':''}" aria-label="Capítulo ${c}${ok?', concluído':''}">${c}</a>`}).join('')}</nav>
+  <nav class="chaps" aria-label="Capítulos de ${esc(b.name)}">${Array.from({length:b.n},(_,i)=>{const c=i+1,ok=done.has(b.id+'-'+c);return`<a href="#${b.id}-${c}" class="${ok?'ok':''}" aria-label="Capítulo ${c}${ok?', lido':''}">${c}</a>`}).join('')}</nav>
   ${rel.length?`<h2 class="t-sec">Mapas deste livro</h2><div class="maps">${rel.map(mapCard).join('')}</div>`:''}`;
   aplicarBarras(view);
 }
@@ -74,7 +88,7 @@ async function read(b,c,keepScroll){
   <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
   ${verses(ch,1,1e9,true)}
   ${ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
-  <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk">${ok?'✓ Capítulo concluído':'Marcar capítulo como concluído'}</button>
+  <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button>
   <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
   if(keepScroll)scrollTo(0,sy);
   document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
@@ -83,8 +97,16 @@ async function read(b,c,keepScroll){
 const fmt=n=>n.toLocaleString('pt-BR');
 function capa(){
   const cta=document.getElementById('heroCta'),st=document.getElementById('heroStats');
-  st.innerHTML=`<b>${BOOKS.length}</b> livros · <b>${fmt(TOTAL)}</b> capítulos · <b>${Object.keys(ROUTES).length}</b> mapas interativos`;
-  cta.innerHTML=`<a class="btn main" href="#genesis-1">Começar a ler</a><a class="btn alt" href="#mapas">Explorar os mapas</a>
+  const n=done.size,dest=destinoContinuar(),mapas=`<a class="btn alt" href="#mapas">Explorar os mapas</a>`;
+  if(n>=TOTAL){
+    st.textContent='Você leu a Bíblia inteira! Que tal começar de novo?';
+    cta.innerHTML=`<a class="btn main" href="#genesis-1">Começar de novo</a>${mapas}`;return;
+  }
+  if(n){const p=Math.floor(n/TOTAL*100);
+    st.innerHTML=`Você já leu <b>${fmt(n)}</b> capítulo${n==1?'':'s'} (${p?p+'%':'menos de 1%'} da Bíblia)`}
+  else st.innerHTML=`<b>${BOOKS.length}</b> livros · <b>${fmt(TOTAL)}</b> capítulos · <b>${Object.keys(ROUTES).length}</b> mapas interativos`;
+  cta.innerHTML=dest?`<a class="btn main" href="#${esc(dest)}">Continuar: ${esc(nomeCap(dest))}</a>${mapas}`
+    :`<a class="btn main" href="#genesis-1">Começar a ler</a>${mapas}
     <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>`;
 }
 function route(){

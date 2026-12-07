@@ -77,12 +77,12 @@ qualquer tela com a CSP ativa
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Em `js/biblia.js`, validar o progresso ao carregar: descartar de `done` os itens que não correspondem a livro e capítulo existentes e ignorar `last` inválido (data-model.md, Progresso de leitura `biblia-lidos` e `biblia-ultimo`, regra "Validação ao ler")
-- [ ] T015 [US2] Em `js/biblia.js`, criar `destinoContinuar()` que aplica a regra de data-model.md (Progresso de leitura, "Destino de Continuar"): último aberto; se lido, o seguinte na ordem de `BOOKS`; Apocalipse 22 lido → primeiro não lido; tudo lido → `null`
-- [ ] T016 [US2] Estender `capa()` em `js/biblia.js` com os demais estados de data-model.md (tabela "Estados da capa", incluindo quais botões aparecem em cada estado): "Você já leu N capítulo(s) (P% da Bíblia)" com singular/plural e "menos de 1%" (regra "Porcentagem"), botão principal "Continuar: <Livro> <cap>" escapado com `esc`, "Explorar os mapas" como secundário, e "Você leu a Bíblia inteira! Que tal começar de novo?" com link para Gênesis 1 quando tudo foi lido (FR-004, FR-024)
-- [ ] T017 [US2] Em `read()` de `js/biblia.js`, trocar o botão por "Li este capítulo" / "✓ Lido" com `aria-pressed` refletindo o estado (data-model.md, Botão de capítulo lido) (FR-007)
-- [ ] T018 [US2] Em `js/biblia.js`, trocar "concluído(s)" por "lido(s)" na página do livro (contador e `aria-label` dos capítulos: "Capítulo N, lido") e manter "N lidos" na lista de livros (FR-008, contracts/interface.md C2)
-- [ ] T019 [US2] Conferir quickstart.md itens 3, 4 e 5, mais os casos de borda: só capítulos abertos sem marcar; `localStorage` com `biblia-ultimo` adulterado para `<img src=x onerror=alert(1)>` (deve ser ignorado e nada executado); commit da fase
+- [X] T014 [US2] Em `js/biblia.js`, validar o progresso ao carregar: descartar de `done` os itens que não correspondem a livro e capítulo existentes e ignorar `last` inválido (data-model.md, Progresso de leitura `biblia-lidos` e `biblia-ultimo`, regra "Validação ao ler")
+- [X] T015 [US2] Em `js/biblia.js`, criar `destinoContinuar()` que aplica a regra de data-model.md (Progresso de leitura, "Destino de Continuar"): último aberto; se lido, o seguinte na ordem de `BOOKS`; Apocalipse 22 lido → primeiro não lido; tudo lido → `null`
+- [X] T016 [US2] Estender `capa()` em `js/biblia.js` com os demais estados de data-model.md (tabela "Estados da capa", incluindo quais botões aparecem em cada estado): "Você já leu N capítulo(s) (P% da Bíblia)" com singular/plural e "menos de 1%" (regra "Porcentagem"), botão principal "Continuar: <Livro> <cap>" escapado com `esc`, "Explorar os mapas" como secundário, e "Você leu a Bíblia inteira! Que tal começar de novo?" com link para Gênesis 1 quando tudo foi lido (FR-004, FR-024)
+- [X] T017 [US2] Em `read()` de `js/biblia.js`, trocar o botão por "Li este capítulo" / "✓ Lido" com `aria-pressed` refletindo o estado (data-model.md, Botão de capítulo lido) (FR-007)
+- [X] T018 [US2] Em `js/biblia.js`, trocar "concluído(s)" por "lido(s)" na página do livro (contador e `aria-label` dos capítulos: "Capítulo N, lido") e manter "N lidos" na lista de livros (FR-008, contracts/interface.md C2)
+- [X] T019 [US2] Conferir quickstart.md itens 3, 4 e 5, mais os casos de borda: só capítulos abertos sem marcar; `localStorage` com `biblia-ultimo` adulterado para `<img src=x onerror=alert(1)>` (deve ser ignorado e nada executado); commit da fase
 
 **Checkpoint**: capa completa para novos e antigos leitores
 
