@@ -96,18 +96,18 @@ qualquer tela com a CSP ativa
 
 ### Tests for User Story 3
 
-- [ ] T020 [US3] Acrescentar a regra `textos-antigos` em `scripts/verificar.js` com a lista de textos substituídos que não podem aparecer em `index.html` e `js/*.js`: "Sumário geral", ">Sumário<", "Marcar capítulo como concluído", "Capítulo concluído", "Pesquisar: João 3:16", "Não reconheci o livro", "Começar por Gênesis 1", "Continuar a leitura", "A Palavra em linguagem de hoje", "capítulos concluídos", "Rota interativa", "Rotas interativas", "Siga as rotas passo a passo" (C4 regra 4); confirmar que falha hoje
+- [X] T020 [US3] Acrescentar a regra `textos-antigos` em `scripts/verificar.js` com a lista de textos substituídos que não podem aparecer em `index.html` e `js/*.js`: "Sumário geral", ">Sumário<", "Marcar capítulo como concluído", "Capítulo concluído", "Pesquisar: João 3:16", "Não reconheci o livro", "Começar por Gênesis 1", "Continuar a leitura", "A Palavra em linguagem de hoje", "capítulos concluídos", "Rota interativa", "Rotas interativas", "Siga as rotas passo a passo" (C4 regra 4); confirmar que falha hoje
 
 ### Implementation for User Story 3
 
-- [ ] T021 [P] [US3] Em `index.html`: menu "Livros" (mantendo `href="#sumario"`), placeholder "Busque um versículo: Jo 3:16, Sl 23…" e `aria-label` equivalente no campo de pesquisa (FR-005, FR-009)
-- [ ] T022 [P] [US3] Em `index.html`, trocar o rodapé por uma linha com "Texto: Nova Bíblia Viva (Biblica, CC BY-SA 4.0) · Mapas: Shepherd (1923) e mapas próprios ·" seguida de `<details><summary>Créditos completos</summary>…</details>` contendo o crédito integral atual da ONBV (copyright, licença com link, marca registrada, "Usado com permissão", fonte eBible.org, conversão sem alteração), o crédito de Shepherd e da Perry-Castañeda Library e a frase sobre o progresso salvo no navegador (FR-012, FR-013, research.md D7)
-- [ ] T023 [P] [US3] Estilizar em `css/estilo.css` o rodapé de uma linha, o `<details>` aberto e fechado (foco visível) e a sugestão de pesquisa, nos dois temas e em 360 px
-- [ ] T024 [US3] Em `js/biblia.js`: título da lista de livros "Todos os livros" e todos os links de volta "← Todos os livros" (página do livro e capítulo) (FR-006, C2)
-- [ ] T025 [P] [US3] Em `js/mapas.js`: links de volta "← Todos os livros" na página de mapas, nas rotas e no atlas (FR-006)
-- [ ] T026 [US3] Em `search()` de `js/biblia.js`: mensagem "Não encontrei o livro "<texto>"." com exemplos; função `sugerirLivro(texto)` por distância de edição conforme research.md D4 (≤ 2, ≤ 1 até 4 letras, empate sem sugestão); quando houver, link "Você quis dizer <Livro>?" para `#<livro>-<cap>` (capítulo válido) ou `#<livro>`, com `data-close`; todo texto do leitor passa por `esc` (FR-010, FR-011, FR-024)
-- [ ] T027 [US3] Em `search()` de `js/biblia.js`, reescrever o erro de capítulo para "<Livro> tem N capítulos. Tente um número de 1 a N." (C2)
-- [ ] T028 [US3] Rodar `node scripts/verificar.js` (regra `textos-antigos` ainda pode falhar só pelos textos de mapas, tratados na US4) e conferir quickstart.md itens 6 a 11, incluindo SC-009; commit da fase
+- [X] T021 [P] [US3] Em `index.html`: menu "Livros" (mantendo `href="#sumario"`), placeholder "Busque um versículo: Jo 3:16, Sl 23…" e `aria-label` equivalente no campo de pesquisa (FR-005, FR-009)
+- [X] T022 [P] [US3] Em `index.html`, trocar o rodapé por uma linha com "Texto: Nova Bíblia Viva (Biblica, CC BY-SA 4.0) · Mapas: Shepherd (1923) e mapas próprios ·" seguida de `<details><summary>Créditos completos</summary>…</details>` contendo o crédito integral atual da ONBV (copyright, licença com link, marca registrada, "Usado com permissão", fonte eBible.org, conversão sem alteração), o crédito de Shepherd e da Perry-Castañeda Library e a frase sobre o progresso salvo no navegador (FR-012, FR-013, research.md D7)
+- [X] T023 [P] [US3] Estilizar em `css/estilo.css` o rodapé de uma linha, o `<details>` aberto e fechado (foco visível) e a sugestão de pesquisa, nos dois temas e em 360 px
+- [X] T024 [US3] Em `js/biblia.js`: título da lista de livros "Todos os livros" e todos os links de volta "← Todos os livros" (página do livro e capítulo) (FR-006, C2)
+- [X] T025 [P] [US3] Em `js/mapas.js`: links de volta "← Todos os livros" na página de mapas, nas rotas e no atlas (FR-006)
+- [X] T026 [US3] Em `search()` de `js/biblia.js`: mensagem "Não encontrei o livro "<texto>"." com exemplos; função `sugerirLivro(texto)` por distância de edição conforme research.md D4 (≤ 2, ≤ 1 até 4 letras, empate sem sugestão); quando houver, link "Você quis dizer <Livro>?" para `#<livro>-<cap>` (capítulo válido) ou `#<livro>`, com `data-close`; todo texto do leitor passa por `esc` (FR-010, FR-011, FR-024)
+- [X] T027 [US3] Em `search()` de `js/biblia.js`, reescrever o erro de capítulo para "<Livro> tem N capítulos. Tente um número de 1 a N." (C2)
+- [X] T028 [US3] Rodar `node scripts/verificar.js` (regra `textos-antigos` ainda pode falhar só pelos textos de mapas, tratados na US4) e conferir quickstart.md itens 6 a 11, incluindo SC-009; commit da fase
 
 **Checkpoint**: nomes consistentes e pesquisa que ajuda a corrigir
 

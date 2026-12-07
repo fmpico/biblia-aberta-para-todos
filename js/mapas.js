@@ -6,7 +6,7 @@ function mapCard(m){
   const pic=B.svg?`<div class="mini">${drawnSVG(B.svg)}</div>`:`<div class="mini"><img src="mapas/${m.base}-mini.jpg" alt="" loading="lazy"></div>`;
   return`<a class="map" href="#${m.id}">${pic}<span class="tag">${m.rota?'Rota interativa':'Mapa'}</span><h3>${esc(m.t)}</h3></a>`;
 }
-function maps(){view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral</a></div><h1 class="bt">Mapas bíblicos</h1>
+function maps(){view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">Mapas bíblicos</h1>
  <p class="small">Siga as rotas passo a passo, com o versículo de cada lugar, ou amplie os mapas históricos.</p>
  <h2 class="t-sec sm">Rotas interativas</h2><div class="maps">${MAPS.filter(m=>m.rota).map(mapCard).join('')}</div>
  <h2 class="t-sec lg">Atlas histórico</h2><div class="maps">${MAPS.filter(m=>!m.rota).map(mapCard).join('')}</div>`}
@@ -47,7 +47,7 @@ const related=bs=>bs.map(id=>`<a href="#${id}">${esc(BY[id].name)}</a>`).join(',
 
 function routeView(id){
   const R=ROUTES[id],B=BASES[R.base];
-  view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral</a><a href="#mapas">Todos os mapas</a></div>
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#mapas">Todos os mapas</a></div>
   <h1 class="bt">${esc(R.t)}</h1><p class="lead">${esc(R.intro)}</p>
   <div class="mapwrap">${mapShell}
    <aside class="steps"><div class="stepcard" id="sc" aria-live="polite"></div>
@@ -107,7 +107,7 @@ function routeView(id){
 }
 function atlasView(id){
   const A=ATLAS[id],B=BASES[A.base];
-  view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral</a><a href="#mapas">Todos os mapas</a></div>
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#mapas">Todos os mapas</a></div>
   <h1 class="bt">${esc(A.t)}</h1><p class="lead">${esc(A.d)} Arraste para mover e use a roda do mouse, os botões ou dois dedos para ampliar. Os nomes estão em inglês, como no atlas original.</p>
   <div class="mapwrap one">${mapShell}</div>
   <p class="small cred">Mapa: ${esc(B.cr)}</p><p class="small">Livros relacionados: ${related(A.books)}</p>`;

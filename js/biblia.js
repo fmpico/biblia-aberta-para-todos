@@ -64,12 +64,12 @@ const aplicarBarras=raiz=>raiz.querySelectorAll('.meter i[data-p]').forEach(i=>{
 
 function home(){
   const col=(t,title)=>`<section class="sec"><h2>${title}</h2><div class="small">${BOOKS.filter(b=>b.t==t).length} livros</div><ul class="books">${BOOKS.filter(b=>b.t==t).map(b=>{const d=bookDone(b);return`<li><a href="#${b.id}">${esc(b.name)}<span>${b.n} cap. · ${d} lidos</span>${meter(d/b.n*100)}</a></li>`}).join('')}</ul></section>`;
-  view.innerHTML=`<h2 class="t-livros">Sumário geral</h2><div class="cols">${col('AT','Antigo Testamento')}${col('NT','Novo Testamento')}</div>`;
+  view.innerHTML=`<h2 class="t-livros">Todos os livros</h2><div class="cols">${col('AT','Antigo Testamento')}${col('NT','Novo Testamento')}</div>`;
   aplicarBarras(view);
 }
 function book(b){
   const d=bookDone(b),rel=MAPS.filter(m=>m.b.includes(b.id));
-  view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral da Bíblia</a></div>
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div>
   <h1 class="bt">${esc(b.name)}</h1><div class="small">${b.t=='AT'?'Antigo':'Novo'} Testamento · ${b.n} capítulo${b.n>1?'s':''} · ${d} lido${d==1?'':'s'}</div>${meter(d/b.n*100)}
   <h2 class="t-sec">Capítulos</h2>
   <nav class="chaps" aria-label="Capítulos de ${esc(b.name)}">${Array.from({length:b.n},(_,i)=>{const c=i+1,ok=done.has(b.id+'-'+c);return`<a href="#${b.id}-${c}" class="${ok?'ok':''}" aria-label="Capítulo ${c}${ok?', lido':''}">${c}</a>`}).join('')}</nav>
@@ -84,7 +84,7 @@ async function read(b,c,keepScroll){
   const sy=scrollY;
   const prev=c>1?`#${b.id}-${c-1}`:null,next=c<b.n?`#${b.id}-${c+1}`:null;
   view.innerHTML=`<article class="read">
-  <div class="crumb"><a href="#sumario">← Sumário geral</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
+  <div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
   <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
   ${verses(ch,1,1e9,true)}
   ${ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
@@ -112,7 +112,7 @@ function capa(){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
   hero.hidden=h!='sumario';
-  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&(ROUTES[h]||ATLAS[h]))));
+  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
   const m=h.match(/^(.+)-(\d+)$/);
   if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
@@ -127,20 +127,30 @@ function findBook(s){
   const k=key(s);if(LOOSE[k])return LOOSE[k];
   if(k.length>=3)return BOOKS.find(b=>key(b.name).startsWith(k));
 }
+// "Você quis dizer…?": livro com nome ou abreviação a até 2 letras de distância (1 se a entrada for curta); empate não sugere
+function distancia(a,b){const d=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]}
+function sugerirLivro(s){
+  const k=key(s);if(!k)return null;let melhor=null,md=Infinity,empate=false;
+  for(const b of BOOKS)for(const c of new Set([key(b.name),key(b.ab)])){const d=distancia(k,c);
+    if(d<md){md=d;melhor=b;empate=false}else if(d==md&&melhor!==b)empate=true}
+  return md<=(k.length<=4?1:2)&&!empate?melhor:null;
+}
 async function search(q){
   const res=document.getElementById('res');q=q.trim();
   const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
   const b=m&&findBook(m[1]);
-  const help='<p>Exemplos: <b>João 3:16</b>, <b>Salmos 23</b>, <b>1 Coríntios 13:4-7</b>, <b>Gn 1:1</b>.</p>';
-  if(!b){res.innerHTML=`<h2 id="rt">Não encontrado</h2><div class="err">Não reconheci o livro em “${esc(q)}”.${help}</div>`;return abrirPainel()}
+  const help='<p>Formatos que funcionam: <b>João 3:16</b>, <b>Salmos 23</b>, <b>1 Coríntios 13:4-7</b>, <b>Gn 1:1</b>.</p>';
+  if(!b){const s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
+    res.innerHTML=`<h2 id="rt">Não encontrado</h2><div class="err">Não encontrei o livro “${esc(q)}”.${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:help}</div>`;return abrirPainel()}
   const c=+m[2]||0;
   if(!c){res.innerHTML=`<h2 id="rt">${esc(b.name)}</h2><p>${b.n} capítulos.</p><a class="btn main" href="#${b.id}" data-close>Abrir catálogo de capítulos</a>`;return abrirPainel()}
-  if(c>b.n){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2><div class="err">${esc(b.name)} tem ${b.n} capítulo${b.n>1?'s':''}.${help}</div>`;return abrirPainel()}
+  if(c>b.n){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2><div class="err">${esc(b.name)} tem ${b.n>1?b.n+' capítulos. Tente um número de 1 a '+b.n:'só 1 capítulo. Tente '+esc(b.name)+' 1'}.</div>`;return abrirPainel()}
   res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${loading}`;abrirPainel();
   let ch;try{ch=await chapter(b,c)}catch(e){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${failed}`;return}
   const max=ch.v.length?ch.v[ch.v.length-1][0]:0,a=+m[3]||1,z=m[3]?Math.min(Math.max(+m[4]||a,a),max):max;
   const ref=`${b.name} ${c}${m[3]?':'+a+(z>a?'-'+z:''):''}`;
-  if(a>max){res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="err">${esc(b.name)} ${c} tem ${max} versículos.</div>`;return}
+  if(a>max){res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="err">${esc(b.name)} ${c} tem ${max} versículos. Tente um número de 1 a ${max}.</div>`;return}
   const ns=ch.n.map((n,j)=>[n,j]).filter(([n])=>n[0]>=a&&n[0]<=z);
   res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="small sub sm">Nova Bíblia Viva</div>
   ${verses(ch,a,z,false)}

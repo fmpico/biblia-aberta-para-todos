@@ -106,3 +106,11 @@ footer{border-top:1px solid var(--line)}
 .pager{display:flex;gap:10px}
 .p-acao{margin-top:20px}
 .f1{margin:0 0 8px}.f2{margin:0}
+/* Rodapé de uma linha; os créditos completos abrem logo abaixo */
+.rodape{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.creditos summary{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.creditos summary:hover{color:var(--gold)}
+.creditos[open]{flex-basis:100%}.creditos[open] summary{margin-bottom:6px}
+/* Sugestão da pesquisa ("Você quis dizer…?") */
+.sug{display:inline-flex;align-items:center;margin:10px 0 4px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:16px}
+.sug:hover{background:var(--card)}

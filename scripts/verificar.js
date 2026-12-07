@@ -61,6 +61,20 @@ regra('estilos-inline', c => {
   return erros;
 });
 
+// C4 regra 4 — nenhum texto substituído pela revisão de copy (seção 5.3 do CLAUDE.md) pode voltar
+const TEXTOS_ANTIGOS = ['Sumário geral', '>Sumário<', 'Marcar capítulo como concluído', 'Capítulo concluído',
+  'Pesquisar: João 3:16', 'Não reconheci o livro', 'Começar por Gênesis 1', 'Continuar a leitura',
+  'A Palavra em linguagem de hoje', 'capítulos concluídos', 'Rota interativa', 'Rotas interativas',
+  'Siga as rotas passo a passo'];
+regra('textos-antigos', c => {
+  const erros = [];
+  for (const f of c.arquivosDoSite()) {
+    const txt = c.ler(f);
+    for (const t of TEXTOS_ANTIGOS) if (txt.includes(t)) erros.push(`${f} ainda tem "${t}"`);
+  }
+  return erros;
+});
+
 // C4 regra 6 — vercel.json válido, com cabeçalhos de segurança e de cache (FR-022, FR-023)
 regra('vercel', c => {
   let cfg;
