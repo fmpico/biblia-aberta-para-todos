@@ -17,13 +17,23 @@
   concluída, conferida e comitada antes da seguinte, no mesmo PR.
 - Q: O exílio e o retorno ficam numa rota só ou em duas? → A: Uma rota, "O exílio e o retorno", com
   cerca de 13 passos e o percurso de ida e volta.
+- Q: Como a rota de Elias mostra a fuga para o Horebe, que fica fora do mapa do reino? → A: O passo
+  fica em Berseba, no limite do deserto ("Elias foge para o deserto"), e a narração conta que ele
+  caminha 40 dias até o Horebe; o Horebe não vira ponto no mapa e o mapa do reino não muda.
+- Q: As conferências automáticas novas (narração de até 30 palavras, lugares dentro do mapa) valem só
+  para as rotas novas ou para todas? → A: Para todas as 15 rotas; os textos atuais que passarem do
+  limite são corrigidos agora (hoje, só o passo de Siló, em "As 12 tribos", com 33 palavras).
+- Q: Na rota do exílio, a linha mostra só o caminho de Judá ou também a deportação de Israel? → A:
+  Duas linhas: uma para Israel (Samaria → Assíria) e outra para Judá (Jerusalém → Babilônia →
+  Jerusalém); o visualizador passa a desenhar mais de um percurso por rota.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Seguir Elias e Eliseu pelo mapa (Priority: P1)
 
 Quem lê 1 e 2 Reis abre o mapa "Elias e Eliseu" e acompanha, passo a passo, os lugares por onde os
-dois profetas passaram: o riacho de Querite, Sarepta, o monte Carmelo, a fuga para o Horebe, o
+dois profetas passaram: o riacho de Querite, Sarepta, o monte Carmelo, a fuga pelo deserto a partir
+de Berseba (a caminho do Horebe), o
 chamado de Eliseu, a subida de Elias ao céu junto ao Jordão, Jericó, Suném, Dotã. Cada passo mostra
 o lugar no mapa, um título que conta o que aconteceu, uma ou duas frases e o versículo da Nova
 Bíblia Viva.
@@ -89,8 +99,11 @@ Mesopotâmia e volta, com o versículo de cada passo.
 
 1. **Given** a página de mapas, **When** o leitor procura o exílio, **Then** encontra a rota num grupo
    entre "Reino" e "Jesus".
-2. **Given** a rota aberta, **When** o leitor avança, **Then** a linha do percurso mostra a ida para o
-   cativeiro e a volta para Jerusalém.
+2. **Given** a rota aberta, **When** o leitor avança, **Then** uma linha mostra a deportação de Israel
+   (Samaria → Assíria) e outra, a ida de Judá para a Babilônia e a volta para Jerusalém.
+3. **Given** as duas linhas no mapa, **When** o leitor lê a legenda, **Then** sabe qual linha é de
+   Israel e qual é de Judá sem depender só da cor (por exemplo, linha cheia e linha tracejada,
+   descritas na legenda).
 
 ---
 
@@ -118,8 +131,9 @@ ordem de Apocalipse 2–3 e o cartão na página de Apocalipse.
 ### Edge Cases
 
 - **Lugar fora da área do mapa de base** (por exemplo, o monte Horebe, ao sul do mapa do reino): o
-  passo precisa ficar visível; a rota usa um mapa de base que inclua todos os seus lugares.
-- **Local de identificação incerta** (Querite, Horebe, Tisbe, o lugar da subida de Elias): marcador
+  passo fica no último lugar visível do caminho (Berseba) e a narração cita o destino; o mapa de base
+  não é ampliado, para não mudar as rotas atuais.
+- **Local de identificação incerta** (Querite, Tisbe, o lugar da subida de Elias): marcador
   vazado e menção curta na narração ou na legenda ("localização incerta", "a tradição identifica…"),
   sem esconder nem exagerar.
 - **Nomes com grafia diferente na Nova Bíblia Viva** (por exemplo, Sarepta/Zarefate, Senaqueribe): o
@@ -166,11 +180,15 @@ ordem de Apocalipse 2–3 e o cartão na página de Apocalipse.
 - **FR-014**: A capa MUST continuar mostrando o número correto de mapas interativos.
 - **FR-015**: As rotas MUST funcionar a partir de 360 px, nos temas claro e escuro, com o arrastar, a
   pinça e os botões de zoom das rotas atuais, sem estilos ou scripts embutidos na página.
+- **FR-016**: Uma rota MUST poder ter mais de um percurso (linha); "O exílio e o retorno" usa dois,
+  distinguidos por cor e por traço, e a legenda explica cada um. As rotas com um percurso só continuam
+  desenhadas como hoje.
 
 ### Key Entities
 
 - **Rota**: título, introdução, legenda, mapa de base, livros relacionados, grupo, ampliação por
-  passo, lugares, ordem do percurso, passos e, quando houver, áreas.
+  passo, lugares, um ou mais percursos (cada um, uma sequência de lugares), passos e, quando houver,
+  áreas.
 - **Lugar**: nome (grafia da NBV), posição e certeza (provável ou incerto).
 - **Passo**: lugar, título do acontecimento, narração e referência ao versículo (livro, capítulo,
   versículo inicial e final).
@@ -188,8 +206,11 @@ ordem de Apocalipse 2–3 e o cartão na página de Apocalipse.
 - **SC-004**: Um leitor abre uma rota nova a partir da página de um livro relacionado em até 2 toques.
 - **SC-005**: As rotas novas não apresentam rolagem lateral em 360 px e passam no contraste AA nos dois
   temas, como as atuais.
-- **SC-006**: As rotas atuais continuam iguais (mesmos passos, mesma ordem na página de mapas, exceto
-  pelos cartões novos).
+- **SC-006**: As rotas atuais continuam com os mesmos passos, lugares e versículos, na mesma ordem da
+  página de mapas (exceto pelos cartões novos); só muda a narração dos passos que passam de 30
+  palavras, encurtada sem mudar o sentido.
+- **SC-007**: A verificação automática confere, em todas as rotas, a narração de até 30 palavras e que
+  todos os lugares ficam dentro do mapa de base, e acusa qualquer passo fora da regra.
 
 ## Assumptions
 
@@ -201,4 +222,5 @@ ordem de Apocalipse 2–3 e o cartão na página de Apocalipse.
 - As datas citadas nas narrações são as aproximações usuais (por exemplo, a queda de Samaria em
   722 a.C. e a de Jerusalém em 586 a.C.).
 - O texto bíblico não é alterado; os versículos vêm de `data/`.
-- Nenhuma mudança no leitor, nos planos de leitura nem nas páginas `/ler/`.
+- Nenhuma mudança no leitor, nos planos de leitura nem nas páginas `/ler/`. Nas rotas atuais, a única
+  mudança é encurtar narrações acima de 30 palavras.
