@@ -81,3 +81,76 @@ function lerHashDaBusca(h){
 // ---- Texto preparado (data-model.md "Texto preparado") -----------------------------------------
 function prepLivro(i,d,vs){d.ch.forEach((ch,ci)=>{for(const [n,t] of ch.v)vs.push({i,b:BOOKS[i].id,c:ci+1,n,t,s:normalizarBusca(t)})})}
 function montarPrep(dados){const vs=[];dados.forEach((d,i)=>prepLivro(i,d,vs));return {livros:BOOKS.map(b=>({id:b.id,at:b.t=='AT'})),vs}}
+
+// ---- Tela #busca-… (contracts/interface.md, "Tela de resultados") ------------------------------
+// O texto completo é baixado só na primeira busca por palavra, com a função de leitura (o que já está
+// no cache é reaproveitado), até 6 livros ao mesmo tempo; depois a busca roda na memória.
+let PREP=null,prepando=null,ULTIMA=null,focoFiltro=null;
+const POR_PAGINA=50;
+function prepararTexto(progresso){
+  if(PREP)return Promise.resolve(PREP);
+  return prepando??=(async()=>{
+    const dados=new Array(BOOKS.length);let prox=0,prontos=0;
+    const trab=async()=>{while(prox<BOOKS.length){const j=prox++;dados[j]=await loadBook(BOOKS[j]);progresso(++prontos)}};
+    try{await Promise.all(Array.from({length:6},trab))}catch(e){prepando=null;throw e}
+    const vs=[];
+    for(let i=0;i<BOOKS.length;i++){prepLivro(i,dados[i],vs);if(i%8==7)await new Promise(r=>setTimeout(r))}
+    return PREP={livros:BOOKS.map(b=>({id:b.id,at:b.t=='AT'})),vs};
+  })();
+}
+// Resultado do termo (data-model.md "Resultado"), guardado para trocar o filtro sem buscar de novo
+function resultado(termo,k){
+  if(ULTIMA&&ULTIMA.termo===termo)return ULTIMA;
+  const itens=[],porLivro={};let totalAT=0,totalNT=0;
+  PREP.vs.forEach((v,i)=>{if(versiculoAtende(v.s,k)){itens.push(i);porLivro[v.b]=(porLivro[v.b]||0)+1;if(PREP.livros[v.i].at)totalAT++;else totalNT++}});
+  return ULTIMA={termo,k,itens,porLivro,totalAT,totalNT};
+}
+const nVers=n=>n==1?'1 versículo':n.toLocaleString('pt-BR')+' versículos';
+const DICA='<p class="small bdica">Dica: use aspas para achar uma expressão exata, como “pão da vida”, e o asterisco para achar o começo de uma palavra, como <b>amor*</b> (amor, amoroso, amores).</p>';
+function itemBusca(i,k){
+  const v=PREP.vs[i],html=vtext(destacar(v.t,faixasDe(v.s,k)),false).replace(/\uE000/g,'<mark>').replace(/\uE001/g,'</mark>');
+  return `<li><a class="bref" href="#${v.b}-${v.c}.${v.n}">${esc(BY[v.b].name)} ${v.c}:${v.n}</a><p class="v">${html}</p></li>`;
+}
+async function telaBusca(){
+  const t=ticket,{termo,filtro}=lerHashDaBusca(location.hash),k=lerConsulta(termo),q=termo.trim();
+  const topo=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt" tabindex="-1">Busca: “${esc(q)}”</h1>`;
+  const focar=()=>{const f=focoFiltro&&view.querySelector(`[data-f="${focoFiltro}"]`);focoFiltro=null;(f||view.querySelector('h1')).focus({preventScroll:!!f})};
+  if(!k.valida){view.innerHTML=topo+`<div class="err" role="status">Use uma palavra mais específica. Palavras como “de” e “que” são ignoradas, a não ser entre aspas.</div>${DICA}`;return focar()}
+  if(!PREP){
+    view.innerHTML=topo+`<p class="bstatus" role="status">Preparando o texto da Bíblia…</p><progress class="bprog" max="${BOOKS.length}" value="0" aria-label="Livros preparados"></progress> <span class="small bconta">0 de ${BOOKS.length} livros</span>`;
+    focar();
+    try{await prepararTexto(n=>{if(t!=ticket)return;const p=view.querySelector('.bprog'),c=view.querySelector('.bconta');if(p)p.value=n;if(c)c.textContent=`${n} de ${BOOKS.length} livros`})}
+    catch(e){if(t==ticket){view.innerHTML=topo+`<div class="err" role="alert">Não foi possível carregar o texto da Bíblia. Verifique a conexão e tente de novo.<br><button class="btn main bretry">Tentar de novo</button></div>`;
+      view.querySelector('.bretry').addEventListener('click',telaBusca)}return}
+    if(t!=ticket)return;
+  }
+  const R=resultado(termo,k);
+  const lista=R.itens.filter(i=>{const v=PREP.vs[i];return filtro=='toda'||(filtro=='at'?PREP.livros[v.i].at:filtro=='nt'?!PREP.livros[v.i].at:v.b==filtro)});
+  if(!R.itens.length){
+    const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/),s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
+    view.innerHTML=topo+`<div class="err bvazio" role="status">Nenhum versículo tem “${esc(q)}”. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
+    const b=view.querySelector('.sug');if(b)b.addEventListener('click',()=>{document.getElementById('q').value=b.dataset.q;search(b.dataset.q)});
+    return focar();
+  }
+  const nome=filtro=='at'?'no Antigo Testamento':filtro=='nt'?'no Novo Testamento':filtro!='toda'?'em '+BY[filtro].name:'';
+  view.innerHTML=topo+`<p class="bstatus" role="status">${nVers(lista.length)} encontrado${lista.length==1?'':'s'}${nome?' '+esc(nome):''}.</p>
+  <ol class="bres">${lista.slice(0,POR_PAGINA).map(i=>itemBusca(i,R.k)).join('')}</ol>
+  <p class="bmais"></p>${DICA}`;
+  let mostrados=Math.min(POR_PAGINA,lista.length);
+  const mais=view.querySelector('.bmais'),ol=view.querySelector('.bres');
+  const botaoMais=()=>{const r=lista.length-mostrados;mais.innerHTML=r>0?`<button class="btn">Mostrar mais (restam ${r.toLocaleString('pt-BR')})</button>`:''};
+  botaoMais();
+  mais.addEventListener('click',e=>{if(!e.target.closest('button'))return;
+    const ini=mostrados;mostrados=Math.min(mostrados+POR_PAGINA,lista.length);
+    ol.insertAdjacentHTML('beforeend',lista.slice(ini,mostrados).map(i=>itemBusca(i,R.k)).join(''));
+    botaoMais();ol.children[ini].querySelector('a').focus()});
+  focar();
+}
+// Título da aba (contracts/interface.md, "Endereços")
+const tituloBusca=()=>`“${lerHashDaBusca(location.hash).termo.trim()}” · Busca`;
+// #<livro>-<cap>.<v>: o capítulo abre com o versículo em evidência (research R6)
+async function lerVersiculo(b,c,n){
+  const t=ticket+1;await read(b,c);if(t!=ticket)return;
+  const el=document.getElementById('v'+n);if(!el)return;
+  el.classList.add('vfoco');el.setAttribute('tabindex','-1');el.scrollIntoView({block:'center'});el.focus({preventScroll:true});
+}

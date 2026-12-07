@@ -109,7 +109,8 @@ function capa(){
 const SITE='Bíblia Aberta para Todos';
 function tituloTela(h){
   const pl=tituloPlano(h);if(pl)return pl+' · '+SITE;
-  const m=h.match(/^(.+)-(\d+)$/);
+  if(h.startsWith('busca-'))return tituloBusca()+' · '+SITE;
+  const m=h.match(/^(.+)-(\d+)(?:\.\d+)?$/);
   const nome=m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n?BY[m[1]].name+' '+(+m[2])
     :BY[h]?BY[h].name:h=='mapas'?'Mapas bíblicos':ROUTES[h]?ROUTES[h].t:ATLAS[h]?ATLAS[h].t:null;
   return nome?nome+' · '+SITE:SITE+' · A Bíblia inteira em linguagem de hoje';
@@ -120,8 +121,10 @@ function route(){
   hero.hidden=h!='sumario';
   document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
-  const m=h.match(/^(.+)-(\d+)$/);
+  const m=h.match(/^(.+)-(\d+)$/),mv=h.match(/^(.+)-(\d+)\.(\d+)$/);
   if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
+  else if(h.startsWith('busca-'))telaBusca();
+  else if(mv&&BY[mv[1]]&&+mv[2]>=1&&+mv[2]<=BY[mv[1]].n)lerVersiculo(BY[mv[1]],+mv[2],+mv[3]);
   else if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
   if(h=='sumario')capa();
