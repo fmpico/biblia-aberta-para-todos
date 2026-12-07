@@ -35,7 +35,7 @@ Nenhum endereço atual muda. A capa mostra "15 mapas interativos" para o visitan
 
 | Regra | Confere | Abrangência |
 |---|---|---|
-| `narracao` (nova) | 1 a 2 frases e até 30 palavras por passo ("a.C." e "d.C." não contam como fim de frase) | Todas as rotas |
+| `narracao` (nova) | 1 a 2 frases e até 30 palavras por passo ("a.C." e "d.C." não contam como fim de frase; `!”.` e `?”.` contam como um fim só) | Todas as rotas |
 | `limites` (nova) | Todo lugar de `P` dentro de `0..w` × `0..h` do mapa de base | Todas as rotas |
 | `percursos` (nova) | Ids de `path` e `extra` existem em `P`; `extra` com 2 ou mais ids; passos apontam para `P`; as quatro rotas novas têm de 8 a 15 passos | Todas as rotas |
 | `titulos`, `versiculos`, `grupos` (existentes) | Título sem o nome do lugar; versículo existe; rota num grupo | Já cobrem as rotas novas |

@@ -37,7 +37,8 @@ Pontos específicos:
 - **Reinos** (`#mapa-reinos`): duas áreas com cores e rótulos escritos; o passo de cada reino
   destaca a área dele; a legenda fala das fronteiras aproximadas.
 - **Exílio** (`#mapa-exilio`): duas linhas distintas por cor e traço, explicadas na legenda; nos
-  passos de Israel, o percurso de Judá não aparece como feito; a linha de Judá vai e volta.
+  passos de Israel, o percurso de Judá não aparece como feito; a ida e a volta de Judá aparecem como
+  traços lado a lado, não sobrepostos.
 - **Igrejas** (`#mapa-igrejas`): oito passos (Patmos e as sete cidades) na ordem de Apocalipse 2–3.
 
 ## 4. Livros relacionados

@@ -48,7 +48,7 @@ de mapas e nas páginas de 1 Reis e 2 Reis.
 **Acceptance Scenarios**:
 
 1. **Given** a página de mapas, **When** o leitor olha o grupo "Reino", **Then** vê o cartão "Elias e
-   Eliseu" depois de "O reino de Davi e Salomão".
+   Eliseu" depois de "O reino de Davi e Salomão" e de "Os reinos de Israel e Judá".
 2. **Given** a rota aberta, **When** o leitor avança os passos, **Then** cada passo amplia o lugar,
    mostra título, narração no presente e o versículo indicado.
 3. **Given** a página do livro 1 Reis ou 2 Reis, **When** o leitor desce até "Mapas deste livro",

@@ -54,7 +54,10 @@ local discutido.
 - **Exílio e retorno (`mundo`)**: Samaria; Nínive 43,15/36,36; Gozã (Tell Halaf) 40,04/36,83; Hala
   41,0/36,6 (0); cidades dos medos, Ecbatana 48,52/34,80 (0); Jerusalém; Ribla 36,55/34,45;
   Carquêmis 38,0/36,83; Babilônia 44,42/32,54; Susã 48,25/32,19. Caminho de Judá pelo Crescente
-  Fértil (Jerusalém → Ribla → Carquêmis → Babilônia), não pelo deserto.
+  Fértil (Jerusalém → Ribla → Carquêmis → Babilônia), não pelo deserto. A volta passa por pontos de
+  passagem sem nome, um pouco deslocados da ida (pela margem oposta do Eufrates e por Tadmor), para
+  que ida e volta fiquem visíveis lado a lado. Neemias parte de Susã (Ne 1.1; 2.1), não da
+  Babilônia.
 - **Sete igrejas (`mediterraneo`)**: Patmos 26,55/37,32; Éfeso 27,34/37,94; Esmirna 27,14/38,42;
   Pérgamo 27,18/39,12; Tiatira 27,84/38,92; Sardes 28,04/38,48; Filadélfia 28,52/38,35; Laodiceia
   29,11/37,84.
@@ -88,4 +91,5 @@ local discutido.
 - **Rationale**: SC-002, SC-003 e SC-007; hoje só o passo de Siló passa de 30 palavras (33) e nenhum
   lugar está fora.
 - **Alternatives considered**: contar frases por ponto final simples (frágil com "a.C."); a contagem
-  de frases ignora abreviações conhecidas ("a.C.", "d.C.").
+  de frases ignora abreviações conhecidas ("a.C.", "d.C.") e conta `!”.` ou `?”.` como um fim só
+  (caso de "Hosana!”." em `mapa-jesus`).
