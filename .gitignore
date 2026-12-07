@@ -1,0 +1,18 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Ferramentas locais (o site não usa npm; isto só evita commits acidentais)
+node_modules/
+*.log
+.env*
+
+# Vercel CLI
+.vercel/
+
+# Configuração local do Claude Code
+.claude/settings.local.json

@@ -28,8 +28,8 @@ implementação terminar.
 
 **Purpose**: ferramenta de verificação que todas as histórias usam
 
-- [ ] T001 Criar `scripts/verificar.js` (Node 18+, sem dependências) com: carregamento de `js/mapas-dados.js` num escopo isolado via `new Function` retornando `ROUTES`, `ATLAS`, `MAPS` e `GRUPOS` (se existir); extração da lista de livros da constante `RAW` de `js/biblia.js`; leitura de `data/<livro>.json` sob demanda; registro de regras e relatório no formato de contracts/interface.md C4 (`ok` por regra, `FALHA [regra] detalhe`, código de saída 0/1)
-- [ ] T002 Rodar `node scripts/verificar.js` sem regras e confirmar saída 0 e tempo < 10 s (SC-010)
+- [X] T001 Criar `scripts/verificar.js` (Node 18+, sem dependências) com: carregamento de `js/mapas-dados.js` num escopo isolado via `new Function` retornando `ROUTES`, `ATLAS`, `MAPS` e `GRUPOS` (se existir); extração da lista de livros da constante `RAW` de `js/biblia.js`; leitura de `data/<livro>.json` sob demanda; registro de regras e relatório no formato de contracts/interface.md C4 (`ok` por regra, `FALHA [regra] detalhe`, código de saída 0/1)
+- [X] T002 Rodar `node scripts/verificar.js` sem regras e confirmar saída 0 e tempo < 10 s (SC-010)
 
 ---
 
