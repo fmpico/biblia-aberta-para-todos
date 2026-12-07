@@ -36,7 +36,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Pesquisa:** aceita formatos como `João 3:16`, `Jo 3.16`, `Sl 23`, `1 Coríntios 13:4-7` e `Gn 1`.
   - O resultado abre num painel lateral só com o que foi pedido, incluindo as notas desses versículos.
   - Distingue Jó (`Jó`) de João (`Jo`).
-- **11 rotas interativas,** com passos, versículos e zoom:
+- **15 rotas interativas,** com passos, versículos e zoom:
   1. Êxodo (15 passos)
   2. Vida de Jesus (15)
   3. 1ª viagem de Paulo (12)
@@ -48,6 +48,10 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
   9. Reino de Davi e Salomão (13)
   10. Mundo do Antigo Testamento (18)
   11. Jerusalém no tempo de Jesus (15)
+  12. Elias e Eliseu (14)
+  13. Os reinos de Israel e Judá (11, com as áreas dos dois reinos)
+  14. O exílio e o retorno (14, com duas linhas: Judá e Israel)
+  15. As sete igrejas do Apocalipse (8)
 - **Atlas histórico:** 7 mapas de Shepherd para ampliar.
 - **Responsivo:** funciona no celular, com arrastar, pinça para ampliar e botões grandes.
 
@@ -167,12 +171,13 @@ Todos os dados ficam em `js/mapas-dados.js`.
     - `certeza`: 1 = provável (marcador cheio), 0 = incerto (marcador vazado).
     - `lado`: `'l'` põe o rótulo à esquerda.
     - Um lugar com nome vazio é só um ponto de passagem da linha.
-  - `path`: ordem do percurso (ids de `P`). Fica vazio em mapas sem percurso.
+  - `path`: ordem do percurso (ids de `P`). Fica vazio em mapas sem percurso. Um passo cujo lugar não está no `path` mantém o andamento do passo anterior.
+  - `extra` (opcional): percursos a mais, desenhados inteiros, em azul pontilhado, no formato `[{ids:[...], nome:'texto da legenda'}]`. Hoje só o exílio usa, para a deportação de Israel.
   - `S`: passos no formato `[idDoLugar, título, texto, [livro, capítulo, versículoInicial, versículoFinal]]`. O versículo é lido de `data/` na hora em que o passo aparece.
   - `A` e `AP` (opcionais): cor e polígono de áreas, como as tribos e o reino. Um passo cujo id existe em `AP` destaca aquela área.
   - `C` (opcional): cidades e montes de apoio, no formato `[nome, lon, lat, 'm' se for monte]`.
 - **`ATLAS`** guarda os mapas de Shepherd sem passos.
-- **`GRUPOS`** ordena a página de mapas e os mapas de cada livro na ordem da história: Patriarcas, Êxodo e conquista, Reino, Jesus, Igreja. O atlas vem sempre por último. **Toda rota nova precisa entrar em um grupo**, senão não aparece na lista (o script de verificação acusa).
+- **`GRUPOS`** ordena a página de mapas e os mapas de cada livro na ordem da história: Patriarcas, Êxodo e conquista, Reino, Exílio e retorno, Jesus, Igreja. O atlas vem sempre por último. **Toda rota nova precisa entrar em um grupo**, senão não aparece na lista (o script de verificação acusa).
 - **Rótulos:** o visualizador esconde os nomes que se sobrepõem. O nome do passo atual tem prioridade, e os outros reaparecem ao ampliar.
 
 **Para criar uma rota nova num mapa já desenhado:**
@@ -187,7 +192,7 @@ Object.assign(ROUTES,{
 });
 ```
 
-Mapas em `DRAWN` usam longitude e latitude, e a conversão para pixels acontece no fim de `mapas-dados.js`. Uma rota nova num mapa desenhado precisa ser incluída nessa conversão. Hoje há dois blocos que fazem isso: o laço geral depois das rotas de Abraão e Paulo, e o laço de `mapa-davi` e `mapa-mundo-at`. O mais simples é acrescentar o id da rota nova no segundo laço.
+Mapas em `DRAWN` usam longitude e latitude, e a conversão para pixels acontece no fim de `mapas-dados.js`. Uma rota nova num mapa desenhado precisa ser incluída nessa conversão. Hoje há dois blocos que fazem isso: o laço geral depois das rotas de Abraão e Paulo, e o laço de `mapa-davi`, `mapa-mundo-at` e das rotas da feature 004. O mais simples é declarar a rota nova antes do segundo laço e acrescentar o id dela nele.
 
 ### 3.6 Rodar no computador
 
@@ -204,7 +209,7 @@ Antes de cada commit, rode a verificação automática (Node 18+, sem instalar n
 node scripts/verificar.js
 ```
 
-Ela confere títulos dos passos, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas e os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas e os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
 
 **Páginas geradas.** Rode `node scripts/gerar-paginas.js` sempre que mudar `data/`, `js/texto.js`, o cabeçalho ou o rodapé de `index.html`, ou o domínio. Ele recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html`; a regra `paginas` da verificação acusa quando você esquece. Para trocar de domínio (por exemplo, ao configurar um domínio próprio), mude a constante `DOMINIO` no topo do gerador e rode-o. Para trocar a imagem de compartilhamento, edite `scripts/compartilhar.svg`, gere um PNG de 1200×630 com outro nome (`compartilhar-v2.png`) e atualize o nome no gerador, na verificação e no `vercel.json`.
 
@@ -342,7 +347,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 1. ~~**Aplicar a revisão de copy** da seção 5~~ — feito na feature `001-revisao-copy` (capa, botões, pesquisa, rodapé, títulos dos passos, ordem dos mapas e cabeçalhos de segurança).
 2. ~~**SEO e compartilhamento**~~ — feito na feature `002-seo-compartilhamento` (título da aba, Open Graph com imagem, `robots.txt`, `sitemap.xml`, páginas `/ler/<livro>/<cap>/` e botão Compartilhar). Falta só enviar o sitemap ao Google Search Console, com a conta do responsável.
 3. ~~**Domínio próprio**~~ — feito: o site está em `https://www.bibliaparatodos.casa` (`bibliaparatodos.casa` redireciona para o `www`). Falta, se quiser, a Vercel Web Analytics.
-4. **Novas rotas:** Elias e Eliseu, os reinos divididos de Israel e Judá, o exílio e o retorno, e as sete igrejas do Apocalipse. Os mapas de base `reino`, `mundo` e `mediterraneo` já servem para elas.
+4. ~~**Novas rotas**~~ — feito na feature `004-novas-rotas` (Elias e Eliseu, os reinos de Israel e Judá, o exílio e o retorno, as sete igrejas do Apocalipse).
 5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
 6. **Busca por palavra** em todo o texto. Exigiria um índice e carregar cerca de 5 MB, então vale avaliar com cuidado.
 7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.

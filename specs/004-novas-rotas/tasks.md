@@ -111,9 +111,9 @@ gerador.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T021 Conferir o quickstart.md seções 2, 5 e 6: capa com "15 mapas interativos" para o visitante novo, ordem dos grupos em `#mapas`, rotas atuais iguais às capturas do T001 e contraste AA das rotas novas nos dois temas
-- [ ] T022 [P] Atualizar `CLAUDE.md`: seção 2 (15 rotas, com as quatro novas), 3.5 (campo `extra` e a regra do andamento de passos fora do percurso), 3.6 (regras `narracao`, `limites` e `percursos`) e seção 6 (item 4 concluído)
-- [ ] T023 Rodar `node scripts/verificar.js` ("Tudo certo", 14 regras), commit, push da branch e PR para a `main`
+- [X] T021 Conferir o quickstart.md seções 2, 5 e 6: capa com "15 mapas interativos" para o visitante novo, ordem dos grupos em `#mapas`, rotas atuais iguais às capturas do T001 e contraste AA das rotas novas nos dois temas
+- [X] T022 [P] Atualizar `CLAUDE.md`: seção 2 (15 rotas, com as quatro novas), 3.5 (campo `extra` e a regra do andamento de passos fora do percurso), 3.6 (regras `narracao`, `limites` e `percursos`) e seção 6 (item 4 concluído)
+- [X] T023 Rodar `node scripts/verificar.js` ("Tudo certo", 14 regras), commit, push da branch e PR para a `main`
 - [ ] T024 Conferir a prévia da Vercel pelo quickstart.md seção 7 (CSP real, console limpo) e marcar no PR
 - [ ] T025 Depois da aprovação do responsável: merge na `main`, conferir a produção em `https://www.bibliaparatodos.casa/#mapas` e apagar a branch
 
