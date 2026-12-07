@@ -145,16 +145,16 @@ qualquer tela com a CSP ativa
 
 ### Tests for User Story 5
 
-- [ ] T037 [US5] Acrescentar a regra `titulos` em `scripts/verificar.js`: fora de `mapa-jerusalem`, nenhum `S[i][1]` igual ao nome do lugar `P[S[i][0]][0]`, comparando sem acentos, sem maiúsculas e sem artigo inicial ("O", "A", "Os", "As") (data-model.md, Rota `S[i][1]`) (C4 regra 1); e a regra `titulos-esperados` com a tabela (rota, lugar, título novo) de FR-018 e FR-019, conferindo cada um dos 51 títulos (C4 regra 7); confirmar que as duas falham hoje
-- [ ] T038 [P] [US5] Acrescentar a regra `versiculos` em `scripts/verificar.js`: para cada passo, livro, capítulo e versículos de `S[i][3]` existem em `data/` (data-model.md, Rota `S[i][3]`) (C4 regra 3); deve passar já hoje
+- [X] T037 [US5] Acrescentar a regra `titulos` em `scripts/verificar.js`: fora de `mapa-jerusalem`, nenhum `S[i][1]` igual ao nome do lugar `P[S[i][0]][0]`, comparando sem acentos, sem maiúsculas e sem artigo inicial ("O", "A", "Os", "As") (data-model.md, Rota `S[i][1]`) (C4 regra 1); e a regra `titulos-esperados` com a tabela (rota, lugar, título novo) de FR-018 e FR-019, conferindo cada um dos 51 títulos (C4 regra 7); confirmar que as duas falham hoje
+- [X] T038 [P] [US5] Acrescentar a regra `versiculos` em `scripts/verificar.js`: para cada passo, livro, capítulo e versículos de `S[i][3]` existem em `data/` (data-model.md, Rota `S[i][3]`) (C4 regra 3); deve passar já hoje
 
 ### Implementation for User Story 5
 
-- [ ] T039 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-paulo`, `mapa-paulo-2`, `mapa-paulo-3` e `mapa-roma` conforme FR-018 e, em `mapa-roma`, "Bons Portos" e "A tempestade" conforme FR-019 (data-model.md, Rota `S[i][1]`)
-- [ ] T040 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-mundo-at` e `mapa-davi` conforme FR-018 e FR-019 (data-model.md, Rota `S[i][1]`)
-- [ ] T041 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-jesus` (Zaqueu, Lázaro) e de `mapa-exodo` ("O mar se abre") conforme FR-018 e FR-019 (data-model.md, Rota `S[i][1]`)
-- [ ] T042 [US5] Em `js/mapas-dados.js`, trocar os 14 títulos de `mapa-tribos` conforme FR-018 (data-model.md, Rota `S[i][1]`)
-- [ ] T043 [US5] Rodar `node scripts/verificar.js` (`titulos` e `versiculos` com `ok`) e percorrer no navegador os passos de Paulo 1, Roma e Tribos; commit da fase
+- [X] T039 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-paulo`, `mapa-paulo-2`, `mapa-paulo-3` e `mapa-roma` conforme FR-018 e, em `mapa-roma`, "Bons Portos" e "A tempestade" conforme FR-019 (data-model.md, Rota `S[i][1]`)
+- [X] T040 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-mundo-at` e `mapa-davi` conforme FR-018 e FR-019 (data-model.md, Rota `S[i][1]`)
+- [X] T041 [US5] Em `js/mapas-dados.js`, trocar os títulos de `mapa-jesus` (Zaqueu, Lázaro) e de `mapa-exodo` ("O mar se abre") conforme FR-018 e FR-019 (data-model.md, Rota `S[i][1]`)
+- [X] T042 [US5] Em `js/mapas-dados.js`, trocar os 14 títulos de `mapa-tribos` conforme FR-018 (data-model.md, Rota `S[i][1]`)
+- [X] T043 [US5] Rodar `node scripts/verificar.js` (`titulos` e `versiculos` com `ok`) e percorrer no navegador os passos de Paulo 1, Roma e Tribos; commit da fase
 
 **Checkpoint**: todas as histórias funcionando
 

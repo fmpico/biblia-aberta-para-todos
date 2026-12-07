@@ -61,6 +61,74 @@ regra('estilos-inline', c => {
   return erros;
 });
 
+// C4 regra 1 — título do passo conta o acontecimento, não repete o nome do lugar (FR-018, FR-019, SC-006).
+// A planta de Jerusalém fica de fora: lá cada passo apresenta um lugar da cidade.
+const semArtigo = s => s.replace(/^(o|a|os|as)\s+/, '');
+regra('titulos', c => {
+  const erros = [];
+  for (const [id, r] of Object.entries(c.mapas.ROUTES)) {
+    if (id === 'mapa-jerusalem') continue;
+    r.S.forEach((s, i) => {
+      const lugar = r.P[s[0]][0];
+      if (semArtigo(c.normalizar(s[1])) === semArtigo(c.normalizar(lugar)))
+        erros.push(`${id} passo ${i + 1}: o título "${s[1]}" repete o lugar "${lugar}"`);
+    });
+  }
+  return erros;
+});
+
+// C4 regra 7 — os 51 títulos novos das tabelas de FR-018 e FR-019, exatamente como na spec.
+// [rota, nome do lugar (primeira ocorrência na rota), título esperado]
+const TITULOS_ESPERADOS = [
+  ['mapa-paulo', 'Icônio', 'Fé e perseguição'], ['mapa-paulo', 'Derbe', 'Hora de voltar'], ['mapa-paulo', 'Atália', 'O último porto'],
+  ['mapa-paulo-2', 'Listra', 'Um novo companheiro'], ['mapa-paulo-2', 'Filipos', 'A primeira convertida em Filipos'],
+  ['mapa-paulo-2', 'Tessalônica', 'Três sábados na sinagoga'], ['mapa-paulo-2', 'Cesareia', 'Missão cumprida'],
+  ['mapa-paulo-3', 'Antioquia da Síria', 'Pelas igrejas da Galácia'], ['mapa-paulo-3', 'Tiro', 'Um aviso dos irmãos'],
+  ['mapa-paulo-3', 'Cesareia', 'Pronto até para morrer'],
+  ['mapa-roma', 'Sidom', 'Um oficial bondoso'], ['mapa-roma', 'Siracusa', 'Três dias de parada'], ['mapa-roma', 'Potéoli', 'Irmãos no caminho'],
+  ['mapa-roma', 'Roma', 'O evangelho na capital'], ['mapa-roma', 'Bons Portos', 'Um aviso ignorado'], ['mapa-roma', 'A tempestade', 'Duas semanas à deriva'],
+  ['mapa-mundo-at', 'Harã', 'O chamado'], ['mapa-mundo-at', 'Eziom-Geber', 'Os navios de Salomão'], ['mapa-mundo-at', 'Tiro', 'Um rei aliado'],
+  ['mapa-mundo-at', 'Sidom', 'Jezabel'], ['mapa-mundo-at', 'Damasco', 'Os rios de Damasco'], ['mapa-mundo-at', 'Carquêmis', 'A batalha decisiva'],
+  ['mapa-mundo-at', 'Nínive', 'Uma cidade arrependida'], ['mapa-mundo-at', 'Susã', 'A capital persa'], ['mapa-mundo-at', 'Caftor (Creta)', 'A origem dos filisteus'],
+  ['mapa-mundo-at', 'Monte Ararate', 'A arca repousa'], ['mapa-mundo-at', 'Ur', 'De onde Abraão partiu'], ['mapa-mundo-at', 'Monte Sinai', 'Deus entrega a Lei'],
+  ['mapa-davi', 'Damasco', 'Os arameus derrotados'], ['mapa-davi', 'Moabe', 'Moabe submetido'], ['mapa-davi', 'Bozra (Edom)', 'Guardas em Edom'],
+  ['mapa-davi', 'Reino de Saul', 'O primeiro rei'], ['mapa-davi', 'Domínio de Davi', 'Um reino que cresce'], ['mapa-davi', 'Rabá', 'A coroa dos amonitas'],
+  ['mapa-jesus', 'Jericó', 'Zaqueu desce da árvore'], ['mapa-jesus', 'Betânia', '“Lázaro, venha para fora!”'],
+  ['mapa-exodo', 'Travessia do mar', 'O mar se abre'],
+  ['mapa-tribos', 'Rúben', 'Pastagens além do Jordão'], ['mapa-tribos', 'Gade', 'As terras de Gileade'],
+  ['mapa-tribos', 'Manassés (leste)', 'Os campos de Basã'], ['mapa-tribos', 'Judá', 'A maior porção'],
+  ['mapa-tribos', 'Simeão', 'Cidades dentro de Judá'], ['mapa-tribos', 'Benjamim', 'Entre Judá e Efraim'],
+  ['mapa-tribos', 'Dã', 'A tribo que mudou de lugar'], ['mapa-tribos', 'Efraim', 'Nas montanhas do centro'],
+  ['mapa-tribos', 'Manassés (oeste)', 'Do Jordão ao mar'], ['mapa-tribos', 'Issacar', 'O vale de Jezreel'],
+  ['mapa-tribos', 'Zebulom', 'As colinas da Galileia'], ['mapa-tribos', 'Aser', 'O litoral do norte'],
+  ['mapa-tribos', 'Naftali', 'À margem do mar da Galileia'], ['mapa-tribos', 'Dã (norte)', 'A conquista de Laís'],
+];
+regra('titulos-esperados', c => {
+  const erros = [];
+  if (TITULOS_ESPERADOS.length !== 51) erros.push(`a tabela tem ${TITULOS_ESPERADOS.length} títulos, e não 51`);
+  for (const [id, lugar, titulo] of TITULOS_ESPERADOS) {
+    const r = c.mapas.ROUTES[id];
+    const passo = r && r.S.find(s => r.P[s[0]][0] === lugar);
+    if (!passo) { erros.push(`${id}: lugar "${lugar}" não encontrado`); continue; }
+    if (passo[1] !== titulo) erros.push(`${id} · ${lugar}: "${passo[1]}" deveria ser "${titulo}"`);
+  }
+  return erros;
+});
+
+// C4 regra 3 — toda referência de passo existe no texto bíblico (data/)
+regra('versiculos', c => {
+  const erros = [];
+  for (const [id, r] of Object.entries(c.mapas.ROUTES)) r.S.forEach((s, i) => {
+    const [livro, cap, v1, v2] = s[3];
+    const d = c.lerLivro(livro), ch = d && d.ch[cap - 1];
+    if (!ch) { erros.push(`${id} passo ${i + 1}: ${livro} ${cap} não existe`); return; }
+    const nums = new Set(ch.v.map(v => v[0]));
+    for (const v of [v1, v2 ?? v1]) if (!nums.has(v)) erros.push(`${id} passo ${i + 1}: ${livro} ${cap}:${v} não existe`);
+    if ((v2 ?? v1) < v1) erros.push(`${id} passo ${i + 1}: intervalo invertido ${v1}-${v2}`);
+  });
+  return erros;
+});
+
 // C4 regra 2 — grupos da página de mapas na ordem da história (FR-015, data-model.md GRUPOS)
 const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Jesus', 'Igreja'];
 regra('grupos', c => {
