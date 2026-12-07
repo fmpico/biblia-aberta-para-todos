@@ -8,6 +8,17 @@
 
 **Input**: User description: "Acessibilidade com leitor de tela em todo o site, com atenção especial aos mapas interativos (CLAUDE.md seção 6, item 8). Quem usa leitor de tela (NVDA, VoiceOver, TalkBack) e quem navega só pelo teclado consegue ler a Bíblia, pesquisar, buscar palavras, marcar capítulos, seguir planos e acompanhar as rotas dos mapas passo a passo, com as mesmas informações de quem vê. Estrutura de títulos e regiões, link para pular ao conteúdo, foco ao trocar de tela, anúncios de mudança, painel de pesquisa como diálogo, notas acessíveis, nomes claros, estados, contraste e foco visível, alvos de 44 px, movimento reduzido. Mapas: alternativa em texto para cada rota, controles por teclado, passo atual anunciado, desenho decorativo escondido ou resumido, legenda e marcadores explicados; atlas com descrição. Verificação automática ampliada e roteiro manual com leitor de tela. Sem build, CSP sem inline, texto da NBV intacto, guia de voz 5.4."
 
+## Clarifications
+
+### Session 2026-12-07
+
+- Q: Como aparece a versão em texto de cada rota? → A: Num botão "Ver a rota em texto", abaixo do
+  mapa, que abre e fecha; útil também para quem enxerga.
+- Q: Quão detalhada é a descrição dos 7 mapas de Shepherd? → A: Uma ou duas frases sobre época e
+  região, mais a lista dos principais reinos, povos e cidades do mapa, com os nomes em português.
+- Q: Com quais leitores de tela o roteiro manual é feito? → A: NVDA no Windows e o leitor de tela do
+  celular do responsável (VoiceOver no iPhone ou TalkBack no Android).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ler um capítulo e marcá-lo como lido sem enxergar a tela (Priority: P1)
@@ -79,8 +90,8 @@ cada um traz lugar, título, narração e versículo; conferir a rota inteira em
    ser lidos em seguida.
 2. **Given** uma rota, **When** o leitor procura a versão em texto, **Then** encontra a lista ordenada
    de todos os passos, com lugar, título, narração e referência do versículo, e se o lugar é provável
-   ou incerto. [NEEDS CLARIFICATION: como a versão em texto aparece para quem enxerga — sempre visível
-   abaixo do mapa, num botão "Ver a rota em texto" que abre e fecha, ou só para o leitor de tela?]
+   ou incerto, num bloco "Ver a rota em texto", abaixo do mapa, que abre e fecha e informa se está
+   aberto.
 3. **Given** o desenho do mapa, **When** o leitor de tela passa por ele, **Then** ouve um resumo curto
    (o que o mapa mostra e quantos passos tem) em vez de dezenas de rótulos soltos.
 4. **Given** os botões de zoom e de passo, **When** o leitor usa só o teclado, **Then** alcança todos,
@@ -112,9 +123,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
 3. **Given** o item do menu da tela atual, **When** o leitor passa por ele, **Then** ouve que é a
    página atual.
 4. **Given** um atlas de Shepherd aberto, **When** o leitor de tela chega à imagem, **Then** ouve uma
-   descrição do que o mapa mostra. [NEEDS CLARIFICATION: quão detalhada é a descrição dos 7 mapas
-   de Shepherd — uma ou duas frases sobre época e região, ou também a lista dos principais reinos e
-   cidades que aparecem no mapa?]
+   descrição do que o mapa mostra: época e região em uma ou duas frases e a lista dos principais
+   reinos, povos e cidades, com os nomes em português.
 5. **Given** o sistema configurado para reduzir movimento, **When** o leitor troca de passo ou de tela,
    **Then** não há animação de deslizar ou de zoom suave.
 
@@ -156,7 +166,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
 - **FR-009**: Todo botão e link MUST ter nome que diga a ação ou o destino; ícones e símbolos (×, +, −,
   ⤢, setas) MUST ter nome em texto; estados MUST ser informados (escolhido, página atual, lido,
   aberto/fechado).
-- **FR-010**: Cada rota de mapa MUST oferecer uma versão em texto com todos os passos na ordem: número,
+- **FR-010**: Cada rota de mapa MUST oferecer, abaixo do mapa, um bloco "Ver a rota em texto" que abre
+  e fecha (fechado ao abrir a rota, para todos) com uma versão em texto com todos os passos na ordem: número,
   lugar, título, narração, referência do versículo e se o lugar é provável ou incerto, mais a
   introdução e a legenda em palavras.
 - **FR-011**: Ao mudar de passo, o leitor de tela MUST anunciar número do passo, total, lugar e título;
@@ -166,7 +177,9 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   botões (lugares e áreas que mudam o passo), que MUST ter nome e ser alcançáveis pelo teclado.
 - **FR-013**: Os controles do mapa (passo anterior, próximo, zoom, mapa inteiro) MUST funcionar pelo
   teclado, com nome e foco visível; as setas MUST continuar mudando o passo quando o mapa tem o foco.
-- **FR-014**: Cada mapa do atlas de Shepherd MUST ter descrição em texto em português, e os cartões da
+- **FR-014**: Cada mapa do atlas de Shepherd MUST ter descrição em texto em português (época e região
+  em uma ou duas frases, mais a lista dos principais reinos, povos e cidades, com nomes em português,
+  visível na página do atlas), e os cartões da
   página de mapas MUST ter imagens com texto alternativo ou marcadas como decorativas quando o nome já
   está no cartão.
 - **FR-015**: Todo elemento interativo MUST ter foco visível com contraste de pelo menos 3:1 e área de
@@ -186,7 +199,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   lugar, certeza, título, narração, referência).
 - **Resumo do desenho**: uma ou duas frases por mapa desenhado ("Mapa do Mediterrâneo oriental com a
   viagem de Paulo a Roma, em 9 passos").
-- **Descrição do atlas**: texto em português para cada um dos 7 mapas de Shepherd.
+- **Descrição do atlas**: para cada um dos 7 mapas de Shepherd, época e região em uma ou duas frases e
+  a lista dos principais reinos, povos e cidades, com nomes em português.
 - **Anúncio**: frase curta lida uma vez quando algo muda sem troca de tela.
 
 ## Success Criteria *(mandatory)*
@@ -203,8 +217,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   do leitor e nas 1.189 páginas `/ler/`.
 - **SC-005**: Todas as tarefas do roteiro manual (ler, marcar, nota, pesquisar, buscar, filtrar, plano,
   rota inteira, atlas) são concluídas só com teclado e com leitor de tela no computador e no celular.
-  [NEEDS CLARIFICATION: com quais leitores de tela o roteiro manual é feito — o responsável tem acesso
-  a NVDA no Windows, VoiceOver no iPhone, TalkBack no Android, ou a só alguns deles?]
+  O roteiro é feito com NVDA no Windows e com o leitor de tela do celular do responsável (VoiceOver no
+  iPhone ou TalkBack no Android).
 - **SC-006**: Contraste de texto AA e de foco e componentes de pelo menos 3:1 em 100% dos elementos
   medidos, nos dois temas.
 - **SC-007**: Nenhuma mudança no texto bíblico de `data/` e nenhum aumento perceptível no tempo de
@@ -218,8 +232,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
 - As introduções, legendas, narrações e títulos dos passos já existentes são reaproveitados na versão em
   texto; não há texto novo de rota além de resumos e descrições.
 - A navegação por `#hash`, o desenho dos mapas e o comportamento visual atual continuam iguais para quem
-  enxerga, exceto o "Pular para o conteúdo" (visível só com foco) e o que a clarificação sobre a versão
-  em texto decidir.
+  enxerga, exceto o "Pular para o conteúdo" (visível só com foco), o bloco "Ver a rota em texto" e a
+  descrição do atlas.
 - A busca por palavra (005) já tem foco no título, região de estado e botões com estado; esta feature
   confere e completa o que faltar nela.
 - O progresso e os planos continuam no navegador; nada muda em `localStorage`.

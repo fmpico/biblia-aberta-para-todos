@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Pendentes 3 marcadores [NEEDS CLARIFICATION] (US3 cenário 2: como aparece a versão em texto da rota; US4 cenário 4: detalhe da descrição do atlas; SC-005: leitores de tela disponíveis para o roteiro manual), à espera das respostas do responsável.
+- Os 3 marcadores [NEEDS CLARIFICATION] foram resolvidos com o responsável (P1: A, P2: B, P3: A) e registrados em Clarifications.
 - Os demais itens passam: a spec descreve o que o leitor ouve e faz, sem nomes de atributos ou código; os critérios usam contagens e ações verificáveis.
