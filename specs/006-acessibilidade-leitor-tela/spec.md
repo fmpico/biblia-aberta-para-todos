@@ -19,6 +19,11 @@
 - Q: Com quais leitores de tela o roteiro manual é feito? → A: NVDA no Windows e o leitor de tela do
   celular do responsável (VoiceOver no iPhone ou TalkBack no Android).
 
+### Session 2026-12-07 (clarify)
+
+- Q: Ao avançar um passo no mapa, quanto o leitor de tela lê sozinho? → A: Número do passo, total,
+  lugar, título e a narração; o versículo fica logo abaixo, para ler com um comando.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ler um capítulo e marcá-lo como lido sem enxergar a tela (Priority: P1)
@@ -86,8 +91,8 @@ cada um traz lugar, título, narração e versículo; conferir a rota inteira em
 **Acceptance Scenarios**:
 
 1. **Given** uma rota aberta, **When** o leitor avança ou volta um passo (botão ou teclado), **Then**
-   o leitor de tela anuncia o número do passo, o lugar e o título, e a narração e o versículo podem
-   ser lidos em seguida.
+   o leitor de tela anuncia o número do passo, o total, o lugar, o título e a narração (por exemplo,
+   "Passo 3 de 9: Malta. Náufragos bem recebidos. …"), e o versículo pode ser lido logo em seguida.
 2. **Given** uma rota, **When** o leitor procura a versão em texto, **Then** encontra a lista ordenada
    de todos os passos, com lugar, título, narração e referência do versículo, e se o lugar é provável
    ou incerto, num bloco "Ver a rota em texto", abaixo do mapa, que abre e fecha e informa se está
@@ -170,8 +175,9 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   e fecha (fechado ao abrir a rota, para todos) com uma versão em texto com todos os passos na ordem: número,
   lugar, título, narração, referência do versículo e se o lugar é provável ou incerto, mais a
   introdução e a legenda em palavras.
-- **FR-011**: Ao mudar de passo, o leitor de tela MUST anunciar número do passo, total, lugar e título;
-  a narração e o versículo MUST estar logo em seguida no conteúdo.
+- **FR-011**: Ao mudar de passo, o leitor de tela MUST anunciar uma vez número do passo, total, lugar,
+  título e narração, sem o versículo; o versículo MUST estar logo em seguida no conteúdo, para ser lido
+  com um comando.
 - **FR-012**: O desenho de cada mapa MUST ser apresentado ao leitor de tela como uma imagem com resumo
   curto; os rótulos e marcadores do desenho MUST não ser lidos um a um, exceto os que funcionam como
   botões (lugares e áreas que mudam o passo), que MUST ter nome e ser alcançáveis pelo teclado.
