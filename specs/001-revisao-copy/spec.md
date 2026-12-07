@@ -8,6 +8,21 @@
 
 **Input**: User description: "Aplicar a revisão de copy da seção 5.3 do CLAUDE.md: capa (título, subtítulo, botões "Começar a ler", "Primeira vez? Comece pelo Evangelho de João", "Explorar os mapas", contadores para novo visitante e para quem já leu com "Continuar: <livro cap>"), navegação e leitura (menu "Livros", link "← Todos os livros", botão "Li este capítulo" / "✓ Lido", placeholder da pesquisa, erro de livro com sugestão "Você quis dizer…?", rodapé de uma linha com link para créditos completos), página de mapas (subtítulo, etiquetas "Passo a passo"/"Atlas histórico", ordem histórica com grupos Patriarcas, Êxodo e conquista, Reino, Jesus, Igreja), introduções das rotas (Êxodo, Abraão, Davi, Tribos, Jerusalém) começando pela história, e títulos dos passos que contam o que aconteceu (Paulo 1, 2, 3, Roma, Mundo do AT, Davi, Jesus, Tribos). Seguir o guia de voz 5.4 e a arquitetura sem build."
 
+## Clarifications
+
+### Session 2026-12-07
+
+- Q: Nesta feature, vamos acrescentar cabeçalhos de segurança à configuração da Vercel? → A: Sim,
+  agora: CSP restrita ao próprio site e ao Google Fonts, `nosniff`, `Referrer-Policy`,
+  `Permissions-Policy` restritiva e proibição de abrir o site em frames de outros sites.
+- Q: Para onde o botão "Continuar" da capa deve levar o leitor que volta? → A: Ao último capítulo
+  aberto; se ele já estiver lido, ao capítulo seguinte (passando ao próximo livro se preciso).
+- Q: A feature deve incluir verificação automática além da conferência manual? → A: Sim, um
+  script sem dependências em `scripts/`, fora da publicação, mais a conferência no navegador.
+- Q: A feature só termina depois de conferida numa prévia publicada na Vercel? → A: Sim:
+  conferência local completa e, no fim, repositório conectado ao GitHub e à Vercel, com uma
+  prévia conferida antes de juntar a branch à principal.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Primeira visita entende o site e escolhe por onde começar (Priority: P1)
@@ -51,11 +66,14 @@ que leva direto ao próximo capítulo.
 
 **Acceptance Scenarios**:
 
-1. **Given** um leitor com 12 capítulos lidos e João 3 como o último lido, **When** abre a capa,
-   **Then** vê "Você já leu 12 capítulos (1% da Bíblia)" e o botão "Continuar: João 4".
-2. **Given** um leitor com 1 capítulo lido, **When** abre a capa, **Then** o texto usa o
+1. **Given** um leitor com 12 capítulos lidos cujo último capítulo aberto foi João 3, já marcado
+   como lido, **When** abre a capa, **Then** vê "Você já leu 12 capítulos (1% da Bíblia)" e o
+   botão "Continuar: João 4".
+2. **Given** um leitor cujo último capítulo aberto foi João 3, ainda não marcado como lido,
+   **When** abre a capa, **Then** o botão é "Continuar: João 3".
+3. **Given** um leitor com 1 capítulo lido, **When** abre a capa, **Then** o texto usa o
    singular ("Você já leu 1 capítulo").
-3. **Given** um leitor na página de um capítulo não lido, **When** toca em "Li este capítulo",
+4. **Given** um leitor na página de um capítulo não lido, **When** toca em "Li este capítulo",
    **Then** o botão passa a mostrar "✓ Lido"; **When** toca de novo, **Then** o capítulo volta a
    não lido e o botão volta a "Li este capítulo".
 
@@ -143,9 +161,13 @@ de FR-018.
 
 - Leitor com progresso abaixo de 1% (por exemplo, 3 capítulos): o resumo diz "menos de 1% da
   Bíblia", e não "0%".
-- Leitor que terminou o último capítulo de um livro: "Continuar" leva ao capítulo 1 do livro
-  seguinte; se o último lido for Apocalipse 22, o botão mostra o primeiro capítulo não lido da
-  Bíblia ou, se todos foram lidos, uma mensagem de parabéns sem botão de continuar.
+- Último capítulo aberto é o último de um livro e já está lido: "Continuar" leva ao capítulo 1
+  do livro seguinte. Se for Apocalipse 22, leva ao primeiro capítulo não lido da Bíblia; se todos
+  foram lidos, a capa mostra uma mensagem de parabéns sem botão de continuar.
+- Leitor que abriu capítulos mas não marcou nenhum: a capa mostra os números do site (FR-003) e
+  também o botão "Continuar" para o último capítulo aberto.
+- Valor de progresso salvo inválido ou adulterado no navegador (capítulo inexistente): é
+  ignorado, e a capa se comporta como se não houvesse último capítulo aberto.
 - Leitor que desmarca todos os capítulos: a capa volta ao estado de novo visitante.
 - Pesquisa ambígua entre Jó e João: a sugestão nunca troca um pelo outro quando a abreviação é
   válida ("Jo" continua sendo João, "Jó" continua sendo Jó).
@@ -170,8 +192,9 @@ de FR-018.
 - **FR-003**: Para quem não tem capítulos lidos, a capa MUST mostrar "66 livros · 1.189 capítulos
   · 11 mapas interativos", com o número de mapas igual ao número real de rotas passo a passo.
 - **FR-004**: Para quem tem capítulos lidos, a capa MUST mostrar "Você já leu N capítulo(s)
-  (P% da Bíblia)" e o botão "Continuar: <Livro> <capítulo>", apontando para o capítulo seguinte
-  ao último lido. Nesse estado, "Começar a ler" deixa de ser o botão principal.
+  (P% da Bíblia)" e o botão "Continuar: <Livro> <capítulo>", apontando para o último capítulo
+  aberto ou, se ele já estiver marcado como lido, para o capítulo seguinte na ordem da Bíblia
+  (passando ao livro seguinte quando for o caso). Nesse estado, "Começar a ler" deixa de ser o botão principal.
 
 **Navegação e leitura**
 
@@ -294,8 +317,37 @@ de FR-018.
 - **FR-020**: Todo texto novo MUST seguir o guia de voz (constituição, Princípio IV): "você",
   presente, botões com verbo, grafia da Nova Bíblia Viva.
 - **FR-021**: O texto bíblico, os versículos dos passos e as rotas, coordenadas e links
-  compartilháveis existentes MUST continuar iguais; a feature muda só textos de interface e
-  textos próprios do site.
+  compartilháveis existentes MUST continuar iguais; a feature muda textos de interface, textos
+  próprios do site e a configuração de segurança da publicação (FR-022 a FR-024).
+
+**Segurança da publicação (Vercel)**
+
+- **FR-022**: Todas as respostas do site publicado MUST trazer: uma política de segurança de
+  conteúdo que só permita scripts, imagens e dados do próprio site e estilos e fontes do próprio
+  site e do Google Fonts, sem scripts inline nem `eval`; `X-Content-Type-Options: nosniff`;
+  `Referrer-Policy: strict-origin-when-cross-origin`; `Permissions-Policy` negando câmera,
+  microfone, geolocalização e pagamento; e proibição de exibição em frames de outros sites.
+- **FR-023**: Os cabeçalhos de cache atuais de `data/` e `mapas/` MUST continuar valendo junto com
+  os de segurança.
+- **FR-024**: Texto digitado pelo leitor (pesquisa) e dados lidos do navegador (progresso) MUST
+  ser exibidos sempre como texto, nunca interpretados como HTML, inclusive na sugestão
+  "Você quis dizer…?" e no botão "Continuar".
+
+**Verificação**
+
+- **FR-025**: O projeto MUST ter uma verificação automática, executada no computador do
+  desenvolvedor com um único comando, sem instalar dependências e fora dos arquivos publicados, que
+  falhe com mensagem clara quando: algum título de passo fora da planta de Jerusalém for igual ao
+  nome do lugar; a ordem ou os grupos da página de mapas divergirem de FR-015; algum passo apontar
+  para livro, capítulo ou versículo inexistente nos dados; algum texto antigo substituído pela
+  seção 5.3 ainda aparecer; ou a configuração da Vercel não for válida ou não tiver os cabeçalhos
+  de FR-022 e FR-023.
+- **FR-026**: A conferência manual no navegador (constituição, Princípio VI) MUST seguir um roteiro
+  escrito com cada tela, a ação e o resultado esperado, cobrindo também o caso de SC-009.
+- **FR-027**: Antes de juntar a branch à principal, o repositório MUST estar publicado no GitHub e
+  conectado à Vercel, e uma prévia publicada da branch MUST ser conferida: cabeçalhos de segurança
+  e de cache presentes nas respostas, console sem bloqueios da política de segurança, e capa,
+  leitura de um capítulo e um mapa funcionando.
 
 ### Key Entities
 
@@ -304,8 +356,8 @@ de FR-018.
 - **Passo**: lugar + título do acontecimento + narração + referência de versículo.
 - **Grupo de mapas**: Patriarcas, Êxodo e conquista, Reino, Jesus, Igreja, Atlas histórico;
   define a ordem de exibição.
-- **Progresso de leitura**: capítulos lidos no navegador; define o estado da capa e o destino de
-  "Continuar".
+- **Progresso de leitura**: capítulos lidos e último capítulo aberto, guardados no navegador;
+  define o estado da capa e o destino de "Continuar".
 
 ## Success Criteria *(mandatory)*
 
@@ -323,9 +375,17 @@ de FR-018.
 - **SC-007**: O crédito integral da licença continua acessível a partir de 100% das páginas de
   leitura, a 1 toque.
 - **SC-008**: As telas conferidas (capa, leitura, pesquisa com erro, dois mapas) funcionam em
-  celular e computador sem erros no console.
+  celular e computador sem erros no console, incluindo nenhum bloqueio da política de segurança.
+- **SC-009**: Uma pesquisa com o texto `<img src=x onerror=alert(1)>` mostra esse texto literal na
+  mensagem de erro e não executa nada.
+- **SC-010**: A verificação automática termina sem falhas em menos de 10 segundos.
+- **SC-011**: Na prévia publicada, 100% dos cabeçalhos de FR-022 e FR-023 aparecem nas respostas
+  da página inicial, de um arquivo de `data/` e de uma imagem de `mapas/`.
 
 ## Assumptions
+
+- Criar o repositório no GitHub e o projeto na Vercel exige login nas contas do responsável; essas
+  etapas são feitas por ele ou com a autorização dele no momento.
 
 - Os 6 títulos de tribo do CLAUDE.md eram exemplos; os demais títulos de tribo em FR-018 foram
   propostos com base em Josué 13 a 19 e Juízes 18 e podem ser ajustados na revisão.
