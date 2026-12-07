@@ -2,6 +2,8 @@
 // Scripts clássicos (sem módulos e sem build): as constantes ficam no escopo global e os arquivos são carregados em ordem pelo index.html.
 
 const dr=document.getElementById('drawer');
+// "Pular para o conteúdo": no leitor, leva o foco ao conteúdo sem trocar o #hash (o roteador abriria a capa)
+document.querySelector('.pular').addEventListener('click',e=>{e.preventDefault();document.getElementById('conteudo').focus()});
 function abrirPainel(){dr.classList.add('open');dr.querySelector('.x').focus()}
 function fecharPainel(){dr.classList.remove('open')}
 dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return fecharPainel();

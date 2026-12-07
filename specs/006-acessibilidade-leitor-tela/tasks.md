@@ -30,7 +30,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: regra de verificação escrita primeiro.
 
-- [ ] T001 Escrever a regra `acessibilidade` em `scripts/verificar.js` com os itens de research.md R9 (páginas estáticas, modelos de HTML em `js/*.js`, dados do `ATLAS` e das rotas); rodar e confirmar que falha (sem "Pular", sem `main id="conteudo"`, sem volta das notas, atlas sem `desc`/`itens`)
+- [X] T001 Escrever a regra `acessibilidade` em `scripts/verificar.js` com os itens de research.md R9 (páginas estáticas, modelos de HTML em `js/*.js`, dados do `ATLAS` e das rotas); rodar e confirmar que falha (sem "Pular", sem `main id="conteudo"`, sem volta das notas, atlas sem `desc`/`itens`)
 
 ---
 
@@ -38,10 +38,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: estrutura comum a todas as telas. Bloqueia as histórias.
 
-- [ ] T002 No bloco do cabeçalho de `index.html`: link "Pular para o conteúdo" (`.pular`, `href="#conteudo"`) como primeiro item; `nav` com `aria-label="Principal"`; o `main` passa a `id="conteudo" tabindex="-1"`; região `#anuncio` (`.oculto`, `role="status"`, `aria-live="polite"`) fora do `main` (contracts/interface.md, "Em todas as páginas"; research R3, R4)
-- [ ] T003 [P] Em `css/estilo.css`, seção "Acessibilidade (feature 006)": `.pular` escondido até receber foco (visível no topo, contraste AA, 44 px), `main:focus` sem contorno, foco visível nos itens novos
-- [ ] T004 Em `js/iniciar.js`: clique em `.pular` cancela a navegação e leva o foco ao `main` (research R3); em `js/biblia.js`: `anunciar(texto)` (research R4), `aria-current="page"` na navegação (trocar o atributo booleano atual) e foco pendente no roteador com observador que leva o foco ao primeiro `h1` da tela nova, ou ao `h1` da capa, exceto na primeira carga (data-model.md `Estado de foco.focoPendente`; research R2)
-- [ ] T005 Em `scripts/gerar-paginas.js`, o `main` das páginas `/ler/` e `404.html` com `id="conteudo" tabindex="-1"`; rodar o gerador; conferir no navegador capa, leitura, pesquisa e dois mapas sem mudança visual além do "Pular" com foco; commit da fase
+- [X] T002 No bloco do cabeçalho de `index.html`: link "Pular para o conteúdo" (`.pular`, `href="#conteudo"`) como primeiro item; `nav` com `aria-label="Principal"`; o `main` passa a `id="conteudo" tabindex="-1"`; região `#anuncio` (`.oculto`, `role="status"`, `aria-live="polite"`) fora do `main` (contracts/interface.md, "Em todas as páginas"; research R3, R4)
+- [X] T003 [P] Em `css/estilo.css`, seção "Acessibilidade (feature 006)": `.pular` escondido até receber foco (visível no topo, contraste AA, 44 px), `main:focus` sem contorno, foco visível nos itens novos
+- [X] T004 Em `js/iniciar.js`: clique em `.pular` cancela a navegação e leva o foco ao `main` (research R3); em `js/biblia.js`: `anunciar(texto)` (research R4), `aria-current="page"` na navegação (trocar o atributo booleano atual) e foco pendente no roteador com observador que leva o foco ao primeiro `h1` da tela nova, ou ao `h1` da capa, exceto na primeira carga (data-model.md `Estado de foco.focoPendente`; research R2)
+- [X] T005 Em `scripts/gerar-paginas.js`, o `main` das páginas `/ler/` e `404.html` com `id="conteudo" tabindex="-1"`; rodar o gerador; conferir no navegador capa, leitura, pesquisa e dois mapas sem mudança visual além do "Pular" com foco; commit da fase
 
 **Checkpoint**: navegação com foco no título e "Pular" funcionando em todas as páginas.
 

@@ -33,6 +33,21 @@ const save=()=>{try{localStorage.setItem('biblia-lidos',JSON.stringify([...done]
 const bookDone=b=>{let k=0;for(let c=1;c<=b.n;c++)if(done.has(b.id+'-'+c))k++;return k};
 
 const view=document.getElementById('view'),hero=document.getElementById('hero');
+// Acessibilidade (006): anúncios curtos para o leitor de tela, numa região única (research R4).
+// A região é esvaziada antes, para que a mesma frase dita duas vezes também seja lida.
+function anunciar(texto){const a=document.getElementById('anuncio');if(!a)return;a.textContent='';setTimeout(()=>{a.textContent=texto},60)}
+// Foco no título a cada troca de tela, exceto na primeira carga (research R2). Telas que carregam texto
+// mostram o título só quando o conteúdo chega; o observador espera por ele. Se a tela já levou o foco a
+// algo dentro do conteúdo (busca, plano), nada muda.
+let focoPendente=false,primeiraTela=true;
+function focarTitulo(){
+  if(!focoPendente)return;
+  const h=hero.hidden?view.querySelector('h1'):hero.querySelector('h1');if(!h)return;
+  focoPendente=false;
+  const a=document.activeElement;if(a&&a!==document.body&&view.contains(a))return;
+  h.tabIndex=-1;h.focus({preventScroll:true});
+}
+new MutationObserver(focarTitulo).observe(view,{childList:true,subtree:true});
 // Barra de progresso: a largura é aplicada depois via CSSOM (aplicarBarras), porque a CSP não libera estilos inline
 const meter=p=>`<div class="meter" aria-hidden="true"><i data-p="${(+p||0).toFixed(1)}"></i></div>`;
 const aplicarBarras=raiz=>raiz.querySelectorAll('.meter i[data-p]').forEach(i=>{i.style.width=i.dataset.p+'%'});
@@ -119,7 +134,9 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
   document.title=tituloTela(h);
   hero.hidden=h!='sumario';
-  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'))));
+  document.querySelectorAll('nav a[data-n]').forEach(a=>{const on=a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'));
+    if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  focoPendente=!primeiraTela;primeiraTela=false;
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
   const m=h.match(/^(.+)-(\d+)$/),mv=h.match(/^(.+)-(\d+)\.(\d+)$/);
   if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
@@ -129,6 +146,7 @@ function route(){
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
   if(h=='sumario')capa();
   window.scrollTo(0,0);
+  focarTitulo();
 }
 
 // Pesquisa: mostra só o que foi pedido

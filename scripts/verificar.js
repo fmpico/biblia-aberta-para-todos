@@ -438,6 +438,56 @@ regra('busca', c => {
   return erros;
 });
 
+// 006 · acessibilidade — páginas estáticas (index, 404, /ler/), modelos de HTML em js/*.js e dados do
+// atlas e das rotas (FR-001 a FR-003, FR-007, FR-009, FR-012, FR-014, FR-017; research R9).
+const ARIA_OK = new Set(['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-hidden', 'aria-live', 'aria-modal', 'aria-current',
+  'aria-pressed', 'aria-expanded', 'aria-controls', 'aria-atomic', 'aria-disabled', 'aria-roledescription']);
+const ROLE_OK = new Set(['search', 'dialog', 'alertdialog', 'status', 'alert', 'img', 'group', 'region', 'list', 'listitem']);
+const semTags = s => s.replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/gi, 'x').trim();
+function conferirMarcacao(nome, t, erros) {
+  for (const m of t.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) erros.push(`${nome}: imagem sem alt: ${m[0].slice(0, 60)}`);
+  for (const tag of ['a', 'button']) for (const m of t.matchAll(new RegExp(`<${tag}\b([^>]*)>([\s\S]*?)</${tag}>`, 'g')))
+    if (!semTags(m[2]) && !/aria-label=/.test(m[1])) erros.push(`${nome}: <${tag}> sem nome: ${m[0].slice(0, 70)}`);
+  for (const m of t.matchAll(/tabindex="?(\d+)/g)) if (+m[1] > 0) erros.push(`${nome}: tabindex positivo (${m[1]})`);
+  for (const m of t.matchAll(/\s(aria-[a-z]+)=/g)) if (!ARIA_OK.has(m[1])) erros.push(`${nome}: atributo ${m[1]} fora da lista permitida`);
+  for (const m of t.matchAll(/\srole="([a-z]+)"/g)) if (!ROLE_OK.has(m[1])) erros.push(`${nome}: role="${m[1]}" fora da lista permitida`);
+}
+regra('acessibilidade', c => {
+  const erros = [];
+  const conta = (t, re) => (t.match(re) || []).length;
+  const paginas = ['index.html', '404.html', ...listarLer()];
+  // Nas páginas, o mesmo problema é agrupado: "<problema> (N páginas, ex.: <arquivo>)"
+  const grupos = new Map();
+  const anota = (f, msg) => { const g = grupos.get(msg) || { n: 0, ex: f }; g.n++; grupos.set(msg, g); };
+  for (const f of paginas) {
+    if (!fs.existsSync(path.join(RAIZ, f))) continue;
+    const t = c.ler(f), corpo = t.slice(t.indexOf('<body'));
+    const pular = corpo.match(/<a\b[^>]*>[\s\S]*?<\/a>/);
+    if (!pular || !/href="#conteudo"/.test(pular[0]) || semTags(pular[0]) !== 'Pular para o conteúdo') anota(f, 'o primeiro link não é "Pular para o conteúdo" (#conteudo)');
+    if (conta(corpo, /<main\b/g) !== 1 || !/<main\b[^>]*id="conteudo"/.test(corpo)) anota(f, 'falta um único <main id="conteudo">');
+    for (const [re, n] of [[/<header\b/g, 'header'], [/<footer\b/g, 'footer'], [/role="search"/g, 'role="search"']]) if (conta(corpo, re) !== 1) anota(f, `${n} deveria aparecer uma vez`);
+    if (conta(corpo, /<nav\b/g) !== 1 || !/<nav\b[^>]*aria-label=/.test(corpo)) anota(f, 'falta uma navegação principal com nome');
+    if (f !== 'index.html' && conta(corpo, /<h1\b/g) !== 1) anota(f, 'deveria ter exatamente um <h1>');
+    const locais = [];conferirMarcacao(f, corpo, locais);locais.forEach(m => anota(f, m.replace(f + ': ', '')));
+    if (f.startsWith('ler/')) for (const m of corpo.matchAll(/<li id="n(\d+)">([\s\S]*?)<\/li>/g)) {
+      if (!m[2].includes(`href="#fr${m[1]}"`)) anota(f, 'nota sem volta ao versículo (#fr<i>)');
+      if (!corpo.includes(`id="fr${m[1]}"`)) anota(f, 'número de nota sem id="fr<i>"');
+    }
+  }
+  for (const [msg, g] of grupos) erros.push(`${msg} (${g.n} ocorrência${g.n > 1 ? "s" : ""}, ex.: ${g.ex})`);
+  for (const f of fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js'))) conferirMarcacao('js/' + f, c.ler('js/' + f), erros);
+  // Atlas descrito (R8) e rotas completas para a versão em texto (R7)
+  for (const [id, A] of Object.entries(c.mapas.ATLAS)) {
+    if (!A.desc || frasesDe(A.desc) > 2) erros.push(`${id}: falta desc com 1 ou 2 frases`);
+    if (!Array.isArray(A.itens) || A.itens.length < 5) erros.push(`${id}: itens precisa listar pelo menos 5 reinos, povos ou cidades`);
+  }
+  for (const [id, R] of Object.entries(c.mapas.ROUTES)) {
+    if (!R.t || !R.intro) erros.push(`${id}: falta título ou introdução`);
+    R.S.forEach((s, i) => { if (!(R.P[s[0]] && R.P[s[0]][0] && s[1] && s[2] && s[3])) erros.push(`${id}: passo ${i + 1} incompleto para a versão em texto`); });
+  }
+  return erros.length > 40 ? erros.slice(0, 40).concat(`… e mais ${erros.length - 40} falha(s)`) : erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {

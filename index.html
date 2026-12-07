@@ -27,6 +27,7 @@
 <body>
 
 <!-- cabecalho:inicio -->
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header>
   <div class="bar">
     <a class="logo" href="/#sumario"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 7c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 8v17" stroke="currentColor" stroke-width="2"/><path d="M20 6v10l2-2 2 2V6" fill="#e0b45a"/></svg>Bíblia <b>Aberta</b> para Todos</a>
@@ -34,7 +35,7 @@
       <input id="q" name="q" type="search" placeholder="Busque Jo 3:16, Sl 23 ou uma palavra…" aria-label="Busque um versículo, como Jo 3:16 ou Sl 23, ou uma palavra do texto" autocomplete="off">
       <button>Buscar</button>
     </form>
-    <nav><a href="/#sumario" data-n="sumario">Livros</a><a href="/#planos" data-n="planos">Planos</a><a href="/#mapas" data-n="mapas">Mapas</a></nav>
+    <nav aria-label="Principal"><a href="/#sumario" data-n="sumario">Livros</a><a href="/#planos" data-n="planos">Planos</a><a href="/#mapas" data-n="mapas">Mapas</a></nav>
   </div>
 </header>
 <!-- cabecalho:fim -->
@@ -66,7 +67,8 @@
   </div>
 </section>
 
-<main id="app" class="band"><div class="wrap" id="view"></div></main>
+<main id="conteudo" class="band" tabindex="-1"><div class="wrap" id="view"></div></main>
+<div id="anuncio" class="oculto" role="status" aria-live="polite"></div>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="rt">
   <div class="shade" data-close></div>
