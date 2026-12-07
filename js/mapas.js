@@ -54,19 +54,21 @@ function routeView(id){
     <div class="nav2"><button class="btn" id="pv">← Anterior</button><span id="pc" class="small"></span><button class="btn main" id="nx">Próximo →</button></div>
     <ol class="slist" id="sl">${R.S.map((s,i)=>`<li><button data-i="${i}"><b>${i+1}</b> ${esc(R.P[s[0]][0])}</button></li>`).join('')}</ol>
    </aside></div>
-  <div class="legend small">${R.path.length?`<span><i class="lg ok"></i>Local provável</span><span><i class="lg unk"></i>Local incerto</span><span><i class="lg ln"></i>Percurso na ordem do relato</span>`:''}${R.legend?`<span class="lg-txt">${esc(R.legend)}</span>`:''}</div>
+  <div class="legend small">${R.path.length?`<span><i class="lg ok"></i>Local provável</span><span><i class="lg unk"></i>Local incerto</span><span><i class="lg ln"></i>Percurso na ordem do relato</span>${(R.extra||[]).map(e=>`<span><i class="lg ex"></i>${esc(e.nome)}</span>`).join('')}`:''}${R.legend?`<span class="lg-txt">${esc(R.legend)}</span>`:''}</div>
   <p class="small cred">Mapa: ${esc(B.cr)} Nomes e percursos em português acrescentados para este site.</p>
   <p class="small">Livros relacionados: ${related(R.books)}</p>`;
   const box=view.querySelector('.mv'),ov=box.querySelector('.ov');
   // índice de cada passo dentro do percurso
-  let j=0;const at=R.S.map(s=>{while(j<R.path.length&&R.path[j]!=s[0])j++;return j});
+  // um passo fora do percurso (ex.: a deportação de Israel no exílio) mantém o ponto do passo anterior
+  let j=0;const at=R.S.map(s=>{const k=R.path.indexOf(s[0],j);if(k>=0)j=k;return j});
   const used=[...new Set(R.S.map(s=>s[0]))];
   let cur=0;
   let K=1;
   const draw=()=>{const xy=k=>R.P[k][1]+','+R.P[k][2],upto=at[cur],f=n=>(n*K).toFixed(2);
     const done=R.path.slice(0,upto+1).map(xy).join(' '),rest=R.path.slice(upto).map(xy).join(' ');
     const AR=R.AP?Object.entries(R.AP).map(([k,pts])=>{const i=R.S.findIndex(s=>s[0]==k);return`<polygon class="ar ${R.S[cur][0]==k?'on':''}" data-i="${i}" points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="${R.A[k]}" stroke-width="${f(R.S[cur][0]==k?3:1.2)}" ${k=='dn2'?`stroke-dasharray="${f(5)} ${f(4)}"`:''}/>`}).join(''):'';
-    ov.innerHTML=AR+`<polyline class="rt rest" points="${rest}" stroke-width="${f(3)}" stroke-dasharray="${f(7)} ${f(6)}"/><polyline class="rt done" points="${done}" stroke-width="${f(4)}"/>
+    const EX=(R.extra||[]).map(e=>`<polyline class="rt extra" points="${e.ids.map(xy).join(' ')}" stroke-width="${f(3)}" stroke-dasharray="${f(2)} ${f(5)}"/>`).join('');
+    ov.innerHTML=AR+EX+`<polyline class="rt rest" points="${rest}" stroke-width="${f(3)}" stroke-dasharray="${f(7)} ${f(6)}"/><polyline class="rt done" points="${done}" stroke-width="${f(4)}"/>
     ${pins()}`};
   // marcadores com rótulos que não se sobrepõem (o passo atual tem prioridade)
   const pins=()=>{const f=n=>(n*K).toFixed(2),boxes=[],hit=(a)=>boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);

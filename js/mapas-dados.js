@@ -230,7 +230,7 @@ Object.assign(ROUTES,{
    naf:[[35.45,33.45],[35.6,33.45],[35.58,33.3],[35.63,33.25],[35.62,33.1],[35.6,32.89],[35.52,32.84],[35.45,32.78],[35.38,32.85],[35.3,33.0],[35.4,33.2]],
    dn2:[[35.6,33.45],[35.75,33.45],[35.75,33.22],[35.63,33.2],[35.58,33.3]]},
   path:[],
-  S:[['silo','A partilha em Siló','Em Siló, onde estava o tabernáculo, Josué tira a sorte e reparte a terra entre as tribos. A tribo de Levi não recebe território: os levitas recebem cidades espalhadas por todas as tribos.',['josue',18,10,10]],
+  S:[['silo','A partilha em Siló','Em Siló, onde estava o tabernáculo, Josué tira a sorte e reparte a terra. Levi não recebe território: os levitas ganham cidades em todas as tribos.',['josue',18,10,10]],
    ['rub','Pastagens além do Jordão','A leste do Jordão, desde o ribeiro de Arnom, ao norte de Moabe.',['josue',13,15,16]],
    ['gad','As terras de Gileade','A leste do Jordão, na região de Gileade, até o mar da Galileia.',['josue',13,24,25]],
    ['mle','Os campos de Basã','As terras de Basã, ao norte de Gade, ficam com metade da tribo de Manassés.',['josue',13,29,30]],

@@ -33,7 +33,7 @@ gerador.
 
 **Purpose**: ponto de partida conferido.
 
-- [ ] T001 Rodar `node scripts/verificar.js` na branch `004-novas-rotas` e confirmar "Tudo certo" com 11 regras antes de qualquer mudança; guardar capturas de `#mapa-davi`, `#mapa-tribos`, `#mapa-paulo` e `#mapa-mundo-at` em 1280 px para comparar depois (SC-006)
+- [X] T001 Rodar `node scripts/verificar.js` na branch `004-novas-rotas` e confirmar "Tudo certo" com 11 regras antes de qualquer mudança; guardar capturas de `#mapa-davi`, `#mapa-tribos`, `#mapa-paulo` e `#mapa-mundo-at` em 1280 px para comparar depois (SC-006)
 
 ---
 
@@ -41,12 +41,12 @@ gerador.
 
 **Purpose**: regras da verificação, percursos extras no visualizador e o texto atual fora da regra. Bloqueia todas as histórias.
 
-- [ ] T002 Escrever a regra `narracao` em `scripts/verificar.js` (contracts/interface.md, Verificação; data-model.md `Passo.narração`: 1 a 2 frases, até 30 palavras, "a.C."/"d.C." não encerram frase; `!”.` e `?”.` contam como um fim só, por causa de "Hosana!”." em `mapa-jesus`) para todas as rotas e confirmar que ela falha apontando `mapa-tribos` passo 1 (Siló, 33 palavras)
-- [ ] T003 Escrever as regras `limites` (data-model.md `Lugar.lon`/`Lugar.lat`: depois da conversão, dentro de `0..w` × `0..h` do mapa de base) e `percursos` (data-model.md `Rota.path`, `Rota.extra`, `Percurso extra.ids` com 2 ou mais ids existentes em `P`, `Passo.idDoLugar` em `P`, `Rota.S` com 8 a 15 passos nas rotas `mapa-elias`, `mapa-reinos`, `mapa-exilio`, `mapa-igrejas` quando existirem) em `scripts/verificar.js`; confirmar que passam nas 11 rotas atuais
-- [ ] T004 Encurtar a narração do passo de Siló em `mapa-tribos` em `js/mapas-dados.js` para até 30 palavras, sem mudar o sentido (manter a menção aos levitas); confirmar que `narracao` passa
-- [ ] T005 Em `js/mapas.js`, corrigir o cálculo do andamento (`at`) para que um passo cujo lugar não está em `path` mantenha o ponto do passo anterior (research R6) e desenhar cada item de `Rota.extra` (data-model.md `Rota.extra`, `Percurso extra.nome`) como `<polyline class="rt extra">` inteira, antes das linhas do percurso principal, com espessura em escala com o zoom; acrescentar na legenda um item `<i class="lg ex"></i>` + nome por percurso extra (contracts/interface.md, Visualizador)
-- [ ] T006 [P] Em `css/estilo.css`, criar `.rt.extra` (cor própria, distinta do vermelho do percurso principal, e traço pontilhado) e `.lg.ex` (amostra da linha na legenda), com contraste conferido nos temas claro e escuro; sem estilo inline
-- [ ] T007 Conferir que `#mapa-davi`, `#mapa-tribos`, `#mapa-paulo` e `#mapa-mundo-at` ficaram iguais às capturas do T001 (exceto a narração de Siló), console limpo, e `node scripts/verificar.js` com "Tudo certo" (14 regras); commit da fase
+- [X] T002 Escrever a regra `narracao` em `scripts/verificar.js` (contracts/interface.md, Verificação; data-model.md `Passo.narração`: 1 a 2 frases, até 30 palavras, "a.C."/"d.C." não encerram frase; `!”.` e `?”.` contam como um fim só, por causa de "Hosana!”." em `mapa-jesus`) para todas as rotas e confirmar que ela falha apontando `mapa-tribos` passo 1 (Siló, 33 palavras)
+- [X] T003 Escrever as regras `limites` (data-model.md `Lugar.lon`/`Lugar.lat`: depois da conversão, dentro de `0..w` × `0..h` do mapa de base) e `percursos` (data-model.md `Rota.path`, `Rota.extra`, `Percurso extra.ids` com 2 ou mais ids existentes em `P`, `Passo.idDoLugar` em `P`, `Rota.S` com 8 a 15 passos nas rotas `mapa-elias`, `mapa-reinos`, `mapa-exilio`, `mapa-igrejas` quando existirem) em `scripts/verificar.js`; confirmar que passam nas 11 rotas atuais
+- [X] T004 Encurtar a narração do passo de Siló em `mapa-tribos` em `js/mapas-dados.js` para até 30 palavras, sem mudar o sentido (manter a menção aos levitas); confirmar que `narracao` passa
+- [X] T005 Em `js/mapas.js`, corrigir o cálculo do andamento (`at`) para que um passo cujo lugar não está em `path` mantenha o ponto do passo anterior (research R6) e desenhar cada item de `Rota.extra` (data-model.md `Rota.extra`, `Percurso extra.nome`) como `<polyline class="rt extra">` inteira, antes das linhas do percurso principal, com espessura em escala com o zoom; acrescentar na legenda um item `<i class="lg ex"></i>` + nome por percurso extra (contracts/interface.md, Visualizador)
+- [X] T006 [P] Em `css/estilo.css`, criar `.rt.extra` (cor própria, distinta do vermelho do percurso principal, e traço pontilhado) e `.lg.ex` (amostra da linha na legenda), com contraste conferido nos temas claro e escuro; sem estilo inline
+- [X] T007 Conferir que `#mapa-davi`, `#mapa-tribos`, `#mapa-paulo` e `#mapa-mundo-at` ficaram iguais às capturas do T001 (exceto a narração de Siló), console limpo, e `node scripts/verificar.js` com "Tudo certo" (14 regras); commit da fase
 
 **Checkpoint**: verificação ampliada, visualizador pronto para percursos extras e rotas atuais intactas.
 
