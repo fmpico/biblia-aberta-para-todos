@@ -61,6 +61,13 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
   15. As sete igrejas do Apocalipse (8)
 - **Atlas histórico:** 7 mapas de Shepherd para ampliar.
 - **Responsivo:** funciona no celular, com arrastar, pinça para ampliar e botões grandes.
+- **Acessível com leitor de tela e teclado:**
+  - "Pular para o conteúdo" no começo de cada página. A cada troca de tela, o foco vai para o título.
+  - Anúncios curtos numa região única (`anunciar()` em `biblia.js`): capítulo marcado, dia do plano concluído, total da busca, passo do mapa.
+  - Notas de ida e volta ("↩ voltar"). O painel de pesquisa funciona como diálogo, com o fundo inerte e o foco devolvido.
+  - Nos mapas, o desenho fica escondido do leitor de tela. A caixa tem um resumo, e o bloco "Ver a rota em texto" traz cada passo com "Ver no mapa".
+  - Os mapas do atlas têm descrição e a lista "O que aparece neste mapa".
+  - Alvos de toque com 44 px, contraste AA nos dois temas e sem animação quando o sistema pede menos movimento.
 
 ---
 
@@ -187,6 +194,9 @@ Todos os dados ficam em `js/mapas-dados.js`.
   - `A` e `AP` (opcionais): cor e polígono de áreas, como as tribos e o reino. Um passo cujo id existe em `AP` destaca aquela área.
   - `C` (opcional): cidades e montes de apoio, no formato `[nome, lon, lat, 'm' se for monte]`.
 - **`ATLAS`** guarda os mapas de Shepherd sem passos.
+  - Cada mapa tem `t`, `base`, `books`, `d` (frase da introdução), `desc` (1 ou 2 frases sobre a época e a região) e `itens`.
+  - `itens` lista pelo menos 5 reinos, povos e cidades visíveis na imagem, em português. Escreva os dois campos olhando a imagem.
+  - O resumo do mapa para o leitor de tela e a rota em texto saem dos dados de `ROUTES`, sem campo novo.
 - **`GRUPOS`** ordena a página de mapas e os mapas de cada livro na ordem da história: Patriarcas, Êxodo e conquista, Reino, Exílio e retorno, Jesus, Igreja. O atlas vem sempre por último. **Toda rota nova precisa entrar em um grupo**, senão não aparece na lista (o script de verificação acusa).
 - **Rótulos:** o visualizador esconde os nomes que se sobrepõem. O nome do passo atual tem prioridade, e os outros reaparecem ao ampliar.
 
@@ -219,7 +229,12 @@ Antes de cada commit, rode a verificação automática (Node 18+, sem instalar n
 node scripts/verificar.js
 ```
 
-Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados) e a busca por palavra (10 termos comparados com uma contagem direta no texto, acentos, aspas, asterisco, palavras comuns, destaque que não altera o texto e o endereço `#busca-…`). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados) e a busca por palavra (10 termos comparados com uma contagem direta no texto, acentos, aspas, asterisco, palavras comuns, destaque que não altera o texto e o endereço `#busca-…`). A regra `acessibilidade` confere:
+- nas páginas estáticas: "Pular para o conteúdo", `main#conteudo`, regiões, um `h1`, nomes de links e botões, `alt`, notas com volta;
+- nos modelos de HTML em `js/`: os mesmos nomes e `alt`, sem `tabindex` positivo e com `aria-*` e `role` de uma lista permitida;
+- nos dados: `desc` e `itens` do atlas e passos completos para a rota em texto.
+
+O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`. O roteiro com leitor de tela (NVDA e celular) fica em `specs/006-acessibilidade-leitor-tela/quickstart.md`, seção 4.
 
 **Páginas geradas.** Rode `node scripts/gerar-paginas.js` sempre que mudar `data/`, `js/texto.js`, o cabeçalho ou o rodapé de `index.html`, ou o domínio. Ele recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html`; a regra `paginas` da verificação acusa quando você esquece. Para trocar de domínio (por exemplo, ao configurar um domínio próprio), mude a constante `DOMINIO` no topo do gerador e rode-o. Para trocar a imagem de compartilhamento, edite `scripts/compartilhar.svg`, gere um PNG de 1200×630 com outro nome (`compartilhar-v2.png`) e atualize o nome no gerador, na verificação e no `vercel.json`.
 
@@ -361,7 +376,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
 6. ~~**Busca por palavra**~~ — feito na feature `005-busca-palavra` (tela `#busca-…`, filtro por Testamento e livro, texto baixado só na primeira busca, sem índice).
 7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
-8. **Acessibilidade:** testar com leitor de tela, principalmente os mapas.
+8. ~~**Acessibilidade**~~ — feito na feature `006-acessibilidade-leitor-tela` (leitor de tela, teclado, mapas com rota em texto, atlas descrito). A conferência com NVDA e com o leitor do celular fica a cargo do responsável, pelo roteiro da seção 4 do quickstart.
 9. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
 
 ## 7. Limitações conhecidas
@@ -369,6 +384,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 - **Progresso de leitura:** fica no navegador. Se o leitor trocar de aparelho ou limpar os dados, perde o progresso e o plano de leitura.
 - **Planos de leitura:** são divididos por número de capítulos, não pelo tamanho deles; um dia com o Salmo 119 é mais longo que os outros. Não há lembretes nem notificações.
 - **Busca por palavra:** procura só no texto dos versículos (não em títulos nem notas) e não conhece sinônimos nem variações da palavra ("amar" não acha "amou"; use `am*`). A primeira busca baixa o texto completo, o que pode levar alguns segundos numa conexão lenta.
+- **Acessibilidade:** a conferência automática não substitui um leitor de tela de verdade. O desenho dos mapas não é explorável pelo leitor de tela; a rota em texto é a alternativa. Os nomes nas imagens do atlas continuam em inglês.
 - **Fontes:** vêm do Google Fonts. Sem internet, o site usa fontes do sistema.
 - **Mapas desenhados:** os litorais foram traçados à mão, ponto a ponto, a partir de coordenadas aproximadas.
 - **Texto da ONBV:** a grafia de alguns nomes é diferente da mais comum (por exemplo "Galiléia" em alguns versículos). O site não altera o texto, por causa da licença.

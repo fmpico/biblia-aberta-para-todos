@@ -113,7 +113,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T026 [P] Atualizar `CLAUDE.md`: seção 2 (acessibilidade), 3.5 (campos `desc` e `itens` do atlas; rota em texto e resumo derivados), 3.6 (regra `acessibilidade`), 6 (item 8 concluído, com a conferência manual pendente se for o caso) e 7 (limitações que restarem)
+- [X] T026 [P] Atualizar `CLAUDE.md`: seção 2 (acessibilidade), 3.5 (campos `desc` e `itens` do atlas; rota em texto e resumo derivados), 3.6 (regra `acessibilidade`), 6 (item 8 concluído, com a conferência manual pendente se for o caso) e 7 (limitações que restarem)
 - [ ] T027 Rodar `node scripts/verificar.js`, commit, push e PR para a `main` com o roteiro manual (quickstart.md seção 4) como lista para o responsável
 - [ ] T028 Conferir a prévia da Vercel pelo quickstart.md seção 6 (CSP real, console limpo) e marcar no PR
 - [ ] T029 Responsável faz o roteiro com NVDA e com o leitor do celular (quickstart.md seção 4), contando as ações da capa até João 3:16 (SC-001); corrigir o que for apontado
