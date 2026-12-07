@@ -230,7 +230,7 @@ Object.assign(ROUTES,{
    naf:[[35.45,33.45],[35.6,33.45],[35.58,33.3],[35.63,33.25],[35.62,33.1],[35.6,32.89],[35.52,32.84],[35.45,32.78],[35.38,32.85],[35.3,33.0],[35.4,33.2]],
    dn2:[[35.6,33.45],[35.75,33.45],[35.75,33.22],[35.63,33.2],[35.58,33.3]]},
   path:[],
-  S:[['silo','A partilha em Siló','Em Siló, onde estava o tabernáculo, Josué tira a sorte e reparte a terra entre as tribos. A tribo de Levi não recebe território: os levitas recebem cidades espalhadas por todas as tribos.',['josue',18,10,10]],
+  S:[['silo','A partilha em Siló','Em Siló, onde estava o tabernáculo, Josué tira a sorte e reparte a terra. Levi não recebe território: os levitas ganham cidades em todas as tribos.',['josue',18,10,10]],
    ['rub','Pastagens além do Jordão','A leste do Jordão, desde o ribeiro de Arnom, ao norte de Moabe.',['josue',13,15,16]],
    ['gad','As terras de Gileade','A leste do Jordão, na região de Gileade, até o mar da Galileia.',['josue',13,24,25]],
    ['mle','Os campos de Basã','As terras de Basã, ao norte de Gade, ficam com metade da tribo de Manassés.',['josue',13,29,30]],
@@ -383,7 +383,95 @@ Object.assign(ROUTES,{
    ['gio','A fonte de Giom','Na fonte de Giom, Salomão foi ungido rei. O túnel de Ezequias leva a sua água até Siloé.',['2-cronicas',32,30,30]],
    ['hin','O vale de Hinom','No vale ao sul da cidade, reis de Judá chegaram a queimar crianças em sacrifício a deuses pagãos.',['jeremias',7,31,31]]]}
 });
-{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at']){const r=ROUTES[id],pj=PROJ(r.base);
+// 004 · Elias e Eliseu (mapa do reino). O Horebe fica fora do mapa: o passo da fuga é Berseba.
+Object.assign(ROUTES,{
+ 'mapa-elias':{t:'Elias e Eliseu',base:'reino',books:['1-reis','2-reis'],zoom:2.2,
+  intro:'Elias enfrenta um rei e os profetas de Baal; depois, Eliseu recebe o seu manto e continua a obra. Siga os dois profetas pelo reino de Israel, de Sarepta a Damasco.',
+  legend:'Marcador vazado: localização incerta (Tesbi, o córrego de Querite, Abel-Meolá e o ponto da travessia do Jordão). O monte Horebe fica ao sul, fora deste mapa; a rota marca Berseba, onde começa o deserto.',
+  P:{tes:['Tesbi',35.72,32.43,0],que:['Córrego de Querite',35.62,32.2,0],sar:['Sarepta',35.31,33.46,1],car:['Monte Carmelo',35.08,32.67,1,'l'],jez:['Jezreel',35.33,32.56,1],ber:['Berseba',34.8,31.24,1],abe:['Abel-Meolá',35.55,32.38,0],bet:['Betel',35.22,31.93,1,'l'],jer:['Jericó',35.44,31.87,1,'l'],jor:['Jordão',35.56,31.84,0],sun:['Suném',35.33,32.61,1],dot:['Dotã',35.24,32.42,1,'l'],dam:['Damasco',36.3,33.51,1]},
+  path:['tes','que','sar','car','jez','ber','abe','jez','bet','jer','jor','jer','sun','dot','dam'],
+  S:[['tes','A seca anunciada','Elias, profeta de Tesbi, em Gileade, avisa o rei Acabe: não haverá orvalho nem chuva enquanto ele não disser.',['1-reis',17,1,1]],
+   ['que','Pão trazido pelos corvos','Escondido junto ao córrego, a leste do Jordão, Elias bebe da sua água, e os corvos lhe trazem pão e carne.',['1-reis',17,5,6]],
+   ['sar','A farinha que não acaba','Na aldeia perto de Sidom, uma viúva divide o pouco que tem com Elias. A farinha e o azeite não faltam até a chuva voltar.',['1-reis',17,14,16]],
+   ['car','Fogo do céu','Diante do povo e dos profetas de Baal, Elias ora, e o fogo do Senhor queima o sacrifício. O povo grita: “O Senhor é Deus!”',['1-reis',18,38,39]],
+   ['jez','Correndo à frente do rei','A chuva forte chega. Com o poder do Senhor, Elias corre à frente do carro de Acabe até a entrada de Jezreel.',['1-reis',18,45,46]],
+   ['ber','Fuga para o deserto','Ameaçado por Jezabel, Elias foge até Berseba e entra no deserto. Dali caminha 40 dias até o monte Horebe, o monte de Deus.',['1-reis',19,3,4]],
+   ['abe','A capa sobre os ombros','Elias encontra Eliseu arando com doze parelhas de bois e joga a sua capa sobre ele. Eliseu deixa tudo e o segue.',['1-reis',19,19,19]],
+   ['jez','A plantação de Nabote','Acabe e Jezabel matam Nabote para tomar a sua plantação de uvas. Elias vai ao encontro do rei com a sentença de Deus.',['1-reis',21,17,19]],
+   ['bet','A última caminhada juntos','Elias sabe que vai partir. De Gilgal a Betel e a Jericó, Eliseu jura que não vai deixá-lo sozinho.',['2-reis',2,1,2]],
+   ['jor','O carro de fogo','Os dois atravessam o Jordão a seco. Do outro lado, um carro de fogo os separa, e Elias é levado ao céu num redemoinho.',['2-reis',2,8,11]],
+   ['jer','A fonte purificada','Eliseu volta com o manto de Elias. Em Jericó, joga sal na fonte, e a água fica boa de novo.',['2-reis',2,21,22]],
+   ['sun','O menino que volta a viver','Uma mulher rica sempre recebe Eliseu. Anos depois, o filho dela morre, e o profeta ora até o menino espirrar sete vezes e abrir os olhos.',['2-reis',4,32,35]],
+   ['dot','Cavalos e carros de fogo','O rei da Síria cerca a cidade para prender Eliseu. O profeta ora, e o servo vê as colinas cheias de cavalos e carros de fogo.',['2-reis',6,15,17]],
+   ['dam','Visita ao rei inimigo','Eliseu vai à capital da Síria, onde o rei Ben-Hadade está doente, e chora ao anunciar que Hazael vai reinar.',['2-reis',8,11,13]]]}
+});
+// 004 · Os reinos de Israel e Judá (mapa do reino), com as áreas dos dois reinos
+Object.assign(ROUTES,{
+ 'mapa-reinos':{t:'Os reinos de Israel e Judá',base:'reino',books:['1-reis','2-reis','2-cronicas','isaias','amos','oseias'],zoom:1.7,
+  intro:'Depois de Salomão, o povo se divide em dois reinos: Israel, ao norte, e Judá, ao sul. Acompanhe dois séculos de reis, profetas e guerras, até a chegada da Assíria.',
+  legend:'Azul: reino de Israel, ao norte. Amarelo: reino de Judá, ao sul. Fronteiras aproximadas, que mudaram nos dois séculos entre a divisão (c. 930 a.C.) e a queda de Samaria (722 a.C.).',
+  P:{isr:['Reino de Israel',35.78,32.45,1],jud:['Reino de Judá',35.1,31.28,1],sqm:['Siquém',35.28,32.21,1],tir:['Tirza',35.35,32.29,1],sam:['Samaria',35.19,32.28,1,'l'],bet:['Betel',35.22,31.93,1],dan:['Dã',35.65,33.25,1],laq:['Láquis',34.85,31.56,1,'l'],jrs:['Jerusalém',35.23,31.78,1]},
+  A:{isr:'#9fb6dc',jud:'#e3c565'},
+  AP:{isr:[[35.05,32.85],[35.15,33.0],[35.3,33.1],[35.55,33.3],[35.75,33.3],[35.9,33.0],[36.1,32.75],[36.25,32.45],[36.1,32.1],[35.95,31.85],[35.75,31.75],[35.56,31.78],[35.45,31.86],[35.25,31.88],[35.05,31.9],[34.9,31.95],[34.84,32.2],[34.84,32.33],[34.89,32.5],[34.94,32.7],[35.0,32.8]],
+   jud:[[34.9,31.95],[35.05,31.9],[35.25,31.88],[35.45,31.86],[35.56,31.78],[35.47,31.77],[35.44,31.65],[35.42,31.5],[35.38,31.35],[35.4,31.18],[35.47,31.1],[35.2,30.85],[34.95,30.85],[34.7,31.05],[34.75,31.3],[34.85,31.55],[34.88,31.75]]},
+  path:[],
+  C:[['Jezreel',35.33,32.56],['Megido',35.18,32.58],['Jericó',35.44,31.87],['Hebrom',35.1,31.53],['Berseba',34.8,31.24],['Damasco',36.3,33.5],['Monte Carmelo',35.05,32.73,'m']],
+  S:[['sqm','O reino se divide','Roboão, filho de Salomão, recusa aliviar o peso sobre o povo. As tribos do norte rejeitam a família de Davi e fazem Jeroboão rei.',['1-reis',12,19,20]],
+   ['isr','Dez tribos com Jeroboão','O reino do Norte, Israel, reúne dez tribos sob Jeroboão, como o profeta Aías tinha anunciado.',['1-reis',11,31,31]],
+   ['jud','Fiéis à família de Davi','O reino do Sul, Judá, continua com os reis da família de Davi e com o templo de Jerusalém.',['1-reis',11,32,32]],
+   ['bet','Os bezerros de ouro','Para o povo não subir a Jerusalém, Jeroboão faz dois bezerros de ouro e põe um em Betel, perto da fronteira com Judá.',['1-reis',12,28,29]],
+   ['dan','O santuário do extremo norte','O outro bezerro fica em Dã. O povo vai até lá para adorá-lo, e isso se torna um grande pecado.',['1-reis',12,29,30]],
+   ['tir','A capital dos primeiros reis','Os reis de Israel passam a morar em Tirza. Onri reina ali seis anos antes de construir uma capital nova.',['1-reis',16,23,23]],
+   ['sam','Uma cidade no alto do monte','Onri compra o monte de Sêmer e constrói Samaria, a capital de Israel até o fim do reino.',['1-reis',16,24,24]],
+   ['bet','O profeta expulso','Por volta de 760 a.C., o profeta Amós anuncia o exílio de Israel. Amazias, o sacerdote de Betel, manda-o de volta para Judá.',['amos',7,12,13]],
+   ['sam','O fim do reino do Norte','Depois de três anos de cerco, Samaria cai diante dos assírios em 722 a.C. O povo de Israel é levado para a Assíria.',['2-reis',17,5,6]],
+   ['laq','O cerco de Senaqueribe','Em 701 a.C., Senaqueribe, rei da Assíria, toma as cidades fortificadas de Judá. Do acampamento em Láquis, exige de Ezequias prata e ouro.',['2-reis',18,13,14]],
+   ['jrs','A cidade que não cai','O profeta Isaías anuncia que o rei da Assíria não entrará em Jerusalém. Naquela noite, o anjo do Senhor fere o exército assírio.',['2-reis',19,34,35]]]}
+});
+// 004 · O exílio e o retorno (mapa do mundo). Duas linhas: Judá no percurso principal (ida e volta,
+// com a volta por pontos de passagem deslocados) e Israel num percurso extra.
+Object.assign(ROUTES,{
+ 'mapa-exilio':{t:'O exílio e o retorno',base:'mundo',books:['2-reis','2-cronicas','jeremias','daniel','esdras','neemias','ester'],zoom:2.4,
+  intro:'Primeiro Israel, depois Judá: os dois reinos perdem a terra e vão para o exílio. Setenta anos depois, os judeus voltam para reconstruir o templo e os muros de Jerusalém.',
+  legend:'Linha vermelha: o caminho de Judá para a Babilônia e a volta para Jerusalém. Linha azul pontilhada: a deportação de Israel para a Assíria. Hala e as cidades dos medos têm localização incerta; os caminhos são aproximados.',
+  P:{sam:['Samaria',35.19,32.28,1,'l'],goz:['Gozã',40.04,36.83,1],jrs:['Jerusalém',35.23,31.78,1,'l'],rib:['Ribla',36.55,34.45,1],bab:['Babilônia',44.42,32.54,1],sus:['Susã',48.25,32.19,1],
+   car:['',38.0,36.83,1],mar:['',40.9,34.5,1],tad:['',38.27,34.56,1],dmv:['',36.3,33.5,1],
+   isd:['',36.45,33.75,1],ish:['',36.75,35.13,1],hal:['',41.0,36.6,0],med:['',48.52,34.8,0]},
+  path:['jrs','rib','car','mar','bab','tad','dmv','jrs'],
+  extra:[{ids:['sam','isd','ish','goz','hal','med'],nome:'Deportação de Israel (722 a.C.)'}],
+  C:[['Nínive',43.15,36.36],['Hala',41.0,36.6],['Cidades dos medos',48.52,34.8],['Damasco',36.3,33.5],['Tadmor',38.27,34.56],['Carquêmis',38.0,36.83]],
+  S:[['sam','O fim de Israel','Em 722 a.C., depois de três anos de cerco, Samaria cai diante dos assírios. O reino do Norte chega ao fim.',['2-reis',18,9,10]],
+   ['goz','Espalhados pela Assíria','Os israelitas são levados para Hala, para as margens do rio Habor, em Gozã, e para as cidades dos medos.',['2-reis',18,11,11]],
+   ['jrs','Os primeiros cativos','Em 597 a.C., Nabucodonosor, rei da Babilônia, leva para o exílio o rei Joaquim e dez mil prisioneiros de Judá.',['2-reis',24,14,15]],
+   ['jrs','O templo em chamas','Em 586 a.C., os babilônios queimam o templo e o palácio e derrubam os muros. O restante do povo é levado para o exílio.',['2-reis',25,9,11]],
+   ['rib','Judá deixa a sua terra','Em Ribla, na terra de Hamate, o rei da Babilônia julga os líderes de Judá. O povo segue para o exílio, longe da sua terra.',['2-reis',25,20,21]],
+   ['bab','Uma vida nova no exílio','Jeremias escreve aos exilados: construam casas, plantem pomares, casem-se e orem pela paz da cidade onde vocês estão.',['jeremias',29,4,7]],
+   ['bab','O fim de um império','Em 539 a.C., numa só noite, o rei Belsazar é morto, e a Babilônia passa para as mãos dos medos e persas.',['daniel',5,30,31]],
+   ['bab','Na cova dos leões','Daniel continua orando ao seu Deus, mesmo proibido. Lançado na cova dos leões, ele sai sem nenhum ferimento.',['daniel',6,22,22]],
+   ['bab','O decreto de Ciro','Ciro, rei da Pérsia, permite que os judeus voltem para casa e reconstruam o templo do Senhor em Jerusalém.',['esdras',1,1,2]],
+   ['jrs','A volta com Zorobabel','Cerca de 50 mil exilados voltam com Zorobabel. Quando os alicerces do templo ficam prontos, o povo canta e louva ao Senhor.',['esdras',3,10,11]],
+   ['sus','Uma rainha corajosa','Na capital persa, a judia Ester se torna rainha. Mordecai a lembra de que talvez ela tenha chegado ali para salvar o seu povo.',['ester',4,14,14]],
+   ['jrs','A Lei ensinada de novo','Em 458 a.C., Esdras, mestre da Lei, chega da Babilônia a Jerusalém para ensinar o povo a seguir a Lei de Deus.',['esdras',7,8,10]],
+   ['sus','O pedido do copeiro','No palácio de Susã, Neemias, copeiro do rei Artaxerxes, pede licença para reconstruir a cidade dos seus pais. O rei concorda.',['neemias',2,5,6]],
+   ['jrs','Muros em 52 dias','Mesmo sob ameaças dos inimigos, o povo termina de reconstruir os muros de Jerusalém em apenas 52 dias.',['neemias',6,15,15]]]}
+});
+// 004 · As sete igrejas do Apocalipse (mapa do Mediterrâneo), na ordem das cartas
+Object.assign(ROUTES,{
+ 'mapa-igrejas':{t:'As sete igrejas do Apocalipse',base:'mediterraneo',books:['apocalipse'],zoom:5,
+  intro:'Exilado em Patmos, João recebe de Jesus sete cartas para sete igrejas da Ásia. Siga o caminho do mensageiro, na ordem em que as cartas aparecem.',
+  legend:'O percurso liga as cidades na ordem das cartas, que acompanha uma estrada romana em círculo pela província da Ásia. As ruínas das sete cidades ficam na Turquia de hoje.',
+  P:{pat:['Patmos',26.55,37.32,1,'l'],efe:['Éfeso',27.34,37.94,1],esm:['Esmirna',27.14,38.42,1,'l'],per:['Pérgamo',27.18,39.12,1,'l'],tia:['Tiatira',27.84,38.92,1],sar:['Sardes',28.04,38.48,1],fil:['Filadélfia',28.52,38.35,1],lao:['Laodiceia',29.11,37.84,1]},
+  path:['pat','efe','esm','per','tia','sar','fil','lao'],
+  S:[['pat','A visão no dia do Senhor','Exilado na ilha por causa da palavra de Deus, João vê Jesus glorificado e recebe a ordem de escrever às sete igrejas.',['apocalipse',1,9,11]],
+   ['efe','O primeiro amor','A igreja trabalha muito e não desiste, mas já não ama Jesus como no princípio. Ele a chama de volta.',['apocalipse',2,2,4]],
+   ['esm','Fiéis até a morte','Pobre e perseguida, a igreja é rica aos olhos de Deus. Jesus pede que ela não tenha medo e seja fiel até a morte.',['apocalipse',2,9,10]],
+   ['per','Firmes numa cidade difícil','A igreja vive onde está o trono de Satanás e continua fiel, mesmo depois da morte de Antipas, testemunha de Jesus.',['apocalipse',2,13,13]],
+   ['tia','Um amor que cresce','Jesus elogia o amor, a fé, o serviço e a paciência da igreja, que faz mais agora do que no princípio.',['apocalipse',2,19,19]],
+   ['sar','Viva só na fama','A igreja tem fama de viva, mas está morta. Jesus manda que ela acorde e fortaleça o pouco que resta.',['apocalipse',3,1,2]],
+   ['fil','Uma porta aberta','A igreja tem pouca força, mas guarda a palavra de Jesus. Diante dela, ele abre uma porta que ninguém pode fechar.',['apocalipse',3,8,8]],
+   ['lao','Nem quente nem frio','A igreja se acha rica e sem necessidades, mas está morna. Mesmo assim, Jesus bate à porta e quer entrar.',['apocalipse',3,15,20]]]}
+});
+{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos','mapa-exilio','mapa-igrejas']){const r=ROUTES[id],pj=PROJ(r.base);
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
@@ -391,9 +479,10 @@ Object.assign(ROUTES,{
 const GRUPOS=[
  ['Patriarcas',['mapa-mundo-at','mapa-abraao']],
  ['Êxodo e conquista',['mapa-exodo','mapa-tribos']],
- ['Reino',['mapa-davi']],
+ ['Reino',['mapa-davi','mapa-reinos','mapa-elias']],
+ ['Exílio e retorno',['mapa-exilio']],
  ['Jesus',['mapa-jesus','mapa-jerusalem']],
- ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
+ ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma','mapa-igrejas']]
 ];
 // Lista de cartões: rotas na ordem de GRUPOS (cada uma sabe seu grupo), depois o atlas histórico
 const MAPS=[...GRUPOS.flatMap(([g,ids])=>ids.map(id=>{const r=ROUTES[id];return{id,t:r.t,b:r.books,base:r.base,rota:true,g}})),...Object.entries(ATLAS).map(([id,a])=>({id,t:a.t,b:a.books,base:a.base}))];

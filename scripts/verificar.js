@@ -14,7 +14,7 @@ const inicio = Date.now();
 // mapas-dados.js é um script clássico só com dados; avaliado num escopo isolado, sem DOM.
 function carregarMapas() {
   const src = ler('js/mapas-dados.js');
-  const f = new Function(src + ';return {ROUTES,ATLAS,MAPS,GRUPOS:typeof GRUPOS!=="undefined"?GRUPOS:undefined};');
+  const f = new Function(src + ';return {ROUTES,ATLAS,MAPS,BASES,GRUPOS:typeof GRUPOS!=="undefined"?GRUPOS:undefined};');
   return f();
 }
 // Lista de livros: extraída da constante RAW de js/texto.js.
@@ -131,7 +131,7 @@ regra('versiculos', c => {
 });
 
 // C4 regra 2 — grupos da página de mapas na ordem da história (FR-015, data-model.md GRUPOS)
-const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Jesus', 'Igreja'];
+const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Exílio e retorno', 'Jesus', 'Igreja'];
 regra('grupos', c => {
   const { GRUPOS, ROUTES, ATLAS, MAPS } = c.mapas;
   if (!Array.isArray(GRUPOS)) return ['GRUPOS não existe em js/mapas-dados.js'];
@@ -325,6 +325,56 @@ regra('planos', c => {
   if (ano && !(ano[364] || []).includes('malaquias-4')) erros.push('A Bíblia em um ano: Malaquias 4 não está no dia 365');
   if (ano && !(ano[364] || []).includes('apocalipse-22')) erros.push('A Bíblia em um ano: Apocalipse 22 não está no dia 365');
   if (!/<a href="\/#planos" data-n="planos">Planos<\/a>/.test(ler('index.html'))) erros.push('o cabeçalho de index.html não tem o link /#planos');
+  return erros;
+});
+
+// 004 · narracao — em todas as rotas, a narração de cada passo tem 1 a 2 frases e até 30 palavras
+// (FR-004, SC-002). "a.C."/"d.C." não encerram frase; "!”." e "?”." contam como um fim só.
+const frasesDe = t => {
+  const s = String(t).replace(/\b([ad])\.C\./g, '$1C').replace(/([!?…])([”"’]*)\./g, '$1$2').trim();
+  return (s.match(/[.!?…]+[”"’)]*(?=\s|$)/g) || []).length || 1;
+};
+regra('narracao', c => {
+  const erros = [];
+  for (const [id, r] of Object.entries(c.mapas.ROUTES)) r.S.forEach((s, i) => {
+    const palavras = String(s[2]).trim().split(/\s+/).length, frases = frasesDe(s[2]);
+    if (palavras > 30) erros.push(`${id} passo ${i + 1}: narração com ${palavras} palavras (máximo 30)`);
+    if (frases > 2) erros.push(`${id} passo ${i + 1}: narração com ${frases} frases (máximo 2)`);
+  });
+  return erros;
+});
+
+// 004 · limites — todo lugar de toda rota fica dentro do mapa de base, depois da conversão (SC-003)
+regra('limites', c => {
+  const erros = [];
+  for (const [id, r] of Object.entries(c.mapas.ROUTES)) {
+    const B = c.mapas.BASES[r.base];
+    if (!B || !(B.w > 0) || !(B.h > 0)) { erros.push(`${id}: mapa de base "${r.base}" sem largura e altura`); continue; }
+    for (const [k, p] of Object.entries(r.P))
+      if (!(p[1] >= 0 && p[1] <= B.w && p[2] >= 0 && p[2] <= B.h))
+        erros.push(`${id}: o lugar ${k} (${p[0] || 'ponto de passagem'}) está fora do mapa ${r.base}`);
+  }
+  return erros;
+});
+
+// 004 · percursos — percursos e passos apontam para lugares existentes; extra com 2+ lugares;
+// as rotas novas têm de 8 a 15 passos (FR-006, FR-016)
+const ROTAS_NOVAS = ['mapa-elias', 'mapa-reinos', 'mapa-exilio', 'mapa-igrejas'];
+regra('percursos', c => {
+  const erros = [];
+  for (const [id, r] of Object.entries(c.mapas.ROUTES)) {
+    for (const k of r.path || []) if (!r.P[k]) erros.push(`${id}: o percurso cita o lugar inexistente ${k}`);
+    if (r.extra !== undefined) {
+      if (!Array.isArray(r.extra)) erros.push(`${id}: extra deve ser uma lista`);
+      else r.extra.forEach((e, i) => {
+        if (!e || !Array.isArray(e.ids) || e.ids.length < 2) erros.push(`${id}: o percurso extra ${i + 1} precisa de 2 ou mais lugares`);
+        else for (const k of e.ids) if (!r.P[k]) erros.push(`${id}: o percurso extra ${i + 1} cita o lugar inexistente ${k}`);
+        if (!e || !e.nome) erros.push(`${id}: o percurso extra ${i + 1} não tem nome para a legenda`);
+      });
+    }
+    r.S.forEach((s, i) => { if (!r.P[s[0]]) erros.push(`${id} passo ${i + 1}: lugar inexistente ${s[0]}`); });
+    if (ROTAS_NOVAS.includes(id) && (r.S.length < 8 || r.S.length > 15)) erros.push(`${id}: ${r.S.length} passos (de 8 a 15)`);
+  }
   return erros;
 });
 
