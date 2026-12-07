@@ -131,7 +131,7 @@ regra('versiculos', c => {
 });
 
 // C4 regra 2 — grupos da página de mapas na ordem da história (FR-015, data-model.md GRUPOS)
-const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Jesus', 'Igreja'];
+const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Exílio e retorno', 'Jesus', 'Igreja'];
 regra('grupos', c => {
   const { GRUPOS, ROUTES, ATLAS, MAPS } = c.mapas;
   if (!Array.isArray(GRUPOS)) return ['GRUPOS não existe em js/mapas-dados.js'];

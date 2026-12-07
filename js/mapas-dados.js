@@ -428,7 +428,34 @@ Object.assign(ROUTES,{
    ['laq','O cerco de Senaqueribe','Em 701 a.C., Senaqueribe, rei da Assíria, toma as cidades fortificadas de Judá. Do acampamento em Láquis, exige de Ezequias prata e ouro.',['2-reis',18,13,14]],
    ['jrs','A cidade que não cai','O profeta Isaías anuncia que o rei da Assíria não entrará em Jerusalém. Naquela noite, o anjo do Senhor fere o exército assírio.',['2-reis',19,34,35]]]}
 });
-{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos']){const r=ROUTES[id],pj=PROJ(r.base);
+// 004 · O exílio e o retorno (mapa do mundo). Duas linhas: Judá no percurso principal (ida e volta,
+// com a volta por pontos de passagem deslocados) e Israel num percurso extra.
+Object.assign(ROUTES,{
+ 'mapa-exilio':{t:'O exílio e o retorno',base:'mundo',books:['2-reis','2-cronicas','jeremias','daniel','esdras','neemias','ester'],zoom:2.4,
+  intro:'Primeiro Israel, depois Judá: os dois reinos perdem a terra e vão para o exílio. Setenta anos depois, os judeus voltam para reconstruir o templo e os muros de Jerusalém.',
+  legend:'Linha vermelha: o caminho de Judá para a Babilônia e a volta para Jerusalém. Linha azul pontilhada: a deportação de Israel para a Assíria. Hala e as cidades dos medos têm localização incerta; os caminhos são aproximados.',
+  P:{sam:['Samaria',35.19,32.28,1,'l'],goz:['Gozã',40.04,36.83,1],jrs:['Jerusalém',35.23,31.78,1,'l'],rib:['Ribla',36.55,34.45,1],bab:['Babilônia',44.42,32.54,1],sus:['Susã',48.25,32.19,1],
+   car:['',38.0,36.83,1],mar:['',40.9,34.5,1],tad:['',38.27,34.56,1],dmv:['',36.3,33.5,1],
+   isd:['',36.45,33.75,1],ish:['',36.75,35.13,1],hal:['',41.0,36.6,0],med:['',48.52,34.8,0]},
+  path:['jrs','rib','car','mar','bab','tad','dmv','jrs'],
+  extra:[{ids:['sam','isd','ish','goz','hal','med'],nome:'Deportação de Israel (722 a.C.)'}],
+  C:[['Nínive',43.15,36.36],['Hala',41.0,36.6],['Cidades dos medos',48.52,34.8],['Damasco',36.3,33.5],['Tadmor',38.27,34.56],['Carquêmis',38.0,36.83]],
+  S:[['sam','O fim de Israel','Em 722 a.C., depois de três anos de cerco, Samaria cai diante dos assírios. O reino do Norte chega ao fim.',['2-reis',18,9,10]],
+   ['goz','Espalhados pela Assíria','Os israelitas são levados para Hala, para as margens do rio Habor, em Gozã, e para as cidades dos medos.',['2-reis',18,11,11]],
+   ['jrs','Os primeiros cativos','Em 597 a.C., Nabucodonosor, rei da Babilônia, leva para o exílio o rei Joaquim e dez mil prisioneiros de Judá.',['2-reis',24,14,15]],
+   ['jrs','O templo em chamas','Em 586 a.C., os babilônios queimam o templo e o palácio e derrubam os muros. O restante do povo é levado para o exílio.',['2-reis',25,9,11]],
+   ['rib','Judá deixa a sua terra','Em Ribla, na terra de Hamate, o rei da Babilônia julga os líderes de Judá. O povo segue para o exílio, longe da sua terra.',['2-reis',25,20,21]],
+   ['bab','Uma vida nova no exílio','Jeremias escreve aos exilados: construam casas, plantem pomares, casem-se e orem pela paz da cidade onde vocês estão.',['jeremias',29,4,7]],
+   ['bab','O fim de um império','Em 539 a.C., numa só noite, o rei Belsazar é morto, e a Babilônia passa para as mãos dos medos e persas.',['daniel',5,30,31]],
+   ['bab','Na cova dos leões','Daniel continua orando ao seu Deus, mesmo proibido. Lançado na cova dos leões, ele sai sem nenhum ferimento.',['daniel',6,22,22]],
+   ['bab','O decreto de Ciro','Ciro, rei da Pérsia, permite que os judeus voltem para casa e reconstruam o templo do Senhor em Jerusalém.',['esdras',1,1,2]],
+   ['jrs','A volta com Zorobabel','Cerca de 50 mil exilados voltam com Zorobabel. Quando os alicerces do templo ficam prontos, o povo canta e louva ao Senhor.',['esdras',3,10,11]],
+   ['sus','Uma rainha corajosa','Na capital persa, a judia Ester se torna rainha. Mordecai a lembra de que talvez ela tenha chegado ali para salvar o seu povo.',['ester',4,14,14]],
+   ['jrs','A Lei ensinada de novo','Em 458 a.C., Esdras, mestre da Lei, chega da Babilônia a Jerusalém para ensinar o povo a seguir a Lei de Deus.',['esdras',7,8,10]],
+   ['sus','O pedido do copeiro','No palácio de Susã, Neemias, copeiro do rei Artaxerxes, pede licença para reconstruir a cidade dos seus pais. O rei concorda.',['neemias',2,5,6]],
+   ['jrs','Muros em 52 dias','Mesmo sob ameaças dos inimigos, o povo termina de reconstruir os muros de Jerusalém em apenas 52 dias.',['neemias',6,15,15]]]}
+});
+{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos','mapa-exilio']){const r=ROUTES[id],pj=PROJ(r.base);
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
@@ -437,6 +464,7 @@ const GRUPOS=[
  ['Patriarcas',['mapa-mundo-at','mapa-abraao']],
  ['Êxodo e conquista',['mapa-exodo','mapa-tribos']],
  ['Reino',['mapa-davi','mapa-reinos','mapa-elias']],
+ ['Exílio e retorno',['mapa-exilio']],
  ['Jesus',['mapa-jesus','mapa-jerusalem']],
  ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
 ];
