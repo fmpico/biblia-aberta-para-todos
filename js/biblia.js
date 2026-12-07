@@ -63,10 +63,24 @@ async function read(b,c,keepScroll){
   <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
   ${verses(ch,1,1e9,'botao')}
   ${notas(ch,c)}
-  <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button>
-  <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
+  <div class="acts"><span class="acoes"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button><button class="btn" id="compartilhar" type="button">Compartilhar</button></span>
+  <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div>
+  <p class="aviso-comp" id="avisoComp" role="status" aria-live="polite"></p></article>`;
   if(keepScroll)scrollTo(0,sy);
   document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
+  document.getElementById('compartilhar').onclick=()=>compartilhar(b,c);
+}
+// Compartilhar o capítulo pelo endereço próprio (/ler/<livro>/<cap>/), que tem prévia com o nome do capítulo.
+// Menu do aparelho quando existe; senão copia o link; se nem isso der, mostra o link para copiar à mão.
+async function compartilhar(b,c){
+  const url=location.origin+'/ler/'+b.id+'/'+c+'/',av=document.getElementById('avisoComp');
+  av.textContent='';
+  if(navigator.share){
+    try{await navigator.share({title:b.name+' '+c+' · '+SITE,url});return}
+    catch(e){if(e.name=='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(url);av.textContent='Link copiado'}
+  catch(e){av.innerHTML=`<label>Copie o link: <input class="link-comp" readonly value="${esc(url)}"></label>`;const i=av.querySelector('input');i.focus();i.select()}
 }
 // Capa: números do site para quem chega; resumo e "Continuar" para quem já lê
 const fmt=n=>n.toLocaleString('pt-BR');

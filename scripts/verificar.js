@@ -265,6 +265,36 @@ regra('sitemap', c => {
   return erros;
 });
 
+// 002 · paginas — os arquivos gerados no disco são iguais ao que o gerador produz hoje (FR-015, SC-008).
+// Acusa páginas faltando, sobrando ou desatualizadas (data/, js/texto.js, cabeçalho ou rodapé mudaram
+// e scripts/gerar-paginas.js não foi rodado). CRLF e LF contam como iguais.
+function listarLer(dir = 'ler') {
+  const abs = path.join(RAIZ, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs, { withFileTypes: true }).flatMap(e => e.isDirectory() ? listarLer(dir + '/' + e.name) : [dir + '/' + e.name]);
+}
+regra('paginas', c => {
+  const erros = [];
+  const { gerarTudo } = require('./gerar-paginas.js');
+  const esperados = gerarTudo();
+  const capitulos = Object.keys(esperados).filter(f => f.startsWith('ler/')).length;
+  const total = Object.values(c.livros).reduce((a, l) => a + l.n, 0);
+  if (capitulos !== total) erros.push(`o gerador produz ${capitulos} páginas de capítulo, e não ${total}`);
+  for (const [f, conteudo] of Object.entries(esperados)) {
+    const abs = path.join(RAIZ, f);
+    if (!fs.existsSync(abs)) { erros.push(`${f} não existe (rode node scripts/gerar-paginas.js)`); continue; }
+    if (fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') !== conteudo) erros.push(`${f} está desatualizado (rode node scripts/gerar-paginas.js)`);
+  }
+  for (const f of listarLer()) if (!(f in esperados)) erros.push(`${f} sobrou de uma geração antiga`);
+  // Páginas geradas: sem <script>, <style>, style= nem on*= (CSP)
+  for (const f of [...listarLer(), '404.html']) {
+    if (!fs.existsSync(path.join(RAIZ, f))) continue;
+    const t = c.ler(f);
+    if (/<script|<style|\sstyle\s*=|\son[a-z]+\s*=/i.test(t)) erros.push(`${f} tem script, style ou manipulador inline`);
+  }
+  return erros.length > 20 ? erros.slice(0, 20).concat(`… e mais ${erros.length - 20} falha(s)`) : erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {

@@ -97,6 +97,34 @@ ${enderecos.map(u => `<url><loc>${DOMINIO}${u}</loc></url>`).join('\n')}
 `;
 }
 
+// Descrição: começo do texto do capítulo, sem marcas, até 155 caracteres, cortado em palavra
+function descricaoDe(ch) {
+  const t = ch.v.map(v => v[1]).join(' ').replace(/⟦\d+⟧/g, '').replace(/[⟨⟩]/g, '').replace(/¶/g, ' ').replace(/\s+/g, ' ').trim();
+  if (t.length <= 155) return t;
+  const corte = t.slice(0, 154);
+  return corte.slice(0, corte.lastIndexOf(' ')).replace(/[\s,;:.—–-]+$/, '') + '…';
+}
+// Página de um capítulo (contracts/interface.md C4)
+function paginaCapitulo(T, index, livro, c, ch) {
+  const nome = `${livro.name} ${c}`, url = `${DOMINIO}/ler/${livro.id}/${c}/`;
+  const i = T.ORDEM.indexOf(`${livro.id}-${c}`);
+  const vizinho = k => { if (!k) return ''; const [, id, n] = k.match(/^(.+)-(\d+)$/); return { href: `/ler/${id}/${n}/`, nome: `${T.BY[id].name} ${n}` }; };
+  const ant = vizinho(T.ORDEM[i - 1]), seg = vizinho(T.ORDEM[i + 1]);
+  const esc = T.esc;
+  return pagina(index, {
+    cabeca: metadados({ titulo: `${nome} · ${SITE}`, descricao: descricaoDe(ch), url, tipo: 'article' }),
+    corpo: `<article class="read">
+<div class="crumb"><a href="/#sumario">← Todos os livros</a><a href="/#${livro.id}">Capítulos de ${esc(livro.name)}</a></div>
+<h1>${esc(nome)}</h1><div class="small sub">Nova Bíblia Viva</div>
+${T.verses(ch, 1, 1e9, 'link')}
+${T.notas(ch, c)}
+<div class="acts"><a class="btn main" href="/#${livro.id}-${c}">Abrir no leitor do site</a>
+<span class="pager">${ant ? `<a class="btn" href="${ant.href}">← ${esc(ant.nome)}</a>` : ''}${seg ? `<a class="btn" href="${seg.href}">${esc(seg.nome)} →</a>` : ''}</span></div>
+<p class="p-acao"><a href="/#mapas">Mapas bíblicos</a></p>
+</article>`,
+  });
+}
+
 // Monta todos os arquivos gerados em memória: { 'caminho/relativo': 'conteúdo' }.
 // O verificar.js usa esta mesma função para comparar com o que está no disco.
 function gerarTudo() {
@@ -110,7 +138,15 @@ function gerarTudo() {
     corpo: `<h1 class="bt">Página não encontrada</h1>
 <p>Este endereço não existe. Veja <a href="/#sumario">todos os livros</a> ou busque um versículo.</p>`,
   });
+  const T = carregarTexto();
   const enderecos = ['/'];
+  for (const livro of T.BOOKS) {
+    const dados = JSON.parse(lerArq(`data/${livro.id}.json`));
+    for (let c = 1; c <= livro.n; c++) {
+      arquivos[`ler/${livro.id}/${c}/index.html`] = paginaCapitulo(T, index, livro, c, dados.ch[c - 1]);
+      enderecos.push(`/ler/${livro.id}/${c}/`);
+    }
+  }
   arquivos['sitemap.xml'] = sitemap(enderecos);
   arquivos['robots.txt'] = `User-agent: *
 Allow: /

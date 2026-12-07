@@ -123,17 +123,17 @@ merge, quickstart.md seção 4
 
 ### Tests for User Story 4
 
-- [ ] T023 [US4] Acrescentar a regra `paginas` em `scripts/verificar.js` (research.md D10): gera em memória as 1.189 páginas, o `sitemap.xml`, o `robots.txt` e o bloco de metadados, e compara com o disco ignorando CRLF/LF; acusa arquivos faltando, sobrando ou diferentes; estender `estilos-inline` a `ler/` acusando também qualquer `<script>`; confirmar que falha
+- [X] T023 [US4] Acrescentar a regra `paginas` em `scripts/verificar.js` (research.md D10): gera em memória as 1.189 páginas, o `sitemap.xml`, o `robots.txt` e o bloco de metadados, e compara com o disco ignorando CRLF/LF; acusa arquivos faltando, sobrando ou diferentes; estender `estilos-inline` a `ler/` acusando também qualquer `<script>`; confirmar que falha
 
 ### Implementation for User Story 4
 
-- [ ] T024 [US4] Gerar em `scripts/gerar-paginas.js` a página de capítulo conforme contracts/interface.md C4 e data-model.md (`Página de capítulo.caminho`, `.titulo`, `.descricao`, `.texto`, `.anterior`, `.seguinte`, `.leitor`; `Metadados de compartilhamento` da coluna "Página de capítulo"), com cabeçalho e rodapé copiados dos marcadores de `index.html` (T007, research.md D12), apagando e recriando `ler/` a cada execução (FR-015)
-- [ ] T025 [US4] Acrescentar ao `sitemap.xml` os 1.189 endereços de capítulo na ordem da Bíblia (total 1.190)
-- [ ] T026 [P] [US4] Acrescentar em `css/estilo.css` o que a página gerada precisar além das classes atuais (ações da página `/ler/`), sem estilos inline
-- [ ] T027 [US4] Rodar `node scripts/gerar-paginas.js` duas vezes e confirmar que a segunda não muda nada (`git status`); rodar `node scripts/verificar.js` (`paginas` ok)
-- [ ] T028 [P] [US4] Ler `?q=` em `js/iniciar.js` ao carregar (research.md D5, data-model.md `Pesquisa vinda de fora.q`): termo não vazio preenche `#q` e chama `search()`; depois remove `?q=` com `history.replaceState`, mantendo o hash
-- [ ] T029 [US4] Acrescentar o botão "Compartilhar" na tela de capítulo em `js/biblia.js` e seus eventos (research.md D6, estados em data-model.md `Compartilhamento a partir do leitor`, textos de contracts/interface.md C2), com região `aria-live` para "Link copiado" e o campo de cópia manual; estilos em `css/estilo.css` (44 px, contraste AA nos dois temas)
-- [ ] T030 [US4] Conferir no navegador os itens 6 a 17 do quickstart.md, em 1280 px e 360 px, temas claro e escuro, com JavaScript ligado e desligado em `/ler/joao/3/`; medir o contraste do botão novo; commit da fase (incluindo `ler/`, `sitemap.xml` e `robots.txt` gerados)
+- [X] T024 [US4] Gerar em `scripts/gerar-paginas.js` a página de capítulo conforme contracts/interface.md C4 e data-model.md (`Página de capítulo.caminho`, `.titulo`, `.descricao`, `.texto`, `.anterior`, `.seguinte`, `.leitor`; `Metadados de compartilhamento` da coluna "Página de capítulo"), com cabeçalho e rodapé copiados dos marcadores de `index.html` (T007, research.md D12), apagando e recriando `ler/` a cada execução (FR-015)
+- [X] T025 [US4] Acrescentar ao `sitemap.xml` os 1.189 endereços de capítulo na ordem da Bíblia (total 1.190)
+- [X] T026 [P] [US4] Acrescentar em `css/estilo.css` o que a página gerada precisar além das classes atuais (ações da página `/ler/`), sem estilos inline
+- [X] T027 [US4] Rodar `node scripts/gerar-paginas.js` duas vezes e confirmar que a segunda não muda nada (`git status`); rodar `node scripts/verificar.js` (`paginas` ok)
+- [X] T028 [P] [US4] Ler `?q=` em `js/iniciar.js` ao carregar (research.md D5, data-model.md `Pesquisa vinda de fora.q`): termo não vazio preenche `#q` e chama `search()`; depois remove `?q=` com `history.replaceState`, mantendo o hash
+- [X] T029 [US4] Acrescentar o botão "Compartilhar" na tela de capítulo em `js/biblia.js` e seus eventos (research.md D6, estados em data-model.md `Compartilhamento a partir do leitor`, textos de contracts/interface.md C2), com região `aria-live` para "Link copiado" e o campo de cópia manual; estilos em `css/estilo.css` (44 px, contraste AA nos dois temas)
+- [X] T030 [US4] Conferir no navegador os itens 6 a 17 do quickstart.md, em 1280 px e 360 px, temas claro e escuro, com JavaScript ligado e desligado em `/ler/joao/3/`; medir o contraste do botão novo; commit da fase (incluindo `ler/`, `sitemap.xml` e `robots.txt` gerados)
 
 **Checkpoint**: todas as histórias funcionando e conferidas localmente
 
