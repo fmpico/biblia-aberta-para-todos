@@ -72,10 +72,10 @@ gerador.
 
 **Independent Test**: abrir `#mapa-reinos`, ver as duas áreas com cor e rótulo escrito; um passo de reino destaca a área.
 
-- [ ] T011 [US2] Declarar `ROUTES['mapa-reinos']` em `js/mapas-dados.js`: `t`, `intro`, `legend` (cores, fronteiras aproximadas e que mudaram ao longo de dois séculos), `base:'reino'`, `books` de contracts/interface.md, `path:[]`, `A` e `AP` com `isr` e `jud` (data-model.md, Área; contorno a partir do polígono `davi`, research R4), `P` com os rótulos das áreas ("Reino de Israel", "Reino de Judá") e as cidades (Siquém, Tirza, Samaria, Betel, Dã, Jerusalém, Laquis), e 10 a 13 passos `S` com versículos de 1Rs 12–16 e 2Rs 17–19
-- [ ] T012 [US2] Incluir `mapa-reinos` no segundo laço de conversão em `js/mapas-dados.js`
-- [ ] T013 [US2] Em `GRUPOS`, deixar o grupo "Reino" como `mapa-davi`, `mapa-reinos`, `mapa-elias` (data-model.md, Grupo) em `js/mapas-dados.js`
-- [ ] T014 [US2] Rodar a verificação e conferir `#mapa-reinos` pelo quickstart.md (seção 3 e pontos dos reinos: duas áreas, destaque no passo, legenda), o contraste dos rótulos das áreas nos dois temas e o cartão em `#2-cronicas` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); commit da fase
+- [X] T011 [US2] Declarar `ROUTES['mapa-reinos']` em `js/mapas-dados.js`: `t`, `intro`, `legend` (cores, fronteiras aproximadas e que mudaram ao longo de dois séculos), `base:'reino'`, `books` de contracts/interface.md, `path:[]`, `A` e `AP` com `isr` e `jud` (data-model.md, Área; contorno a partir do polígono `davi`, research R4), `P` com os rótulos das áreas ("Reino de Israel", "Reino de Judá") e as cidades (Siquém, Tirza, Samaria, Betel, Dã, Jerusalém, Laquis), e 10 a 13 passos `S` com versículos de 1Rs 12–16 e 2Rs 17–19
+- [X] T012 [US2] Incluir `mapa-reinos` no segundo laço de conversão em `js/mapas-dados.js`
+- [X] T013 [US2] Em `GRUPOS`, deixar o grupo "Reino" como `mapa-davi`, `mapa-reinos`, `mapa-elias` (data-model.md, Grupo) em `js/mapas-dados.js`
+- [X] T014 [US2] Rodar a verificação e conferir `#mapa-reinos` pelo quickstart.md (seção 3 e pontos dos reinos: duas áreas, destaque no passo, legenda), o contraste dos rótulos das áreas nos dois temas e o cartão em `#2-cronicas` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); commit da fase
 
 **Checkpoint**: os dois P1 completos.
 

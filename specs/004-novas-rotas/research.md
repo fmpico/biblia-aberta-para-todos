@@ -29,7 +29,8 @@ Conferido em `data/`:
 |---|---|---|
 | Profeta "tisbita" | **Tesbi** (cidade, 1Rs 17.1) | Usar "Tesbi"; a spec citava "Tisbe" |
 | Sarepta, Querite, Suném, Dotã, Abel-Meolá, Berseba, Jezreel, Gilgal | iguais | — |
-| Senaqueribe, Salmaneser, Laquis, Tirza, Ribla | iguais | — |
+| Senaqueribe, Salmaneser, Tirza, Ribla | iguais | — |
+| Láquis | **Láquis** (18 ocorrências; "Laquis" aparece 4 vezes) | Usar "Láquis" nas rotas novas |
 | Hala, rio Habor, Gozã, "cidades dos medos" | **Hala** (sem acento) | 2Rs 17.6 |
 | Susã, Zorobabel, Ciro, Nabucodonosor | iguais | — |
 | Patmos, Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia, Laodiceia | iguais | — |

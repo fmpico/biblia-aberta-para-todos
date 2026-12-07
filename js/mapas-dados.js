@@ -405,7 +405,30 @@ Object.assign(ROUTES,{
    ['dot','Cavalos e carros de fogo','O rei da Síria cerca a cidade para prender Eliseu. O profeta ora, e o servo vê as colinas cheias de cavalos e carros de fogo.',['2-reis',6,15,17]],
    ['dam','Visita ao rei inimigo','Eliseu vai à capital da Síria, onde o rei Ben-Hadade está doente, e chora ao anunciar que Hazael vai reinar.',['2-reis',8,11,13]]]}
 });
-{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias']){const r=ROUTES[id],pj=PROJ(r.base);
+// 004 · Os reinos de Israel e Judá (mapa do reino), com as áreas dos dois reinos
+Object.assign(ROUTES,{
+ 'mapa-reinos':{t:'Os reinos de Israel e Judá',base:'reino',books:['1-reis','2-reis','2-cronicas','isaias','amos','oseias'],zoom:1.7,
+  intro:'Depois de Salomão, o povo se divide em dois reinos: Israel, ao norte, e Judá, ao sul. Acompanhe dois séculos de reis, profetas e guerras, até a chegada da Assíria.',
+  legend:'Azul: reino de Israel, ao norte. Amarelo: reino de Judá, ao sul. Fronteiras aproximadas, que mudaram nos dois séculos entre a divisão (c. 930 a.C.) e a queda de Samaria (722 a.C.).',
+  P:{isr:['Reino de Israel',35.78,32.45,1],jud:['Reino de Judá',35.1,31.28,1],sqm:['Siquém',35.28,32.21,1],tir:['Tirza',35.35,32.29,1],sam:['Samaria',35.19,32.28,1,'l'],bet:['Betel',35.22,31.93,1],dan:['Dã',35.65,33.25,1],laq:['Láquis',34.85,31.56,1,'l'],jrs:['Jerusalém',35.23,31.78,1]},
+  A:{isr:'#9fb6dc',jud:'#e3c565'},
+  AP:{isr:[[35.05,32.85],[35.15,33.0],[35.3,33.1],[35.55,33.3],[35.75,33.3],[35.9,33.0],[36.1,32.75],[36.25,32.45],[36.1,32.1],[35.95,31.85],[35.75,31.75],[35.56,31.78],[35.45,31.86],[35.25,31.88],[35.05,31.9],[34.9,31.95],[34.84,32.2],[34.84,32.33],[34.89,32.5],[34.94,32.7],[35.0,32.8]],
+   jud:[[34.9,31.95],[35.05,31.9],[35.25,31.88],[35.45,31.86],[35.56,31.78],[35.47,31.77],[35.44,31.65],[35.42,31.5],[35.38,31.35],[35.4,31.18],[35.47,31.1],[35.2,30.85],[34.95,30.85],[34.7,31.05],[34.75,31.3],[34.85,31.55],[34.88,31.75]]},
+  path:[],
+  C:[['Jezreel',35.33,32.56],['Megido',35.18,32.58],['Jericó',35.44,31.87],['Hebrom',35.1,31.53],['Berseba',34.8,31.24],['Damasco',36.3,33.5],['Monte Carmelo',35.05,32.73,'m']],
+  S:[['sqm','O reino se divide','Roboão, filho de Salomão, recusa aliviar o peso sobre o povo. As tribos do norte rejeitam a família de Davi e fazem Jeroboão rei.',['1-reis',12,19,20]],
+   ['isr','Dez tribos com Jeroboão','O reino do Norte, Israel, reúne dez tribos sob Jeroboão, como o profeta Aías tinha anunciado.',['1-reis',11,31,31]],
+   ['jud','Fiéis à família de Davi','O reino do Sul, Judá, continua com os reis da família de Davi e com o templo de Jerusalém.',['1-reis',11,32,32]],
+   ['bet','Os bezerros de ouro','Para o povo não subir a Jerusalém, Jeroboão faz dois bezerros de ouro e põe um em Betel, perto da fronteira com Judá.',['1-reis',12,28,29]],
+   ['dan','O santuário do extremo norte','O outro bezerro fica em Dã. O povo vai até lá para adorá-lo, e isso se torna um grande pecado.',['1-reis',12,29,30]],
+   ['tir','A capital dos primeiros reis','Os reis de Israel passam a morar em Tirza. Onri reina ali seis anos antes de construir uma capital nova.',['1-reis',16,23,23]],
+   ['sam','Uma cidade no alto do monte','Onri compra o monte de Sêmer e constrói Samaria, a capital de Israel até o fim do reino.',['1-reis',16,24,24]],
+   ['bet','O profeta expulso','Por volta de 760 a.C., o profeta Amós anuncia o exílio de Israel. Amazias, o sacerdote de Betel, manda-o de volta para Judá.',['amos',7,12,13]],
+   ['sam','O fim do reino do Norte','Depois de três anos de cerco, Samaria cai diante dos assírios em 722 a.C. O povo de Israel é levado para a Assíria.',['2-reis',17,5,6]],
+   ['laq','O cerco de Senaqueribe','Em 701 a.C., Senaqueribe, rei da Assíria, toma as cidades fortificadas de Judá. Do acampamento em Láquis, exige de Ezequias prata e ouro.',['2-reis',18,13,14]],
+   ['jrs','A cidade que não cai','O profeta Isaías anuncia que o rei da Assíria não entrará em Jerusalém. Naquela noite, o anjo do Senhor fere o exército assírio.',['2-reis',19,34,35]]]}
+});
+{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos']){const r=ROUTES[id],pj=PROJ(r.base);
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
@@ -413,7 +436,7 @@ Object.assign(ROUTES,{
 const GRUPOS=[
  ['Patriarcas',['mapa-mundo-at','mapa-abraao']],
  ['Êxodo e conquista',['mapa-exodo','mapa-tribos']],
- ['Reino',['mapa-davi','mapa-elias']],
+ ['Reino',['mapa-davi','mapa-reinos','mapa-elias']],
  ['Jesus',['mapa-jesus','mapa-jerusalem']],
  ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
 ];
