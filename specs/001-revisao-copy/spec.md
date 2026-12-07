@@ -100,8 +100,8 @@ nomes; fazer pesquisas válidas e inválidas.
    de volta, **Then** encontra "← Todos os livros", com esse mesmo texto em todas as telas.
 3. **Given** o campo de pesquisa vazio, **When** o leitor olha para ele, **Then** vê
    "Busque um versículo: Jo 3:16, Sl 23…".
-4. **Given** o leitor digita "Joa 3:16" (livro inexistente parecido com João), **When**
-   pesquisa, **Then** vê "Não encontrei o livro "Joa 3:16"." e a sugestão "Você quis dizer João?",
+4. **Given** o leitor digita "Genesus 1" (livro inexistente parecido com Gênesis), **When**
+   pesquisa, **Then** vê "Não encontrei o livro "Genesus 1"." e a sugestão "Você quis dizer Gênesis?",
    que abre a referência corrigida ao ser tocada.
 5. **Given** o leitor digita um texto sem nenhum livro parecido, **When** pesquisa, **Then** vê
    "Não encontrei o livro "…"." com exemplos de formatos aceitos, sem sugestão.
