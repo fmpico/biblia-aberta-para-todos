@@ -295,6 +295,39 @@ regra('paginas', c => {
   return erros.length > 20 ? erros.slice(0, 20).concat(`… e mais ${erros.length - 20} falha(s)`) : erros;
 });
 
+// 003 · planos — cada plano cobre exatamente seus capítulos, na ordem, sem repetir, com dias
+// equilibrados (SC-003, SC-008); identificadores sem dígito no fim; "Planos" no cabeçalho.
+regra('planos', c => {
+  const erros = [];
+  const { BOOKS, PLANOS, diasDoPlano } = new Function(ler('js/texto.js') + '\n' + ler('js/planos.js') +
+    ';return {BOOKS,PLANOS:typeof PLANOS!=="undefined"?PLANOS:undefined,diasDoPlano:typeof diasDoPlano!=="undefined"?diasDoPlano:undefined};')();
+  if (!PLANOS || !diasDoPlano) return ['js/planos.js não define PLANOS e diasDoPlano'];
+  const esperados = { 'biblia-em-um-ano': 365, 'novo-testamento': 90, 'evangelhos': 30 };
+  for (const [id, d] of Object.entries(esperados)) if (!PLANOS[id] || PLANOS[id].dias !== d) erros.push(`falta o plano ${id} com ${d} dias`);
+  const caps = (a, z) => { const i = BOOKS.findIndex(b => b.id === a), j = BOOKS.findIndex(b => b.id === z);
+    return BOOKS.slice(i, j + 1).flatMap(b => Array.from({ length: b.n }, (_, k) => b.id + '-' + (k + 1))); };
+  for (const [id, p] of Object.entries(PLANOS)) {
+    if (/\d$/.test(id)) erros.push(`o identificador ${id} termina em dígito`);
+    if (!p.t || !p.frase || p.frase.split(/\s+/).length > 20) erros.push(`${id}: nome ou frase ausente, ou frase com mais de 20 palavras`);
+    const dias = diasDoPlano(p);
+    if (dias.length !== p.dias) erros.push(`${id}: ${dias.length} dias, e não ${p.dias}`);
+    if (dias.some(x => !x.length)) erros.push(`${id}: há dia sem capítulo`);
+    const L = dias.map(x => x.length);
+    if (Math.max(...L) - Math.min(...L) > 2) erros.push(`${id}: dias de ${Math.min(...L)} a ${Math.max(...L)} capítulos (diferença maior que 2)`);
+    const todos = dias.flat(), esperado = p.trilhas.flatMap(([a, z]) => caps(a, z));
+    if (new Set(todos).size !== todos.length) erros.push(`${id}: capítulo repetido`);
+    if ([...esperado].sort().join() !== [...todos].sort().join()) erros.push(`${id}: não cobre exatamente os capítulos das trilhas`);
+    // Cada trilha aparece na ordem da Bíblia
+    for (const [a, z] of p.trilhas) { const t = caps(a, z), s = new Set(t);
+      if (todos.filter(k => s.has(k)).join() !== t.join()) erros.push(`${id}: trilha ${a}–${z} fora de ordem`); }
+  }
+  const ano = PLANOS['biblia-em-um-ano'] && diasDoPlano(PLANOS['biblia-em-um-ano']);
+  if (ano && !(ano[364] || []).includes('malaquias-4')) erros.push('A Bíblia em um ano: Malaquias 4 não está no dia 365');
+  if (ano && !(ano[364] || []).includes('apocalipse-22')) erros.push('A Bíblia em um ano: Apocalipse 22 não está no dia 365');
+  if (!/<a href="\/#planos" data-n="planos">Planos<\/a>/.test(ler('index.html'))) erros.push('o cabeçalho de index.html não tem o link /#planos');
+  return erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {

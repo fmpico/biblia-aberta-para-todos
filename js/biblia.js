@@ -52,7 +52,7 @@ function book(b){
   aplicarBarras(view);
 }
 async function read(b,c,keepScroll){
-  const k=b.id+'-'+c,ok=done.has(k),t=++ticket;last=k;save();
+  const k=b.id+'-'+c,pl=capituloNoPlano(k),ok=pl?plano.lidos.has(k):done.has(k),t=++ticket;last=k;save();
   if(!keepScroll)view.innerHTML=loading;
   let ch;try{ch=await chapter(b,c)}catch(e){if(t==ticket)view.innerHTML=failed;return}
   if(t!=ticket)return;
@@ -65,9 +65,11 @@ async function read(b,c,keepScroll){
   ${notas(ch,c)}
   <div class="acts"><span class="acoes"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button><button class="btn" id="compartilhar" type="button">Compartilhar</button></span>
   <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div>
+  ${pl?linkDoPlano(pl,k):''}
   <p class="aviso-comp" id="avisoComp" role="status" aria-live="polite"></p></article>`;
   if(keepScroll)scrollTo(0,sy);
-  document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
+  // No plano em andamento, o botão segue as marcas do plano e marca nos dois lugares (FR-006)
+  document.getElementById('mk').onclick=()=>{if(pl)alternarNoPlano(pl,k);else{done.has(k)?done.delete(k):done.add(k);save()}read(b,c,true)};
   document.getElementById('compartilhar').onclick=()=>compartilhar(b,c);
 }
 // Compartilhar o capítulo pelo endereço próprio (/ler/<livro>/<cap>/), que tem prévia com o nome do capítulo.
@@ -87,20 +89,26 @@ const fmt=n=>n.toLocaleString('pt-BR');
 function capa(){
   const cta=document.getElementById('heroCta'),st=document.getElementById('heroStats');
   const n=done.size,dest=destinoContinuar(),mapas=`<a class="btn alt" href="#mapas">Explorar os mapas</a>`;
+  // Plano em andamento: leitura de hoje e "Continuar" com o mesmo peso; sem plano, convite (FR-008, FR-009)
+  const pc=capaDoPlano(),convite=pc.hoje?'':`<a class="first" href="#planos">Conheça os planos de leitura</a>`;
+  document.getElementById('heroPlano').innerHTML=pc.html;
+  const continuar=dest&&dest!=pc.hoje?`<a class="btn main" href="#${esc(dest)}">Continuar: ${esc(nomeCap(dest))}</a>`:'';
+  const hoje=pc.hoje?`<a class="btn main" href="#${esc(pc.hoje)}">Ler a leitura de hoje</a>`:'';
   if(n>=TOTAL){
     st.textContent='Você leu a Bíblia inteira! Que tal começar de novo?';
-    cta.innerHTML=`<a class="btn main" href="#genesis-1">Começar de novo</a>${mapas}`;return;
+    cta.innerHTML=`${hoje}<a class="btn main" href="#genesis-1">Começar de novo</a>${mapas}${convite}`;return;
   }
   if(n){const p=Math.floor(n/TOTAL*100);
     st.innerHTML=`Você já leu <b>${fmt(n)}</b> capítulo${n==1?'':'s'} (${p?p+'%':'menos de 1%'} da Bíblia)`}
   else st.innerHTML=`<b>${BOOKS.length}</b> livros · <b>${fmt(TOTAL)}</b> capítulos · <b>${Object.keys(ROUTES).length}</b> mapas interativos`;
-  cta.innerHTML=dest?`<a class="btn main" href="#${esc(dest)}">Continuar: ${esc(nomeCap(dest))}</a>${mapas}`
+  cta.innerHTML=pc.hoje||dest?`${hoje}${continuar}${mapas}${convite}`
     :`<a class="btn main" href="#genesis-1">Começar a ler</a>${mapas}
-    <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>`;
+    <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>${convite}`;
 }
 // Título da aba: o nome da tela seguido do nome do site; hash desconhecido cai na capa, como a tela
 const SITE='Bíblia Aberta para Todos';
 function tituloTela(h){
+  const pl=tituloPlano(h);if(pl)return pl+' · '+SITE;
   const m=h.match(/^(.+)-(\d+)$/);
   const nome=m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n?BY[m[1]].name+' '+(+m[2])
     :BY[h]?BY[h].name:h=='mapas'?'Mapas bíblicos':ROUTES[h]?ROUTES[h].t:ATLAS[h]?ATLAS[h].t:null;
@@ -110,10 +118,11 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
   document.title=tituloTela(h);
   hero.hidden=h!='sumario';
-  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))));
+  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
   const m=h.match(/^(.+)-(\d+)$/);
-  if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
+  if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
+  else if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
   if(h=='sumario')capa();
   window.scrollTo(0,0);
