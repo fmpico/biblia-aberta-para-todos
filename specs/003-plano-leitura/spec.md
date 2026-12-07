@@ -58,9 +58,9 @@ ao plano: o capítulo aparece como lido e o dia mostra quanto falta.
 3. **Given** um plano em andamento, **When** o leitor abre um capítulo da leitura de hoje e marca
    "Li este capítulo", **Then** ao voltar ao plano o capítulo aparece como lido.
 4. **Given** um plano em andamento, **When** todos os capítulos do dia estão lidos, **Then** o dia
-   aparece como concluído, com uma mensagem curta de incentivo, e o plano oferece a leitura do dia
-   seguinte.
-5. **Given** o leitor está num capítulo que faz parte da leitura de hoje, **When** termina o
+   aparece como concluído, com a mensagem "Leitura do dia concluída!" e um link para ler o dia
+   seguinte já, se o leitor quiser (sem esperar o dia do calendário).
+5. **Given** o leitor está num capítulo que faz parte do plano, **When** termina o
    capítulo, **Then** encontra, junto aos botões do capítulo, um link para o próximo capítulo do
    dia ou, se era o último, para voltar ao plano.
 
@@ -117,7 +117,7 @@ concluídos batem com os capítulos marcados, e um dia futuro pode ser aberto e 
 
 ---
 
-### User Story 4 - Trocar, pausar ou recomeçar o plano (Priority: P3)
+### User Story 4 - Trocar, deixar ou recomeçar o plano (Priority: P3)
 
 O leitor pode desistir de um plano, trocar por outro ou recomeçar do zero, sem perder os capítulos
 que já leu no site.
@@ -180,8 +180,8 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
   sem repetir nem pular capítulos, e com quantidade de capítulos por dia equilibrada (a diferença
   entre o dia mais longo e o mais curto não passa de 2 capítulos, salvo capítulos excepcionalmente
   longos, como o Salmo 119).
-- **FR-003**: O leitor MUST poder começar um plano com um toque; só um plano fica em andamento por
-  vez.
+- **FR-003**: O leitor MUST poder começar um plano com um toque quando não há plano em andamento
+  (com um em andamento, vale a confirmação de FR-013); só um plano fica em andamento por vez.
 - **FR-004**: O "dia atual" do plano MUST ser o primeiro dia ainda não concluído (ritmo do leitor).
   A página do plano MUST mostrar também, numa linha discreta, o dia em que o leitor estaria pelo
   calendário (dias passados desde a data de início, mais um), só quando esse número for maior que o
@@ -199,15 +199,16 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
   plano MUST constar como concluído quando todos os dias estiverem concluídos.
 - **FR-008**: Com um plano em andamento, a capa MUST mostrar a leitura de hoje: nome do plano, "Dia
   N de T", capítulos do dia com o estado de cada um e o botão "Ler a leitura de hoje", que abre o
-  primeiro capítulo não lido do dia (ou o primeiro do dia seguinte, se o dia estiver concluído).
+  primeiro capítulo não lido do dia.
   Ao lado dele, com o mesmo peso visual, MUST continuar o botão "Continuar: <livro cap>" que a capa
   já mostra para quem já leu; quando os dois abririam o mesmo capítulo, só "Ler a leitura de hoje"
   aparece.
 - **FR-009**: Sem plano em andamento, a capa MUST mostrar um convite curto para conhecer os planos,
   sem contadores zerados.
-- **FR-010**: Quando o capítulo aberto faz parte da leitura de hoje, a tela de leitura MUST oferecer,
-  junto aos botões do capítulo, um link para o próximo capítulo não lido do dia ou, se não houver,
-  para voltar ao plano.
+- **FR-010**: Quando o capítulo aberto faz parte do plano em andamento, a tela de leitura MUST
+  oferecer, junto aos botões do capítulo, um link para o próximo capítulo não lido **do dia a que
+  esse capítulo pertence** ou, se não houver, para voltar ao plano. A regra vale também logo depois
+  de marcar o último capítulo do dia, quando a leitura de hoje já passou para o dia seguinte.
 - **FR-011**: A página do plano em andamento MUST mostrar a porcentagem concluída, os dias
   concluídos e restantes e a lista de todos os dias, permitindo abrir qualquer dia.
 - **FR-012**: O leitor MUST poder recomeçar o plano em andamento, com confirmação: as marcas do

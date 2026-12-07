@@ -66,8 +66,9 @@ Feature: `003-plano-leitura`. Decisões técnicas que resolvem o que a spec deix
 
 - **Decision**: em `read()`, se o capítulo pertence ao plano em andamento, o botão mostra e alterna o
   estado do plano (Clarifications Q4): marcar acrescenta em `lidos` e em `done`; desmarcar tira dos
-  dois. Fora do plano, nada muda. Quando o capítulo é da leitura de hoje, aparece, nas ações, o link
-  "Próximo da leitura de hoje: <livro cap>" ou "Voltar ao plano" (FR-010).
+  dois. Fora do plano, nada muda. Quando o capítulo é do plano, aparece, nas ações, o link "Próximo do dia
+  <n>: <livro cap>" (próximo não lido do dia a que o capítulo pertence) ou "Voltar ao plano"
+  (FR-010); o dia é o do capítulo, não o dia atual, para o link não sumir quando o dia é concluído.
 - **Rationale**: um único ponto de marcação; o resto do site (sumário, catálogo, barra de progresso)
   continua lendo só `done`.
 

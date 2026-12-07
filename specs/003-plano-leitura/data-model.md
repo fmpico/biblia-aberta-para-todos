@@ -56,7 +56,9 @@ sem plano ──começar──▶ em andamento ──último dia concluído─�
 | Dia do calendário | Dias entre `inicio` e hoje (datas locais) + 1. |
 | Porcentagem | Capítulos do plano em `lidos` ÷ total do plano, arredondada para baixo; "menos de 1%" quando > 0 e < 1. |
 | Leitura de hoje | Os `caps` do dia atual. |
-| Próximo da leitura de hoje | Primeiro capítulo de "leitura de hoje" fora de `lidos`, depois do capítulo aberto. |
+| Dia do capítulo | Dia do plano que contém o capítulo (cada capítulo está em um só dia). |
+| Próximo do dia | Primeiro capítulo do dia do capítulo aberto que está fora de `lidos`, depois dele; se não houver, o primeiro fora de `lidos` antes dele; se nenhum, "Voltar ao plano". |
+| Dia recém-concluído | Dia anterior ao dia atual, se todos os seus capítulos estiverem em `lidos` e o leitor acabou de marcá-lo nesta visita (mensagem na página do plano). |
 
 ## Capítulo lido (existente)
 

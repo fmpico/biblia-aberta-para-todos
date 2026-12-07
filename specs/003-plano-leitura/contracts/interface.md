@@ -27,13 +27,13 @@ mudam.
 | Frases | Bíblia em um ano: `Antigo e Novo Testamento lado a lado, terminando juntos no fim do ano.` · NT em 90 dias: `Do nascimento de Jesus ao Apocalipse, em três meses.` · Evangelhos em 30 dias: `A vida de Jesus contada por Mateus, Marcos, Lucas e João.` |
 | Cabeçalho do plano | `Dia <n> de <T>` · `<p>% concluído` · `Faltam <k> dias` |
 | Linha do calendário | `Pelo calendário, você estaria no dia <c>. Siga no seu ritmo.` |
-| Dia concluído | `Leitura do dia concluída. Até amanhã!` (se o próximo dia existir) |
+| Dia concluído | `Leitura do dia concluída!` + link `Ler o dia <n+1>` (se o próximo dia existir), na tela do dia concluído e na página do plano logo depois de concluir o dia |
 | Plano concluído | `Você concluiu <nome do plano>! Que tal escolher outro plano?` |
 | Botões do plano | `Ler a leitura de hoje` · `Ver todos os dias` · `Recomeçar` · `Deixar este plano` |
 | Confirmações | `Deixar este plano? Os capítulos que você já leu continuam marcados no site.` → `Sim, deixar` / `Cancelar` · `Recomeçar do dia 1? Os capítulos que você já leu continuam marcados no site.` → `Sim, recomeçar` / `Cancelar` · `Começar <novo>? Você vai deixar <atual>.` → `Sim, começar` / `Cancelar` |
 | Capa, com plano | Bloco `Leitura de hoje · <nome>` · `Dia <n> de <T>` · lista de capítulos; botões `Ler a leitura de hoje` e `Continuar: <livro cap>` (mesmo peso) |
 | Capa, sem plano | Link `Conheça os planos de leitura` |
-| Leitor, capítulo da leitura de hoje | `Próximo da leitura de hoje: <livro cap>` ou, no último, `Voltar ao plano` |
+| Leitor, capítulo do plano | `Próximo do dia <n>: <livro cap>` ou, sem capítulo pendente no dia, `Voltar ao plano` |
 | Estado do capítulo na lista | `✓` + texto oculto `lido` para leitor de tela; não lido sem marca |
 
 ## C3. Armazenamento

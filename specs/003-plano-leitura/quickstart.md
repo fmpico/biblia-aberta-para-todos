@@ -22,8 +22,9 @@ Faça em 1280 px e em 360 px, temas claro e escuro. Comece com os dados do site 
 3. **Lista**: `#planos` mostra os três planos com frase, dias e média por dia; título da aba correto.
 4. **Começar**: "Começar este plano" em "A Bíblia em um ano" → página do plano com "Dia 1 de 365" e a
    leitura de hoje: Gênesis 1, 2 e 3 e Mateus 1.
-5. **Ler pelo plano**: abrir o primeiro capítulo → "Li este capítulo" → aparece "Próximo da leitura de
-   hoje: …"; no último capítulo do dia, "Voltar ao plano". O dia aparece concluído, com a mensagem.
+5. **Ler pelo plano**: abrir o primeiro capítulo → "Li este capítulo" → aparece "Próximo do dia 1: …";
+   no último capítulo do dia, depois de marcar, "Voltar ao plano". O plano mostra "Leitura do dia
+   concluída!" e "Ler o dia 2".
 6. **Capítulo já lido antes**: com Gênesis 1 marcado antes de começar o plano, o botão mostra "Li este
    capítulo" quando ele faz parte do plano; marcar registra no plano, e o sumário continua com ele lido.
 7. **Desmarcar**: "✓ Lido" num capítulo do plano → volta a não lido no plano e no sumário; o dia atual

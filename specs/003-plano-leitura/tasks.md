@@ -56,9 +56,9 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 - [ ] T007 [US1] Em `js/biblia.js`, fazer `route()` e `tituloTela()` reconhecerem `#planos`, `#plano-<id>` e `#plano-<id>-dia-<n>` antes da regra `<livro>-<cap>`, com os títulos e os desvios de contracts/interface.md C1 (dia fora do intervalo → página do plano; plano inexistente → lista)
 - [ ] T008 [US1] Em `js/planos.js`, tela `#planos`: título, subtítulo e um cartão por plano com nome, frase, dias, média por dia e "Começar este plano" (contracts/interface.md C2); começar grava `PlanoEmAndamento` (data-model.md `PlanoEmAndamento.inicio` = hoje, `lidos` vazio) e abre `#plano-<id>`
-- [ ] T009 [US1] Em `js/planos.js`, tela `#plano-<id>` (parte mínima): nome, "Dia N de T", a leitura de hoje com cada capítulo lido ou não (✓ e texto oculto "lido") e link para o leitor, e "Ler a leitura de hoje"; dia concluído mostra "Leitura do dia concluída. Até amanhã!"; plano concluído mostra a mensagem de C2
+- [ ] T009 [US1] Em `js/planos.js`, tela `#plano-<id>` (parte mínima): nome, "Dia N de T", a leitura de hoje com cada capítulo lido ou não (✓ e texto oculto "lido") e link para o leitor, e "Ler a leitura de hoje"; dia concluído mostra "Leitura do dia concluída!" e "Ler o dia <n+1>" (contracts/interface.md C2); plano concluído mostra a mensagem de C2
 - [ ] T010 [US1] Em `read()` de `js/biblia.js`, quando o capítulo pertence ao plano em andamento, o botão mostra e alterna o estado do plano: marcar acrescenta em `PlanoEmAndamento.lidos` e em `done`, desmarcar tira dos dois (research.md D6; spec FR-006); fora do plano, comportamento atual
-- [ ] T011 [US1] Em `read()` de `js/biblia.js`, quando o capítulo é da leitura de hoje, mostrar nas ações "Próximo da leitura de hoje: <livro cap>" ou "Voltar ao plano" (FR-010), atualizado depois de marcar
+- [ ] T011 [US1] Em `read()` de `js/biblia.js`, quando o capítulo é do plano em andamento, mostrar nas ações "Próximo do dia <n>: <livro cap>" ou "Voltar ao plano", calculado pelo dia do capítulo e não pelo dia atual (FR-010; data-model.md, Próximo do dia), atualizado depois de marcar
 - [ ] T012 [P] [US1] Em `css/estilo.css`, estilos de cartões de plano, lista de capítulos do dia e mensagens, claro e escuro, alvos de 44 px, sem estilos inline
 - [ ] T013 [US1] Conferir no navegador os itens 3 a 7 do quickstart em 1280 e 360 px, temas claro e escuro, console limpo; commit da fase
 
@@ -96,7 +96,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ---
 
-## Phase 6: User Story 4 - Trocar, pausar ou recomeçar o plano (Priority: P3)
+## Phase 6: User Story 4 - Trocar, deixar ou recomeçar o plano (Priority: P3)
 
 **Goal**: deixar, recomeçar e trocar com confirmação, sem perder capítulos lidos.
 
