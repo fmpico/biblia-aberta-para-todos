@@ -87,10 +87,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: com alguns dias concluídos, a página do plano mostra números corretos; um dia futuro abre e pode ser lido (quickstart itens 9 e 10).
 
-- [ ] T018 [US3] Completar a página `#plano-<id>` em `js/planos.js`: "<p>% concluído", "Faltam <k> dias" e a linha "Pelo calendário, você estaria no dia <c>. Siga no seu ritmo." só quando dia do calendário > dia atual e o plano não está concluído (research.md D4; FR-004, FR-011)
-- [ ] T019 [US3] Em `js/planos.js`, "Ver todos os dias": lista de todos os dias com concluídos destacados (marca e texto, não só cor) e a tela `#plano-<id>-dia-<n>` com os capítulos do dia e links para o leitor
-- [ ] T020 [P] [US3] Em `css/estilo.css`, estilos da lista de dias (grade que quebra em 360 px) e da linha do calendário
-- [ ] T021 [US3] Conferir os itens 9, 10 e 15 do quickstart; commit da fase
+- [X] T018 [US3] Completar a página `#plano-<id>` em `js/planos.js`: "<p>% concluído", "Faltam <k> dias" e a linha "Pelo calendário, você estaria no dia <c>. Siga no seu ritmo." só quando dia do calendário > dia atual e o plano não está concluído (research.md D4; FR-004, FR-011)
+- [X] T019 [US3] Em `js/planos.js`, "Ver todos os dias": lista de todos os dias com concluídos destacados (marca e texto, não só cor) e a tela `#plano-<id>-dia-<n>` com os capítulos do dia e links para o leitor
+- [X] T020 [P] [US3] Em `css/estilo.css`, estilos da lista de dias (grade que quebra em 360 px) e da linha do calendário
+- [X] T021 [US3] Conferir os itens 9, 10 e 15 do quickstart; commit da fase
 
 **Checkpoint**: andamento completo.
 

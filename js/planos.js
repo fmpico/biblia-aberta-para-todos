@@ -117,13 +117,24 @@ function telaPlano(p){
   const d=diaAtual(p),fim=d>=p.dias;
   const msgDia=diaRecemConcluido!==null&&diaRecemConcluido==d-1&&!fim
     ?`<p class="ok-dia" role="status">Leitura do dia ${d} concluída!</p>`:'';
+  const faltam=diasDoPlano(p).filter((_,i)=>!diaConcluido(p,i)).length,cal=diaCalendario();
+  // Linha do calendário só quando o leitor está atrás dele, sem cobrança (FR-004)
+  const calendario=!fim&&cal>d?`<p class="small calendario">Pelo calendário, você estaria no dia ${Math.min(cal,p.dias-1)+1}. Siga no seu ritmo.</p>`:'';
   view.innerHTML=`${crumb}<h1 class="bt">${esc(p.t)}</h1>
+  <p class="small">${porcentagem(p)} concluído${fim?'':` · Faltam ${faltam} dia${faltam==1?'':'s'}`}</p>
   ${fim?`<p class="ok-dia" role="status">Você concluiu ${esc(p.t)}! Que tal escolher outro plano?</p>
     <p><a class="btn main" href="#planos">Ver os planos</a></p>`
-  :`<p class="plano-dia">Dia ${d+1} de ${p.dias}</p>${msgDia}
+  :`<p class="plano-dia">Dia ${d+1} de ${p.dias}</p>${calendario}${msgDia}
     <h2 class="t-sec">Leitura de hoje</h2>${listaDoDia(p,d)}
     <p><a class="btn main" href="#${primeiroNaoLido(p,d)}">${msgDia?'Ler o dia '+(d+1):'Ler a leitura de hoje'}</a></p>`}
+  ${todosOsDias(p,d)}
   <div id="confirmacao"></div>`;
+}
+
+// "Ver todos os dias": grade de dias, os concluídos com marca e texto (não só cor)
+function todosOsDias(p,atual){
+  return`<details class="todos-dias"><summary>Ver todos os dias</summary><ol class="dias">${diasDoPlano(p).map((_,i)=>{const ok=diaConcluido(p,i);
+    return`<li><a href="#plano-${p.id}-dia-${i+1}" class="${ok?'ok':''}"${i==atual?' aria-current="step"':''}>${ok?'<span aria-hidden="true">✓</span>':''}${i+1}${ok?'<span class="oculto">, concluído</span>':''}${i==atual?'<span class="oculto">, dia atual</span>':''}</a></li>`}).join('')}</ol></details>`;
 }
 
 // #plano-<id>-dia-<n> — os capítulos de um dia, passado ou futuro

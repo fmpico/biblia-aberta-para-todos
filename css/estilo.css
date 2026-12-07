@@ -148,3 +148,12 @@ footer{border-top:1px solid var(--line)}
 .hero .hoje .dia-caps{margin:10px 0 2px}
 .hero .hoje .dia-caps a{background:#ffffff1f;border-color:#ffffff40;color:#f3f1ea}
 .hero .hoje .dia-caps a.ok{background:#7fc9a2;border-color:#7fc9a2;color:#11142a}
+.calendario{margin:4px 0 8px}
+.todos-dias{margin:22px 0 6px}
+.todos-dias summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600}
+.dias{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.dias a{display:grid;place-items:center;min-height:44px;border-radius:8px;background:var(--card);text-decoration:none;font-weight:600;position:relative}
+.dias a:hover{outline:2px solid var(--gold)}
+.dias a.ok{background:var(--done);color:var(--bg)}
+.dias a.ok span[aria-hidden]{position:absolute;top:1px;right:5px;font-size:11px}
+.dias a[aria-current]{outline:2px solid var(--gold)}
