@@ -22,6 +22,15 @@
 - Q: O plano usa os mesmos capítulos lidos do site? → A: Não; o plano tem marcas próprias. Só conta
   no plano o que for marcado depois de começá-lo. Marcar "Li este capítulo" conta no plano e no site;
   deixar, trocar ou recomeçar o plano nunca apaga os capítulos lidos do site.
+- Q: Como fica o botão de leitura num capítulo do plano que já estava lido no site antes de começar
+  o plano? → A: Um botão só, que segue o plano: num capítulo do plano em andamento, o botão mostra o
+  estado no plano ("Li este capítulo" ou "✓ Lido"); marcar registra no plano e no site. Fora do
+  plano, o botão continua como hoje.
+- Q: Com um plano em andamento, o que é o destaque da capa: a leitura de hoje ou "Continuar: João 4"?
+  → A: Os dois lado a lado, com o mesmo peso: "Ler a leitura de hoje" e "Continuar: <livro cap>".
+  Quando os dois abririam o mesmo capítulo, aparece só "Ler a leitura de hoje".
+- Q: O cabeçalho do site ganha um item "Planos"? → A: Sim, "Livros · Planos · Mapas" em todas as
+  telas, inclusive nas páginas estáticas `/ler/`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -72,10 +81,13 @@ hoje e o botão leva ao primeiro capítulo ainda não lido do dia.
 
 1. **Given** um plano em andamento, **When** o leitor abre a capa, **Then** vê o nome do plano, o
    dia atual ("Dia 12 de 365"), os capítulos do dia e o botão "Ler a leitura de hoje", que abre o
-   primeiro capítulo ainda não lido do dia.
-2. **Given** nenhum plano em andamento, **When** o visitante abre a capa, **Then** vê um convite
+   primeiro capítulo ainda não lido do dia, ao lado do botão "Continuar: <livro cap>", com o mesmo
+   peso.
+2. **Given** um plano em andamento em que o próximo capítulo do dia é o mesmo do "Continuar",
+   **When** o leitor abre a capa, **Then** vê só o botão "Ler a leitura de hoje".
+3. **Given** nenhum plano em andamento, **When** o visitante abre a capa, **Then** vê um convite
    curto para conhecer os planos, sem números zerados.
-3. **Given** um plano em que todos os dias estão concluídos, **When** o leitor abre a capa, **Then**
+4. **Given** um plano em que todos os dias estão concluídos, **When** o leitor abre a capa, **Then**
    vê uma mensagem de parabéns e um convite para escolher outro plano.
 
 ---
@@ -130,8 +142,8 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
 ### Edge Cases
 
 - **Capítulos já lidos antes de começar o plano**: não contam no plano (FR-006). Ao abrir um desses
-  capítulos pelo plano, o leitor consegue marcá-lo como lido no plano, mesmo que ele já esteja lido
-  no site.
+  capítulos, o botão mostra "Li este capítulo" (estado no plano), e marcá-lo registra no plano; no
+  site ele continua lido.
 - **Leitor desmarca um capítulo** ("✓ Lido" clicado de novo): o capítulo volta a não lido no site e
   no plano, e o dia deixa de estar concluído; o dia atual volta a ser o primeiro dia não concluído.
 - **Leitor fica dias sem abrir o site**: ao voltar, continua do primeiro dia não concluído; a linha
@@ -150,14 +162,16 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
   página do plano, sem erro.
 - **Leitor abre o capítulo por fora do plano** (sumário, pesquisa, página `/ler/`): ao marcar como
   lido, ele conta no plano do mesmo jeito.
-- **Celular estreito (360 px)**: a lista de capítulos do dia e os botões cabem sem rolagem lateral.
+- **Celular estreito (360 px)**: a lista de capítulos do dia, os botões e o cabeçalho com "Livros ·
+  Planos · Mapas" cabem sem rolagem lateral.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: O site MUST ter uma página "Planos de leitura", alcançável pelo menu do cabeçalho e
-  pela capa, que lista os planos disponíveis com nome, uma frase, número de dias e média de
+- **FR-001**: O site MUST ter uma página "Planos de leitura", alcançável pela capa e pelo item
+  "Planos" do cabeçalho, entre "Livros" e "Mapas", presente em todas as telas do leitor e nas
+  páginas estáticas `/ler/` (que levam à página de planos do leitor), que lista os planos disponíveis com nome, uma frase, número de dias e média de
   capítulos por dia.
 - **FR-002**: O site MUST oferecer três planos: "A Bíblia em um ano" (1.189 capítulos em 365 dias,
   com Antigo e Novo Testamento distribuídos juntos, cada um na ordem da Bíblia, de modo que os dois
@@ -176,15 +190,19 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
   lido ou não, com link que abre o capítulo no leitor do site.
 - **FR-006**: O plano MUST ter marcas próprias: só conta no plano o capítulo marcado como lido
   depois de começar o plano. Marcar "Li este capítulo" no leitor MUST marcar o capítulo no site e,
-  se ele fizer parte do plano em andamento, no plano. Desmarcar MUST tirar a marca dos dois. Quando
-  um capítulo do plano já está lido no site mas não no plano, a tela de leitura MUST permitir
-  marcá-lo como lido no plano. Deixar, trocar ou recomeçar o plano MUST NOT apagar capítulos lidos
+  se ele fizer parte do plano em andamento, no plano. Desmarcar MUST tirar a marca dos dois. Num
+  capítulo que faz parte do plano em andamento, o botão de leitura MUST mostrar o estado no plano
+  ("Li este capítulo" ou "✓ Lido"), mesmo que o capítulo já esteja lido no site; fora do plano, o
+  botão continua mostrando o estado no site. Deixar, trocar ou recomeçar o plano MUST NOT apagar capítulos lidos
   do site.
 - **FR-007**: Um dia MUST constar como concluído quando todos os seus capítulos estiverem lidos; o
   plano MUST constar como concluído quando todos os dias estiverem concluídos.
 - **FR-008**: Com um plano em andamento, a capa MUST mostrar a leitura de hoje: nome do plano, "Dia
   N de T", capítulos do dia com o estado de cada um e o botão "Ler a leitura de hoje", que abre o
   primeiro capítulo não lido do dia (ou o primeiro do dia seguinte, se o dia estiver concluído).
+  Ao lado dele, com o mesmo peso visual, MUST continuar o botão "Continuar: <livro cap>" que a capa
+  já mostra para quem já leu; quando os dois abririam o mesmo capítulo, só "Ler a leitura de hoje"
+  aparece.
 - **FR-009**: Sem plano em andamento, a capa MUST mostrar um convite curto para conhecer os planos,
   sem contadores zerados.
 - **FR-010**: Quando o capítulo aberto faz parte da leitura de hoje, a tela de leitura MUST oferecer,
@@ -253,5 +271,6 @@ novo plano aparece na capa e os capítulos lidos do site continuam marcados.
   versículos) ficam fora do escopo.
 - O "dia" é o dia do calendário no relógio do aparelho do leitor.
 - As páginas estáticas `/ler/` não mostram o plano (não têm JavaScript); o plano existe só no leitor.
+  Elas só ganham o item "Planos" no cabeçalho, copiado do leitor como os demais.
 - Planos de leitura de outros projetos (listas prontas com direitos autorais) não são copiados; as
   divisões de capítulos são calculadas pelo próprio site.
