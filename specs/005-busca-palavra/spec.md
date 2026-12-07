@@ -103,7 +103,7 @@ obtendo a mesma lista.
 
 - **Nenhum resultado**: mensagem dizendo que nada foi encontrado, com sugestões (verificar a
   grafia, usar menos palavras, tentar uma forma do verbo) e exemplos que funcionam.
-- **Termo curto demais** (1 ou 2 letras) ou só com palavras muito comuns ("de", "o"): a busca pede um
+- **Termo curto demais** (1 letra) ou só com palavras muito comuns ("de", "o"): a busca pede um
   termo mais específico em vez de listar dezenas de milhares de versículos.
 - **Muitos resultados** (milhares): o total aparece, e a lista é mostrada aos poucos, sem travar o
   celular.
@@ -146,7 +146,7 @@ obtendo a mesma lista.
 - **FR-011**: Uma lista fixa de cerca de 40 palavras comuns (artigos, preposições, conjunções e
   contrações como "de", "da", "o", "que", "e", "em", "no") MUST ser ignorada nas palavras soltas e
   mantida nas expressões entre aspas. Uma busca que, sem essas palavras, fica vazia ou só com termos de
-  menos de 3 letras MUST receber uma mensagem pedindo um termo mais específico.
+  1 letra (mínimo de 2, para aceitar “fé”) MUST receber uma mensagem pedindo um termo mais específico.
 - **FR-012**: Listas longas MUST ser mostradas aos poucos ("Mostrar mais"), mantendo o total visível.
 - **FR-013**: A busca por palavra MUST funcionar a partir de 360 px, nos temas claro e escuro, pelo
   teclado, e anunciar o total de resultados para leitores de tela.

@@ -25,7 +25,7 @@ de novo" volta a `carregando`, reaproveitando os livros já recebidos).
 | `palavras` | lista | Palavras soltas normalizadas, sem as palavras comuns; a comparação com a lista usa a forma digitada em minúsculas, com acento (research R4) |
 | `prefixos` | conjunto | Palavras soltas que terminavam em `*` |
 | `expressoes` | lista de listas | Cada expressão entre aspas, normalizada, com as palavras comuns mantidas |
-| `valida` | sim/não | Não quando não sobra palavra útil nem expressão, ou só palavras de menos de 3 letras |
+| `valida` | sim/não | Não quando não sobra palavra útil nem expressão, ou só palavras de 1 letra (o mínimo é 2, para aceitar “fé”, “pó” e “Jó”) |
 
 ## Resultado
 

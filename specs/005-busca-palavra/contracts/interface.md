@@ -44,7 +44,7 @@ Mensagens:
 | Caso | Texto |
 |---|---|
 | Nenhum resultado | Nenhum versículo tem “<termo>”. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”). + "Você quis dizer <livro>?" quando houver |
-| Termo comum ou curto | Use uma palavra mais específica, com 3 letras ou mais. Palavras como “de” e “que” são ignoradas, a não ser entre aspas. |
+| Termo comum ou curto | Use uma palavra mais específica. Palavras como “de” e “que” são ignoradas, a não ser entre aspas. |
 | Falha ao baixar | Não foi possível carregar o texto da Bíblia. Verifique a conexão e tente de novo. + botão "Tentar de novo" |
 
 ## Funções de `js/busca.js` usadas pela verificação

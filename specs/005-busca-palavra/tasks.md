@@ -30,7 +30,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: arquivo novo carregado na ordem certa, sem mudança visível.
 
-- [ ] T001 Criar `js/busca.js` com o cabeçalho de comentário do projeto e carregá-lo em `index.html` depois de `js/planos.js` e antes de `js/mapas-dados.js` (plan.md, Structure Decision); rodar `node scripts/verificar.js` e conferir no navegador que capa, leitura, pesquisa por referência e mapas continuam iguais, com o console limpo
+- [X] T001 Criar `js/busca.js` com o cabeçalho de comentário do projeto e carregá-lo em `index.html` depois de `js/planos.js` e antes de `js/mapas-dados.js` (plan.md, Structure Decision); rodar `node scripts/verificar.js` e conferir no navegador que capa, leitura, pesquisa por referência e mapas continuam iguais, com o console limpo
 
 ---
 
@@ -38,9 +38,9 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: motor da busca (funções puras) e sua verificação. Bloqueia todas as histórias.
 
-- [ ] T002 Escrever a regra `busca` em `scripts/verificar.js`, carregando `js/texto.js` e `js/busca.js` no Node, com os itens de research.md R9 (10 termos contra contagem independente; acento, maiúsculas e asterisco; expressão entre aspas; destaque que devolve o texto original; palavras comuns e termos curtos recusados, sem descartar "pôr", "dá" e "é"; ida e volta do endereço, inclusive com `~` no termo); confirmar que ela falha porque as funções ainda não existem
-- [ ] T003 Implementar em `js/busca.js` as funções puras do contrato (contracts/interface.md, "Funções de js/busca.js"): `normalizarBusca` (data-model.md `Texto preparado.vs[i].s`: mesmo comprimento do original, research R3), `lerConsulta` (data-model.md `Termo.palavras`, `Termo.prefixos`, `Termo.expressoes`, `Termo.valida`; lista de palavras comuns de research R4), `versiculoAtende`, `faixasDe` (data-model.md `Resultado.faixas`) e `destacar` (U+E000/U+E001)
-- [ ] T004 Implementar em `js/busca.js` `hashDaBusca(termo, filtro)` e `lerHashDaBusca(h)` (data-model.md `Endereço`, `Filtro`; research R5, com `~` do termo codificado como `%7E`) e confirmar `node scripts/verificar.js` com "Tudo certo" (15 regras); commit da fase
+- [X] T002 Escrever a regra `busca` em `scripts/verificar.js`, carregando `js/texto.js` e `js/busca.js` no Node, com os itens de research.md R9 (10 termos contra contagem independente; acento, maiúsculas e asterisco; expressão entre aspas; destaque que devolve o texto original; palavras comuns e termos curtos recusados, sem descartar "pôr", "dá" e "é"; ida e volta do endereço, inclusive com `~` no termo); confirmar que ela falha porque as funções ainda não existem
+- [X] T003 Implementar em `js/busca.js` as funções puras do contrato (contracts/interface.md, "Funções de js/busca.js"): `normalizarBusca` (data-model.md `Texto preparado.vs[i].s`: mesmo comprimento do original, research R3), `lerConsulta` (data-model.md `Termo.palavras`, `Termo.prefixos`, `Termo.expressoes`, `Termo.valida`; lista de palavras comuns de research R4), `versiculoAtende`, `faixasDe` (data-model.md `Resultado.faixas`) e `destacar` (U+E000/U+E001)
+- [X] T004 Implementar em `js/busca.js` `hashDaBusca(termo, filtro)` e `lerHashDaBusca(h)` (data-model.md `Endereço`, `Filtro`; research R5, com `~` do termo codificado como `%7E`) e confirmar `node scripts/verificar.js` com "Tudo certo" (15 regras); commit da fase
 
 **Checkpoint**: motor conferido contra o texto, sem nenhuma tela nova ainda.
 

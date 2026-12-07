@@ -49,7 +49,7 @@
   minúsculas): assim "pôr", "dá", "dê" e "é" continuam valendo como palavras e não se confundem com
   "por", "da", "de" e "e".
 - Busca recusada (mensagem pedindo termo mais específico): sem nenhuma palavra solta útil nem
-  expressão, ou só com palavras de menos de 3 letras.
+  expressão, ou só com palavras de 1 letra (o mínimo é 2 letras, para aceitar “fé”, “pó” e “Jó”).
 
 ## R5. Endereço da busca
 
