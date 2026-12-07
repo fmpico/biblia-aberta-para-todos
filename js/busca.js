@@ -105,6 +105,8 @@ function resultado(termo,k){
   PREP.vs.forEach((v,i)=>{if(versiculoAtende(v.s,k)){itens.push(i);porLivro[v.b]=(porLivro[v.b]||0)+1;if(PREP.livros[v.i].at)totalAT++;else totalNT++}});
   return ULTIMA={termo,k,itens,porLivro,totalAT,totalNT};
 }
+// O termo entre aspas no título; se o leitor já usou aspas, elas não são repetidas
+const entreAspas=q=>/^["“„]/.test(q)?q:`“${q}”`;
 const nVers=n=>n==1?'1 versículo':n.toLocaleString('pt-BR')+' versículos';
 const DICA='<p class="small bdica">Dica: use aspas para achar uma expressão exata, como “pão da vida”, e o asterisco para achar o começo de uma palavra, como <b>amor*</b> (amor, amoroso, amores).</p>';
 function itemBusca(i,k){
@@ -113,7 +115,7 @@ function itemBusca(i,k){
 }
 async function telaBusca(){
   const t=ticket,{termo,filtro}=lerHashDaBusca(location.hash),k=lerConsulta(termo),q=termo.trim();
-  const topo=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt" tabindex="-1">Busca: “${esc(q)}”</h1>`;
+  const topo=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt" tabindex="-1">Busca: ${esc(entreAspas(q))}</h1>`;
   // Foco: no título ao abrir; depois de escolher um filtro, no botão escolhido (depois do scrollTo do roteador)
   const focar=()=>{const f=focoFiltro&&view.querySelector(`[data-id="${focoFiltro}"]`);focoFiltro=null;
     if(f)setTimeout(()=>f.focus());else view.querySelector('h1').focus()};
@@ -130,7 +132,7 @@ async function telaBusca(){
   const lista=R.itens.filter(i=>{const v=PREP.vs[i];return filtro=='toda'||(filtro=='at'?PREP.livros[v.i].at:filtro=='nt'?!PREP.livros[v.i].at:v.b==filtro)});
   if(!R.itens.length){
     const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/),s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
-    view.innerHTML=topo+`<div class="err bvazio" role="status">Nenhum versículo tem “${esc(q)}”. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
+    view.innerHTML=topo+`<div class="err bvazio" role="status">Nenhum versículo tem ${esc(entreAspas(q))}. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
     const b=view.querySelector('.sug');if(b)b.addEventListener('click',()=>{document.getElementById('q').value=b.dataset.q;search(b.dataset.q)});
     return focar();
   }
@@ -162,7 +164,7 @@ async function telaBusca(){
   focar();
 }
 // Título da aba (contracts/interface.md, "Endereços")
-const tituloBusca=()=>`“${lerHashDaBusca(location.hash).termo.trim()}” · Busca`;
+const tituloBusca=()=>entreAspas(lerHashDaBusca(location.hash).termo.trim())+' · Busca';
 // #<livro>-<cap>.<v>: o capítulo abre com o versículo em evidência (research R6)
 async function lerVersiculo(b,c,n){
   const t=ticket+1;await read(b,c);if(t!=ticket)return;
