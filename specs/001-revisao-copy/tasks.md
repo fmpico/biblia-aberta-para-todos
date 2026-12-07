@@ -40,13 +40,13 @@ qualquer tela com a CSP ativa
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase
 
-- [ ] T003 Acrescentar a regra `estilos-inline` em `scripts/verificar.js`: falha se `index.html` ou `js/*.js` contiver `style=` que não seja `font-style=` (FR-022a, C4 regra 5); confirmar que falha hoje
-- [ ] T004 Acrescentar a regra `vercel` em `scripts/verificar.js`: `vercel.json` é JSON válido, a regra `/(.*)` tem os cinco cabeçalhos de segurança e as regras de `/data/(.*)` e `/mapas/(.*)` mantêm o `Cache-Control` (C3); confirmar que falha hoje
-- [ ] T005 [P] Atualizar `vercel.json` com a regra `source: "/(.*)"` e os cabeçalhos de research.md D2, mantendo as regras de cache existentes (FR-022, FR-023)
-- [ ] T006 [P] Criar em `css/estilo.css` as classes que substituem os estilos inline (título grande da lista de livros, subtítulos de seção com margem, `.small` com margem do capítulo e da pesquisa, grupo de botões de navegação do capítulo, parágrafo do botão "Ler o capítulo inteiro", parágrafos do rodapé, títulos de seção da página de mapas) (research.md D1)
-- [ ] T007 Trocar os 9 atributos `style=` de `js/biblia.js` pelas classes de T006; na barra de progresso (`meter`), emitir `data-p="<porcentagem>"` e, depois de cada `innerHTML` que contém barras, aplicar `el.style.width` via uma função `aplicarBarras(raiz)` (research.md D1)
-- [ ] T008 Trocar os 2 atributos `style=` de `js/mapas.js` e os 2 de `index.html` pelas classes de T006
-- [ ] T009 Rodar `node scripts/verificar.js` (regras `estilos-inline` e `vercel` com `ok`) e abrir capa, um livro, um capítulo e a página de mapas em `python3 -m http.server 8000` para conferir que o visual não mudou; commit da fase
+- [X] T003 Acrescentar a regra `estilos-inline` em `scripts/verificar.js`: falha se `index.html` ou `js/*.js` contiver `style=` que não seja `font-style=` (FR-022a, C4 regra 5); confirmar que falha hoje
+- [X] T004 Acrescentar a regra `vercel` em `scripts/verificar.js`: `vercel.json` é JSON válido, a regra `/(.*)` tem os cinco cabeçalhos de segurança e as regras de `/data/(.*)` e `/mapas/(.*)` mantêm o `Cache-Control` (C3); confirmar que falha hoje
+- [X] T005 [P] Atualizar `vercel.json` com a regra `source: "/(.*)"` e os cabeçalhos de research.md D2, mantendo as regras de cache existentes (FR-022, FR-023)
+- [X] T006 [P] Criar em `css/estilo.css` as classes que substituem os estilos inline (título grande da lista de livros, subtítulos de seção com margem, `.small` com margem do capítulo e da pesquisa, grupo de botões de navegação do capítulo, parágrafo do botão "Ler o capítulo inteiro", parágrafos do rodapé, títulos de seção da página de mapas) (research.md D1)
+- [X] T007 Trocar os 9 atributos `style=` de `js/biblia.js` pelas classes de T006; na barra de progresso (`meter`), emitir `data-p="<porcentagem>"` e, depois de cada `innerHTML` que contém barras, aplicar `el.style.width` via uma função `aplicarBarras(raiz)` (research.md D1)
+- [X] T008 Trocar os 2 atributos `style=` de `js/mapas.js` e os 2 de `index.html` pelas classes de T006
+- [X] T009 Rodar `node scripts/verificar.js` (regras `estilos-inline` e `vercel` com `ok`) e abrir capa, um livro, um capítulo e a página de mapas em `python3 -m http.server 8000` para conferir que o visual não mudou; commit da fase
 
 **Checkpoint**: publicação segura e sem estilos inline; histórias podem começar
 

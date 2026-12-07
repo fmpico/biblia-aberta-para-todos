@@ -92,3 +92,12 @@ main{min-height:60vh}
 .x{float:right;border:0;background:var(--card);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px}
 .err{background:var(--card);padding:14px;border-radius:10px}
 footer{border-top:1px solid var(--line)}
+
+/* Classes que substituem os antigos estilos inline (a CSP não libera style=) */
+.t-livros{font-size:44px;margin-bottom:22px}
+.t-sec{font-size:28px;margin-top:26px}
+.t-sec.sm{margin-top:22px}.t-sec.lg{margin-top:30px}
+.sub{margin-bottom:18px}.sub.sm{margin-bottom:10px}
+.pager{display:flex;gap:10px}
+.p-acao{margin-top:20px}
+.f1{margin:0 0 8px}.f2{margin:0}

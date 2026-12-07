@@ -8,8 +8,8 @@ function mapCard(m){
 }
 function maps(){view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral</a></div><h1 class="bt">Mapas bíblicos</h1>
  <p class="small">Siga as rotas passo a passo, com o versículo de cada lugar, ou amplie os mapas históricos.</p>
- <h2 style="font-size:28px;margin-top:22px">Rotas interativas</h2><div class="maps">${MAPS.filter(m=>m.rota).map(mapCard).join('')}</div>
- <h2 style="font-size:28px;margin-top:30px">Atlas histórico</h2><div class="maps">${MAPS.filter(m=>!m.rota).map(mapCard).join('')}</div>`}
+ <h2 class="t-sec sm">Rotas interativas</h2><div class="maps">${MAPS.filter(m=>m.rota).map(mapCard).join('')}</div>
+ <h2 class="t-sec lg">Atlas histórico</h2><div class="maps">${MAPS.filter(m=>!m.rota).map(mapCard).join('')}</div>`}
 
 // Visualizador com arrastar e ampliar
 function viewer(box,baseId,onScale){

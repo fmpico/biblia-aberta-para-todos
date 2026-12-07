@@ -44,19 +44,23 @@ const save=()=>{try{localStorage.setItem('biblia-lidos',JSON.stringify([...done]
 const bookDone=b=>{let k=0;for(let c=1;c<=b.n;c++)if(done.has(b.id+'-'+c))k++;return k};
 
 const view=document.getElementById('view'),hero=document.getElementById('hero');
-const meter=p=>`<div class="meter" aria-hidden="true"><i style="width:${p}%"></i></div>`;
+// Barra de progresso: a largura é aplicada depois via CSSOM (aplicarBarras), porque a CSP não libera estilos inline
+const meter=p=>`<div class="meter" aria-hidden="true"><i data-p="${(+p||0).toFixed(1)}"></i></div>`;
+const aplicarBarras=raiz=>raiz.querySelectorAll('.meter i[data-p]').forEach(i=>{i.style.width=i.dataset.p+'%'});
 
 function home(){
   const col=(t,title)=>`<section class="sec"><h2>${title}</h2><div class="small">${BOOKS.filter(b=>b.t==t).length} livros</div><ul class="books">${BOOKS.filter(b=>b.t==t).map(b=>{const d=bookDone(b);return`<li><a href="#${b.id}">${esc(b.name)}<span>${b.n} cap. · ${d} lidos</span>${meter(d/b.n*100)}</a></li>`}).join('')}</ul></section>`;
-  view.innerHTML=`<h2 style="font-size:44px;margin-bottom:22px">Sumário geral</h2><div class="cols">${col('AT','Antigo Testamento')}${col('NT','Novo Testamento')}</div>`;
+  view.innerHTML=`<h2 class="t-livros">Sumário geral</h2><div class="cols">${col('AT','Antigo Testamento')}${col('NT','Novo Testamento')}</div>`;
+  aplicarBarras(view);
 }
 function book(b){
   const d=bookDone(b),rel=MAPS.filter(m=>m.b.includes(b.id));
   view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral da Bíblia</a></div>
   <h1 class="bt">${esc(b.name)}</h1><div class="small">${b.t=='AT'?'Antigo':'Novo'} Testamento · ${b.n} capítulo${b.n>1?'s':''} · ${d} concluído${d==1?'':'s'}</div>${meter(d/b.n*100)}
-  <h2 style="font-size:28px;margin-top:26px">Capítulos</h2>
+  <h2 class="t-sec">Capítulos</h2>
   <nav class="chaps" aria-label="Capítulos de ${esc(b.name)}">${Array.from({length:b.n},(_,i)=>{const c=i+1,ok=done.has(b.id+'-'+c);return`<a href="#${b.id}-${c}" class="${ok?'ok':''}" aria-label="Capítulo ${c}${ok?', concluído':''}">${c}</a>`}).join('')}</nav>
-  ${rel.length?`<h2 style="font-size:28px;margin-top:26px">Mapas deste livro</h2><div class="maps">${rel.map(mapCard).join('')}</div>`:''}`;
+  ${rel.length?`<h2 class="t-sec">Mapas deste livro</h2><div class="maps">${rel.map(mapCard).join('')}</div>`:''}`;
+  aplicarBarras(view);
 }
 async function read(b,c,keepScroll){
   const k=b.id+'-'+c,ok=done.has(k),t=++ticket;last=k;save();
@@ -67,11 +71,11 @@ async function read(b,c,keepScroll){
   const prev=c>1?`#${b.id}-${c-1}`:null,next=c<b.n?`#${b.id}-${c+1}`:null;
   view.innerHTML=`<article class="read">
   <div class="crumb"><a href="#sumario">← Sumário geral</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
-  <h2>${esc(b.name)} ${c}</h2><div class="small" style="margin-bottom:18px">Nova Bíblia Viva</div>
+  <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
   ${verses(ch,1,1e9,true)}
   ${ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
   <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk">${ok?'✓ Capítulo concluído':'Marcar capítulo como concluído'}</button>
-  <span style="display:flex;gap:10px">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
+  <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
   if(keepScroll)scrollTo(0,sy);
   document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
 }
@@ -109,8 +113,8 @@ async function search(q){
   const ref=`${b.name} ${c}${m[3]?':'+a+(z>a?'-'+z:''):''}`;
   if(a>max){res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="err">${esc(b.name)} ${c} tem ${max} versículos.</div>`;return}
   const ns=ch.n.map((n,j)=>[n,j]).filter(([n])=>n[0]>=a&&n[0]<=z);
-  res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="small" style="margin-bottom:10px">Nova Bíblia Viva</div>
+  res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="small sub sm">Nova Bíblia Viva</div>
   ${verses(ch,a,z,false)}
   ${ns.length?`<div class="notes"><strong>Notas</strong><ol>${ns.map(([n])=>`<li>${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
-  <p style="margin-top:20px"><a class="btn main" href="#${b.id}-${c}" data-close>Ler o capítulo inteiro</a></p>`;
+  <p class="p-acao"><a class="btn main" href="#${b.id}-${c}" data-close>Ler o capítulo inteiro</a></p>`;
 }

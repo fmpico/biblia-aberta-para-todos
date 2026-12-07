@@ -49,6 +49,47 @@ const normalizar = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 const REGRAS = [];
 const regra = (nome, fn) => REGRAS.push({ nome, fn });
 
+// C4 regra 5 — sem atributos style= no HTML do site (a CSP não libera estilos inline). font-style= do SVG é permitido.
+regra('estilos-inline', c => {
+  const erros = [];
+  for (const f of c.arquivosDoSite()) {
+    c.ler(f).split('\n').forEach((linha, i) => {
+      const achados = linha.match(/(^|[^-\w])style\s*=/g);
+      if (achados) erros.push(`${f}:${i + 1} tem ${achados.length} atributo(s) style=`);
+    });
+  }
+  return erros;
+});
+
+// C4 regra 6 — vercel.json válido, com cabeçalhos de segurança e de cache (FR-022, FR-023)
+regra('vercel', c => {
+  let cfg;
+  try { cfg = JSON.parse(c.ler('vercel.json')); } catch (e) { return ['vercel.json não é JSON válido: ' + e.message]; }
+  const erros = [];
+  const regras = cfg.headers || [];
+  const de = src => { const r = regras.find(h => h.source === src); return r ? Object.fromEntries(r.headers.map(h => [h.key.toLowerCase(), h.value])) : null; };
+  const geral = de('/(.*)');
+  if (!geral) erros.push('falta a regra de cabeçalhos para "/(.*)"');
+  else {
+    const csp = geral['content-security-policy'] || '';
+    if (!csp) erros.push('falta Content-Security-Policy');
+    else {
+      if (/unsafe-inline|unsafe-eval/.test(csp)) erros.push('a CSP não pode ter unsafe-inline nem unsafe-eval');
+      for (const d of ["default-src 'self'", "script-src 'self'", "frame-ancestors 'none'", "object-src 'none'", 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'])
+        if (!csp.includes(d)) erros.push(`a CSP não tem "${d}"`);
+    }
+    if (geral['x-content-type-options'] !== 'nosniff') erros.push('falta X-Content-Type-Options: nosniff');
+    if (geral['referrer-policy'] !== 'strict-origin-when-cross-origin') erros.push('falta Referrer-Policy: strict-origin-when-cross-origin');
+    const pp = geral['permissions-policy'] || '';
+    for (const p of ['camera=()', 'microphone=()', 'geolocation=()', 'payment=()']) if (!pp.includes(p)) erros.push(`Permissions-Policy não tem ${p}`);
+    if (geral['x-frame-options'] !== 'DENY') erros.push('falta X-Frame-Options: DENY');
+  }
+  const d = de('/data/(.*)'), m = de('/mapas/(.*)');
+  if (!d || !/max-age=86400/.test(d['cache-control'] || '')) erros.push('o cache de /data/ mudou ou sumiu');
+  if (!m || !/max-age=604800.*immutable/.test(m['cache-control'] || '')) erros.push('o cache de /mapas/ mudou ou sumiu');
+  return erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {
