@@ -79,6 +79,14 @@ async function read(b,c,keepScroll){
   if(keepScroll)scrollTo(0,sy);
   document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
 }
+// Capa: números do site para quem chega; resumo e "Continuar" para quem já lê
+const fmt=n=>n.toLocaleString('pt-BR');
+function capa(){
+  const cta=document.getElementById('heroCta'),st=document.getElementById('heroStats');
+  st.innerHTML=`<b>${BOOKS.length}</b> livros · <b>${fmt(TOTAL)}</b> capítulos · <b>${Object.keys(ROUTES).length}</b> mapas interativos`;
+  cta.innerHTML=`<a class="btn main" href="#genesis-1">Começar a ler</a><a class="btn alt" href="#mapas">Explorar os mapas</a>
+    <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>`;
+}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
   hero.hidden=h!='sumario';
@@ -87,8 +95,7 @@ function route(){
   const m=h.match(/^(.+)-(\d+)$/);
   if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
-  if(h=='sumario'){const n=done.size;document.getElementById('stDone').textContent=n;document.getElementById('stPct').textContent=(n/TOTAL*100).toFixed(n&&n<TOTAL/100?1:0)+'%';
-    const lb=last&&last.match(/^(.+)-(\d+)$/);document.getElementById('contBox').innerHTML=lb&&BY[lb[1]]?`<a class="cont" href="#${esc(last)}">Continuar a leitura: ${esc(BY[lb[1]].name)} ${lb[2]} →</a>`:`<a class="cont" href="#genesis-1">Começar por Gênesis 1 →</a>`}
+  if(h=='sumario')capa();
   window.scrollTo(0,0);
 }
 

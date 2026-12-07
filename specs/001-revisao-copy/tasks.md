@@ -60,10 +60,10 @@ qualquer tela com a CSP ativa
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Reescrever a capa em `index.html`: `h1` e parágrafo com os textos de FR-001; contêiner `#heroCta` para os botões e o link; contêiner `#heroStats` no lugar do bloco `.stat` atual (sem números fixos)
-- [ ] T011 [P] [US1] Estilizar em `css/estilo.css` o botão principal, o botão secundário "Explorar os mapas", o link menor "Primeira vez?…" e a linha de números, nos temas claro e escuro, com área de toque ≥ 44 px e sem rolagem horizontal em 360 px
-- [ ] T012 [US1] Em `js/biblia.js`, criar `capa()` chamada por `route()` quando o hash é `sumario`, substituindo o bloco atual de `stDone`/`stPct`/`contBox`: no estado sem capítulos lidos e sem último aberto válido (data-model.md, estados da capa), renderizar "Começar a ler" (`#genesis-1`), "Primeira vez? Comece pelo Evangelho de João" (`#joao-1`), "Explorar os mapas" (`#mapas`) e "66 livros · 1.189 capítulos · 11 mapas interativos" calculados de `BOOKS.length`, `TOTAL` e `Object.keys(ROUTES).length` com separador de milhar pt-BR (FR-002, FR-003)
-- [ ] T013 [US1] Conferir quickstart.md itens 1 e 2 em computador e 360 px, console sem erros; commit da fase
+- [X] T010 [US1] Reescrever a capa em `index.html`: `h1` e parágrafo com os textos de FR-001; contêiner `#heroCta` para os botões e o link; contêiner `#heroStats` no lugar do bloco `.stat` atual (sem números fixos)
+- [X] T011 [P] [US1] Estilizar em `css/estilo.css` o botão principal, o botão secundário "Explorar os mapas", o link menor "Primeira vez?…" e a linha de números, nos temas claro e escuro, com área de toque ≥ 44 px e sem rolagem horizontal em 360 px
+- [X] T012 [US1] Em `js/biblia.js`, criar `capa()` chamada por `route()` quando o hash é `sumario`, substituindo o bloco atual de `stDone`/`stPct`/`contBox`: no estado sem capítulos lidos e sem último aberto válido (data-model.md, estados da capa), renderizar "Começar a ler" (`#genesis-1`), "Primeira vez? Comece pelo Evangelho de João" (`#joao-1`), "Explorar os mapas" (`#mapas`) e "66 livros · 1.189 capítulos · 11 mapas interativos" calculados de `BOOKS.length`, `TOTAL` e `Object.keys(ROUTES).length` com separador de milhar pt-BR (FR-002, FR-003)
+- [X] T013 [US1] Conferir quickstart.md itens 1 e 2 em computador e 360 px, console sem erros; commit da fase
 
 **Checkpoint**: capa do novo visitante pronta e testável sozinha
 
