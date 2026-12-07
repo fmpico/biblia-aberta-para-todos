@@ -120,7 +120,7 @@ function telaPlano(p){
   const faltam=diasDoPlano(p).filter((_,i)=>!diaConcluido(p,i)).length,cal=diaCalendario();
   // Linha do calendário só quando o leitor está atrás dele, sem cobrança (FR-004)
   const calendario=!fim&&cal>d?`<p class="small calendario">Pelo calendário, você estaria no dia ${Math.min(cal,p.dias-1)+1}. Siga no seu ritmo.</p>`:'';
-  view.innerHTML=`${crumb}<h1 class="bt">${esc(p.t)}</h1>
+  view.innerHTML=`${crumb}<h1 class="bt" tabindex="-1">${esc(p.t)}</h1>
   <p class="small">${porcentagem(p)} concluído${fim?'':` · Faltam ${faltam} dia${faltam==1?'':'s'}`}</p>
   ${fim?`<p class="ok-dia" role="status">Você concluiu ${esc(p.t)}! Que tal escolher outro plano?</p>
     <p><a class="btn main" href="#planos">Ver os planos</a></p>`
@@ -128,7 +128,14 @@ function telaPlano(p){
     <h2 class="t-sec">Leitura de hoje</h2>${listaDoDia(p,d)}
     <p><a class="btn main" href="#${primeiroNaoLido(p,d)}">${msgDia?'Ler o dia '+(d+1):'Ler a leitura de hoje'}</a></p>`}
   ${todosOsDias(p,d)}
+  <p class="acoes acoes-plano"><button class="btn" type="button" id="recomecar">Recomeçar</button><button class="btn" type="button" id="deixar">Deixar este plano</button></p>
   <div id="confirmacao"></div>`;
+  // Recomeçar e deixar só mexem no plano; os capítulos lidos do site ficam (FR-012, FR-013)
+  const rec=document.getElementById('recomecar'),dei=document.getElementById('deixar');
+  rec.onclick=()=>confirmar('Recomeçar do dia 1? Os capítulos que você já leu continuam marcados no site.','Sim, recomeçar',
+    ()=>{plano={id:p.id,inicio:hojeISO(),lidos:new Set()};diaRecemConcluido=null;gravarPlano();telaPlano(p);document.querySelector('#view h1').focus()},rec);
+  dei.onclick=()=>confirmar('Deixar este plano? Os capítulos que você já leu continuam marcados no site.','Sim, deixar',
+    ()=>{plano=null;diaRecemConcluido=null;gravarPlano();location.hash='planos'},dei);
 }
 
 // "Ver todos os dias": grade de dias, os concluídos com marca e texto (não só cor)

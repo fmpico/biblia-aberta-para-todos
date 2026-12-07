@@ -102,10 +102,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: com um plano em andamento, deixar e começar outro; capítulos lidos do site intactos (quickstart itens 11 a 13).
 
-- [ ] T022 [US4] Em `js/planos.js`, painel de confirmação na página (research.md D10): texto, "Sim, …" e "Cancelar", foco movido para o painel e devolvido ao fechar, `Esc` cancela; textos de contracts/interface.md C2
-- [ ] T023 [US4] Botões "Recomeçar" (zera `PlanoEmAndamento.lidos` e põe `PlanoEmAndamento.inicio` = hoje, data-model.md) e "Deixar este plano" (apaga `biblia-plano`) na página do plano; "Começar este plano" com outro em andamento pede confirmação (FR-012, FR-013); nenhum caminho altera `biblia-lidos`
-- [ ] T024 [P] [US4] Em `css/estilo.css`, estilos do painel de confirmação nos dois temas
-- [ ] T025 [US4] Conferir os itens 11 a 14 do quickstart (inclui dados inválidos); commit da fase
+- [X] T022 [US4] Em `js/planos.js`, painel de confirmação na página (research.md D10): texto, "Sim, …" e "Cancelar", foco movido para o painel e devolvido ao fechar, `Esc` cancela; textos de contracts/interface.md C2
+- [X] T023 [US4] Botões "Recomeçar" (zera `PlanoEmAndamento.lidos` e põe `PlanoEmAndamento.inicio` = hoje, data-model.md) e "Deixar este plano" (apaga `biblia-plano`) na página do plano; "Começar este plano" com outro em andamento pede confirmação (FR-012, FR-013); nenhum caminho altera `biblia-lidos`
+- [X] T024 [P] [US4] Em `css/estilo.css`, estilos do painel de confirmação nos dois temas
+- [X] T025 [US4] Conferir os itens 11 a 14 do quickstart (inclui dados inválidos); commit da fase
 
 **Checkpoint**: todas as histórias funcionando.
 
