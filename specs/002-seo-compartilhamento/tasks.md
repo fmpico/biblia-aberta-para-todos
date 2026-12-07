@@ -28,7 +28,7 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 
 **Purpose**: finais de linha estáveis para os arquivos gerados
 
-- [ ] T001 Criar `.gitattributes` com `eol=lf` para `ler/**`, `sitemap.xml`, `robots.txt`, `index.html` e `404.html` (research.md D2, "Finais de linha") e rodar `git add --renormalize .`, conferindo com `git status` que só esses arquivos mudariam
+- [X] T001 Criar `.gitattributes` com `eol=lf` para `ler/**`, `sitemap.xml`, `robots.txt`, `index.html` e `404.html` (research.md D2, "Finais de linha") e rodar `git add --renormalize .`, conferindo com `git status` que só esses arquivos mudariam
 
 ---
 
@@ -38,13 +38,13 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 
 **⚠️ CRITICAL**: as histórias 2 a 4 dependem desta fase
 
-- [ ] T002 Criar `js/texto.js` (script clássico) movendo de `js/biblia.js` sem mudar comportamento: `RAW`, `strip`, `key`, `esc`, `BOOKS`, `BY`, `TOTAL`, `ORDEM`, `vtext` e `verses`; trocar o parâmetro `withNotes` por um modo de nota `'botao'` | `'link'` | `false`, em que `'link'` gera `<a class="fn" href="#n<i>">` (research.md D1, data-model.md `Página de capítulo.texto`)
-- [ ] T003 Atualizar `js/biblia.js` para usar as funções de `js/texto.js` (chamadas `verses(...,'botao')` na leitura e `verses(...,false)` na pesquisa) e carregar `<script src="js/texto.js">` antes de `js/biblia.js` em `index.html`
-- [ ] T004 Atualizar `scripts/verificar.js` para extrair `RAW` de `js/texto.js` (não mais de `js/biblia.js`) e acrescentar `js/texto.js` à varredura de `estilos-inline`; rodar `node scripts/verificar.js` (todas as regras `ok`)
-- [ ] T005 Conferir no navegador que nada mudou: capa, `#joao-3` (notas clicáveis, versaletes), `#salmos-23` (poesia e título), pesquisa "Jo 3:16" e uma rota; console sem erros
-- [ ] T006 Criar `scripts/gerar-paginas.js` (Node 18+, sem dependências) com a constante `DOMINIO` (data-model.md `Domínio de produção.DOMINIO`), carregamento de `js/texto.js` num escopo isolado via `new Function`, leitura de `data/*.json`, escrita determinística com LF e resumo no formato de contracts/interface.md C5; nesta fase ele ainda não gera nada
-- [ ] T007 Marcar em `index.html` o cabeçalho (`<!-- cabecalho:inicio/fim -->`) e o rodapé (`<!-- rodape:inicio/fim -->`); trocar os links do cabeçalho por endereços absolutos (`/#sumario`, `/#mapas`) e dar ao formulário `action="/" method="get"` e ao campo `name="q"` (research.md D12, contracts/interface.md C4); conferir no navegador que logo, "Livros", "Mapas" e a pesquisa continuam sem recarregar a página
-- [ ] T008 Expor em `scripts/gerar-paginas.js` funções reutilizáveis pela verificação (`module.exports` com a geração em memória de cada arquivo), e executar a gravação só quando rodado direto (`require.main === module`)
+- [X] T002 Criar `js/texto.js` (script clássico) movendo de `js/biblia.js` sem mudar comportamento: `RAW`, `strip`, `key`, `esc`, `BOOKS`, `BY`, `TOTAL`, `ORDEM`, `vtext` e `verses`; trocar o parâmetro `withNotes` por um modo de nota `'botao'` | `'link'` | `false`, em que `'link'` gera `<a class="fn" href="#n<i>">` (research.md D1, data-model.md `Página de capítulo.texto`)
+- [X] T003 Atualizar `js/biblia.js` para usar as funções de `js/texto.js` (chamadas `verses(...,'botao')` na leitura e `verses(...,false)` na pesquisa) e carregar `<script src="js/texto.js">` antes de `js/biblia.js` em `index.html`
+- [X] T004 Atualizar `scripts/verificar.js` para extrair `RAW` de `js/texto.js` (não mais de `js/biblia.js`) e acrescentar `js/texto.js` à varredura de `estilos-inline`; rodar `node scripts/verificar.js` (todas as regras `ok`)
+- [X] T005 Conferir no navegador que nada mudou: capa, `#joao-3` (notas clicáveis, versaletes), `#salmos-23` (poesia e título), pesquisa "Jo 3:16" e uma rota; console sem erros
+- [X] T006 Criar `scripts/gerar-paginas.js` (Node 18+, sem dependências) com a constante `DOMINIO` (data-model.md `Domínio de produção.DOMINIO`), carregamento de `js/texto.js` num escopo isolado via `new Function`, leitura de `data/*.json`, escrita determinística com LF e resumo no formato de contracts/interface.md C5; nesta fase ele ainda não gera nada
+- [X] T007 Marcar em `index.html` o cabeçalho (`<!-- cabecalho:inicio/fim -->`) e o rodapé (`<!-- rodape:inicio/fim -->`); trocar os links do cabeçalho por endereços absolutos (`/#sumario`, `/#mapas`) e dar ao formulário `action="/" method="get"` e ao campo `name="q"` (research.md D12, contracts/interface.md C4); conferir no navegador que logo, "Livros", "Mapas" e a pesquisa continuam sem recarregar a página
+- [X] T008 Expor em `scripts/gerar-paginas.js` funções reutilizáveis pela verificação (`module.exports` com a geração em memória de cada arquivo), e executar a gravação só quando rodado direto (`require.main === module`)
 
 **Checkpoint**: leitor igual ao de antes; gerador e verificação compartilham o mesmo código de texto
 
@@ -58,7 +58,7 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Criar `tituloTela(h)` em `js/biblia.js` com os textos de contracts/interface.md C2 e as regras de data-model.md `Tela.tituloAba` (capa, livro, capítulo, `mapas`, `ROUTES[h].t`, `ATLAS[h].t`, hash inválido → capa) e chamá-la em `route()` antes de carregar o texto
+- [X] T009 [US1] Criar `tituloTela(h)` em `js/biblia.js` com os textos de contracts/interface.md C2 e as regras de data-model.md `Tela.tituloAba` (capa, livro, capítulo, `mapas`, `ROUTES[h].t`, `ATLAS[h].t`, hash inválido → capa) e chamá-la em `route()` antes de carregar o texto
 - [ ] T010 [US1] Conferir no navegador os itens 1 a 5 do quickstart.md (inclusive voltar e avançar e `1 Samuel 3`, `Judas 1`), em 1280 px e 360 px; depois percorrer no navegador headless todas as telas (capa, 66 livros, 1.189 capítulos, `mapas`, 11 rotas, 7 atlas) e comparar cada `document.title` com o esperado (SC-001); commit da fase
 
 **Checkpoint**: História 1 funcionando e conferida

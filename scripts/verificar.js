@@ -17,10 +17,10 @@ function carregarMapas() {
   const f = new Function(src + ';return {ROUTES,ATLAS,MAPS,GRUPOS:typeof GRUPOS!=="undefined"?GRUPOS:undefined};');
   return f();
 }
-// Lista de livros: extraída da constante RAW de js/biblia.js (o arquivo usa o DOM, então não é executado).
+// Lista de livros: extraída da constante RAW de js/texto.js.
 function carregarLivros() {
-  const m = ler('js/biblia.js').match(/const RAW="([^"]+)"/);
-  if (!m) throw new Error('constante RAW não encontrada em js/biblia.js');
+  const m = ler('js/texto.js').match(/const RAW="([^"]+)"/);
+  if (!m) throw new Error('constante RAW não encontrada em js/texto.js');
   const key = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const livros = {};
   m[1].split('#').forEach(parte => parte.split(':')[1].split(';').forEach(x => {

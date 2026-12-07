@@ -1,14 +1,7 @@
 // Bíblia Aberta para Todos — livros, leitura, pesquisa, progresso e rotas da página (#hash)
+// Usa js/texto.js (livros e montagem do texto), carregado antes.
 // Scripts clássicos (sem módulos e sem build): as constantes ficam no escopo global e os arquivos são carregados em ordem pelo index.html.
 
-const RAW="AT:Gênesis|Gn|50;Êxodo|Êx|40;Levítico|Lv|27;Números|Nm|36;Deuteronômio|Dt|34;Josué|Js|24;Juízes|Jz|21;Rute|Rt|4;1 Samuel|1Sm|31;2 Samuel|2Sm|24;1 Reis|1Rs|22;2 Reis|2Rs|25;1 Crônicas|1Cr|29;2 Crônicas|2Cr|36;Esdras|Ed|10;Neemias|Ne|13;Ester|Et|10;Jó|Jó|42;Salmos|Sl|150;Provérbios|Pv|31;Eclesiastes|Ec|12;Cântico dos Cânticos|Ct|8;Isaías|Is|66;Jeremias|Jr|52;Lamentações|Lm|5;Ezequiel|Ez|48;Daniel|Dn|12;Oseias|Os|14;Joel|Jl|3;Amós|Am|9;Obadias|Ob|1;Jonas|Jn|4;Miqueias|Mq|7;Naum|Na|3;Habacuque|Hc|3;Sofonias|Sf|3;Ageu|Ag|2;Zacarias|Zc|14;Malaquias|Ml|4#NT:Mateus|Mt|28;Marcos|Mc|16;Lucas|Lc|24;João|Jo|21;Atos|At|28;Romanos|Rm|16;1 Coríntios|1Co|16;2 Coríntios|2Co|13;Gálatas|Gl|6;Efésios|Ef|6;Filipenses|Fp|4;Colossenses|Cl|4;1 Tessalonicenses|1Ts|5;2 Tessalonicenses|2Ts|3;1 Timóteo|1Tm|6;2 Timóteo|2Tm|4;Tito|Tt|3;Filemom|Fm|1;Hebreus|Hb|13;Tiago|Tg|5;1 Pedro|1Pe|5;2 Pedro|2Pe|3;1 João|1Jo|5;2 João|2Jo|1;3 João|3Jo|1;Judas|Jd|1;Apocalipse|Ap|22";
-const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
-const key=s=>strip(s).toLowerCase().replace(/[^a-z0-9]/g,'');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BOOKS=[];
-RAW.split('#').forEach(part=>{const[t,list]=part.split(':');list.split(';').forEach(x=>{const[name,ab,n]=x.split('|');BOOKS.push({id:key(name).replace(/^(\d)/,'$1-'),name,ab,n:+n,t})})});
-const BY=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
-const TOTAL=BOOKS.reduce((a,b)=>a+b.n,0);
 // índice de nomes: com acento primeiro (distingue Jó de Jo/João), depois sem acento
 const EXACT={},LOOSE={};
 BOOKS.forEach(b=>{const lc=s=>s.toLowerCase().replace(/\s/g,'');EXACT[lc(b.name)]=EXACT[lc(b.ab)]=b;LOOSE[key(b.name)]??=b;LOOSE[key(b.ab)]??=b});
@@ -18,22 +11,6 @@ Object.assign(LOOSE,{cantares:BY.canticodoscanticos,canticos:BY.canticodoscantic
 const CACHE={};
 function loadBook(b){return CACHE[b.id]??=fetch('data/'+b.id+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete CACHE[b.id];throw e})}
 async function chapter(b,c){const d=await loadBook(b);return d.ch[c-1]}
-// Monta o texto: ⟨Senhor⟩ em versaletes, ⟦i⟧ = nota i, ¶ = quebra de parágrafo
-function vtext(t,withNotes){
-  return esc(t).replace(/⟨/g,'<span class="nd">').replace(/⟩/g,'</span>').replace(/¶/g,'<br>')
-    .replace(/⟦(\d+)⟧/g,(_,i)=>withNotes?`<button class="fn" data-fn="${i}" aria-label="Nota ${+i+1}">${+i+1}</button>`:'');
-}
-function verses(ch,a,z,withNotes){
-  let out='',open=false;
-  for(const [n,t,st] of ch.v){
-    if(n<a||n>z)continue;
-    const hs=ch.h[n];
-    if(hs){if(open){out+='</p>';open=false}out+=hs.map(h=>`<h3 class="vh">${vtext(h,false)}</h3>`).join('')}
-    if(st||!open){if(open)out+='</p>';out+=`<p class="v ${st&&st!='p'?st:''}">`;open=true}
-    out+=`<span id="v${n}"><sup class="vn">${n}</sup>${vtext(t,withNotes)} </span>`;
-  }
-  return out+(open?'</p>':'');
-}
 const loading='<p class="small">Carregando o texto…</p>',failed='<div class="err">Não foi possível carregar o texto. Verifique a conexão e tente de novo.</div>';
 let ticket=0;
 
@@ -43,8 +20,6 @@ try{done=new Set(JSON.parse(localStorage.getItem('biblia-lidos')||'[]'));last=lo
 // Só valem capítulos que existem: valores inválidos ou adulterados no navegador são ignorados
 const capValido=k=>{const m=typeof k=='string'&&k.match(/^(.+)-(\d+)$/);return!!(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)};
 done=new Set([...done].filter(capValido));if(!capValido(last))last=null;
-// Ordem da Bíblia, capítulo a capítulo (para "Continuar")
-const ORDEM=BOOKS.flatMap(b=>Array.from({length:b.n},(_,i)=>b.id+'-'+(i+1)));
 const nomeCap=k=>{const m=k.match(/^(.+)-(\d+)$/);return BY[m[1]].name+' '+m[2]};
 // Destino de "Continuar": o último capítulo aberto; se já foi lido, o seguinte; no fim, o primeiro não lido
 function destinoContinuar(){
@@ -86,8 +61,8 @@ async function read(b,c,keepScroll){
   view.innerHTML=`<article class="read">
   <div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
   <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
-  ${verses(ch,1,1e9,true)}
-  ${ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
+  ${verses(ch,1,1e9,'botao')}
+  ${notas(ch,c)}
   <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button>
   <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
   if(keepScroll)scrollTo(0,sy);
