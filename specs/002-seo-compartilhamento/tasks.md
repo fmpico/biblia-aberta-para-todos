@@ -78,11 +78,11 @@ merge, quickstart.md seção 4
 
 ### Implementation for User Story 2
 
-- [ ] T012 [P] [US2] Desenhar `scripts/compartilhar.svg` (1200×630) conforme research.md D8 e FR-007: fundo azul-escuro da capa, ilustração da Bíblia aberta com a fita dourada (reaproveitando o desenho de `index.html`), nome do site e a frase "A Bíblia inteira, em linguagem de hoje", com o essencial dentro do quadrado central de 630×630
-- [ ] T013 [US2] Gerar `compartilhar-v1.png` a partir de `scripts/compartilhar.svg` no navegador headless (fontes do site carregadas), conferir tamanho < 300 KB e ver a imagem inteira e o recorte quadrado
-- [ ] T014 [US2] Gerar no `scripts/gerar-paginas.js` o bloco de metadados da página inicial (contracts/interface.md C3, textos de C2) e substituí-lo em `index.html` entre `<!-- metadados:inicio -->` e `<!-- metadados:fim -->` (criar os marcadores no lugar de `<title>` e da `description` atuais)
-- [ ] T015 [US2] Acrescentar em `vercel.json` cache longo e `immutable` para `/compartilhar-v1.png`, como em `/mapas/(.*)`
-- [ ] T016 [US2] Rodar o gerador e `node scripts/verificar.js` (`metadados` ok); conferir no navegador que a capa continua igual e sem erros; commit da fase
+- [X] T012 [P] [US2] Desenhar `scripts/compartilhar.svg` (1200×630) conforme research.md D8 e FR-007: fundo azul-escuro da capa, ilustração da Bíblia aberta com a fita dourada (reaproveitando o desenho de `index.html`), nome do site e a frase "A Bíblia inteira, em linguagem de hoje", com o essencial dentro do quadrado central de 630×630
+- [X] T013 [US2] Gerar `compartilhar-v1.png` a partir de `scripts/compartilhar.svg` no navegador headless (fontes do site carregadas), conferir tamanho < 300 KB e ver a imagem inteira e o recorte quadrado
+- [X] T014 [US2] Gerar no `scripts/gerar-paginas.js` o bloco de metadados da página inicial (contracts/interface.md C3, textos de C2) e substituí-lo em `index.html` entre `<!-- metadados:inicio -->` e `<!-- metadados:fim -->` (criar os marcadores no lugar de `<title>` e da `description` atuais)
+- [X] T015 [US2] Acrescentar em `vercel.json` cache longo e `immutable` para `/compartilhar-v1.png`, como em `/mapas/(.*)`
+- [X] T016 [US2] Rodar o gerador e `node scripts/verificar.js` (`metadados` ok); conferir no navegador que a capa continua igual e sem erros; commit da fase
 
 **Checkpoint**: Histórias 1 e 2 funcionando
 
@@ -97,7 +97,7 @@ merge, quickstart.md seção 4
 
 ### Tests for User Story 3
 
-- [ ] T017 [US3] Acrescentar a regra `sitemap` em `scripts/verificar.js` (research.md D10, data-model.md `Mapa do site e robots`): endereços começam pelo `DOMINIO`, sem `#`, cada um corresponde a um arquivo existente; `robots.txt` aponta para `<DOMINIO>/sitemap.xml`; `404.html` existe; confirmar que falha
+- [X] T017 [US3] Acrescentar a regra `sitemap` em `scripts/verificar.js` (research.md D10, data-model.md `Mapa do site e robots`): endereços começam pelo `DOMINIO`, sem `#`, cada um corresponde a um arquivo existente; `robots.txt` aponta para `<DOMINIO>/sitemap.xml`; `404.html` existe; confirmar que falha
 
 ### Implementation for User Story 3
 

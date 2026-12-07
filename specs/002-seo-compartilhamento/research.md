@@ -90,8 +90,9 @@ de implementação levantados na leitura do código e da spec.
 ## D8. Imagem de compartilhamento
 
 - **Decisão:** fonte vetorial `scripts/compartilhar.svg` (1200×630: fundo azul-escuro da capa,
-  ilustração da Bíblia com a fita dourada à direita, nome do site e a frase à esquerda, conteúdo
-  essencial dentro do quadrado central de 630×630 para o recorte). O PNG publicado,
+  ilustração da Bíblia com a fita dourada no alto, nome do site e a frase abaixo, tudo
+  centralizado, para o essencial caber no quadrado central de 630×630 do recorte). Na implementação
+  o leiaute lado a lado foi trocado pelo centralizado, porque o nome não cabia inteiro no recorte. O PNG publicado,
   `compartilhar-v1.png`, é gerado uma vez no computador do desenvolvedor (captura pelo navegador
   headless) e commitado. Trocar a imagem exige novo nome (`-v2`), por causa do cache dos
   aplicativos. Tamanho alvo: menos de 300 KB.

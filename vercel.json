@@ -11,6 +11,7 @@
       ]
     },
     { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/mapas/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] }
+    { "source": "/mapas/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] },
+    { "source": "/compartilhar-v1.png", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] }
   ]
 }

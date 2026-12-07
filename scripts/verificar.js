@@ -191,6 +191,51 @@ regra('vercel', c => {
   return erros;
 });
 
+// 002 · metadados — prévia de compartilhamento da página inicial (FR-005 a FR-008, contracts C2 e C3)
+const { DOMINIO } = require('./gerar-paginas.js');
+const IMAGEM = 'compartilhar-v1.png';
+const ESPERADO_INICIAL = {
+  title: 'Bíblia Aberta para Todos · A Bíblia inteira em linguagem de hoje',
+  description: 'Leia a Bíblia inteira em linguagem de hoje, grátis e sem cadastro. Ache qualquer versículo em segundos e siga Abraão, Moisés, Jesus e Paulo no mapa.',
+  alt: 'Bíblia aberta com fita dourada e o nome Bíblia Aberta para Todos',
+};
+// Lê as tags de um <head>: title, meta name/property e link rel=canonical
+function lerMetadados(html) {
+  const des = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const m = { title: (html.match(/<title>([^<]*)<\/title>/) || [])[1] };
+  for (const t of html.matchAll(/<meta (name|property)="([^"]+)" content="([^"]*)">/g)) m[t[2]] = des(t[3]);
+  m.canonical = (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+  if (m.title) m.title = des(m.title);
+  return m;
+}
+regra('metadados', c => {
+  const erros = [];
+  const html = c.ler('index.html');
+  const bloco = html.match(/<!-- metadados:inicio -->([\s\S]*?)<!-- metadados:fim -->/);
+  if (!bloco) return ['index.html não tem o bloco <!-- metadados:inicio/fim -->'];
+  const m = lerMetadados(bloco[1]), E = ESPERADO_INICIAL;
+  const deve = {
+    title: E.title, description: E.description, canonical: DOMINIO + '/',
+    'og:type': 'website', 'og:title': E.title, 'og:description': E.description, 'og:url': DOMINIO + '/',
+    'og:image': `${DOMINIO}/${IMAGEM}`, 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': E.alt,
+    'og:site_name': 'Bíblia Aberta para Todos', 'og:locale': 'pt_BR', 'twitter:card': 'summary_large_image',
+  };
+  for (const [k, v] of Object.entries(deve)) if (m[k] !== v) erros.push(`index.html: ${k} = ${JSON.stringify(m[k])}, esperado ${JSON.stringify(v)}`);
+  if ((m.description || '').length > 160) erros.push(`a descrição tem ${m.description.length} caracteres (máximo 160)`);
+  const f = path.join(RAIZ, IMAGEM);
+  if (!fs.existsSync(f)) erros.push(`${IMAGEM} não existe`);
+  else {
+    const b = fs.readFileSync(f);
+    if (b.toString('latin1', 1, 4) !== 'PNG') erros.push(`${IMAGEM} não é PNG`);
+    else {
+      const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+      if (w !== 1200 || h !== 630) erros.push(`${IMAGEM} tem ${w}×${h}, esperado 1200×630`);
+    }
+    if (b.length >= 300 * 1024) erros.push(`${IMAGEM} tem ${Math.round(b.length / 1024)} KB (máximo 300 KB)`);
+  }
+  return erros;
+});
+
 // ---- Execução ---------------------------------------------------------------------------
 let ctx;
 try {

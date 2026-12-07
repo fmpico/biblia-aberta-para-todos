@@ -20,10 +20,47 @@ function carregarTexto() {
   return f();
 }
 
+const SITE = 'Bíblia Aberta para Todos';
+const IMAGEM = 'compartilhar-v1.png';
+const IMAGEM_ALT = 'Bíblia aberta com fita dourada e o nome Bíblia Aberta para Todos';
+const TITULO_INICIAL = SITE + ' · A Bíblia inteira em linguagem de hoje';
+const DESCRICAO_INICIAL = 'Leia a Bíblia inteira em linguagem de hoje, grátis e sem cadastro. Ache qualquer versículo em segundos e siga Abraão, Moisés, Jesus e Paulo no mapa.';
+const escA = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Metadados de compartilhamento (data-model.md; contracts/interface.md C3)
+function metadados({ titulo, descricao, url, tipo }) {
+  return [
+    `<title>${escA(titulo)}</title>`,
+    `<meta name="description" content="${escA(descricao)}">`,
+    `<link rel="canonical" href="${escA(url)}">`,
+    `<meta property="og:type" content="${tipo}">`,
+    `<meta property="og:title" content="${escA(titulo)}">`,
+    `<meta property="og:description" content="${escA(descricao)}">`,
+    `<meta property="og:url" content="${escA(url)}">`,
+    `<meta property="og:image" content="${DOMINIO}/${IMAGEM}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${escA(IMAGEM_ALT)}">`,
+    `<meta property="og:site_name" content="${SITE}">`,
+    '<meta property="og:locale" content="pt_BR">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].join('\n');
+}
+// Troca o trecho entre <!-- nome:inicio --> e <!-- nome:fim --> (marcadores mantidos)
+function trocarBloco(html, nome, conteudo) {
+  const ini = `<!-- ${nome}:inicio -->`, fim = `<!-- ${nome}:fim -->`;
+  const a = html.indexOf(ini), b = html.indexOf(fim);
+  if (a < 0 || b < a) throw new Error(`index.html não tem os marcadores ${ini} e ${fim}`);
+  return html.slice(0, a + ini.length) + '\n' + conteudo + '\n' + html.slice(b);
+}
+
 // Monta todos os arquivos gerados em memória: { 'caminho/relativo': 'conteúdo' }.
 // O verificar.js usa esta mesma função para comparar com o que está no disco.
 function gerarTudo() {
   const arquivos = {};
+  const index = lerArq('index.html');
+  arquivos['index.html'] = trocarBloco(index, 'metadados',
+    metadados({ titulo: TITULO_INICIAL, descricao: DESCRICAO_INICIAL, url: DOMINIO + '/', tipo: 'website' }));
   return arquivos;
 }
 
