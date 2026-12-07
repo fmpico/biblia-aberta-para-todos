@@ -53,11 +53,12 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: só com teclado (e depois com NVDA), da capa até João 3:16, abrir e voltar de uma nota e marcar o capítulo.
 
-- [ ] T006 [US1] Notas no leitor: em `js/texto.js`, o botão da nota (modo 'botao') ganha `id="fr<i>"` e o link (modo 'link') `id="fr<i>"`; na lista de notas, cada item recebe `tabindex="-1"` e termina com a volta: no leitor, botão "Voltar ao versículo <n>" (`data-volta`); nas páginas geradas, link `href="#fr<i>"` com o mesmo texto (research R6)
-- [ ] T007 [US1] Em `js/iniciar.js`, ativar a nota leva o foco à nota (rolagem imediata com movimento reduzido) e "Voltar ao versículo" devolve o foco ao número da nota (research R6)
-- [ ] T008 [US1] Em `js/biblia.js`, "Li este capítulo" chama `anunciar("Capítulo marcado como lido")` / `anunciar("Capítulo desmarcado")`; mensagens de falha de carregamento (`failed`) com `role="alert"`
-- [ ] T009 [P] [US1] Em `css/estilo.css`, o botão/link "Voltar ao versículo" (44 px de altura, discreto) e o foco visível na nota
-- [ ] T010 [US1] Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`; conferir quickstart.md seção 3.1–3.3 no leitor e em `/ler/joao/3/` (360 e 1280 px, claro e escuro); commit da fase
+- [ ] T006 [US1] Em `js/biblia.js`, o título do capítulo passa de `<h2>` a `<h1>` com a mesma aparência (ajustar o seletor em `css/estilo.css`), para a tela de leitura ter título principal e receber o foco (research R2b)
+- [ ] T007 [US1] Notas no leitor: em `js/texto.js`, o botão da nota (modo 'botao') ganha `id="fr<i>"` e o link (modo 'link') `id="fr<i>"`; na lista de notas, cada item recebe `tabindex="-1"` e termina com a volta: no leitor, botão "Voltar ao versículo <n>" (`data-volta`); nas páginas geradas, link `href="#fr<i>"` com o mesmo texto (research R6)
+- [ ] T008 [US1] Em `js/iniciar.js`, ativar a nota leva o foco à nota (rolagem imediata com movimento reduzido) e "Voltar ao versículo" devolve o foco ao número da nota (research R6)
+- [ ] T009 [US1] Em `js/biblia.js`, "Li este capítulo" chama `anunciar("Capítulo marcado como lido")` / `anunciar("Capítulo desmarcado")`; mensagens de falha de carregamento (`failed`) com `role="alert"`
+- [ ] T010 [P] [US1] Em `css/estilo.css`, o botão/link "Voltar ao versículo" (44 px de altura, discreto) e o foco visível na nota
+- [ ] T011 [US1] Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`; conferir quickstart.md seção 3.1–3.3 no leitor e em `/ler/joao/3/` (360 e 1280 px, claro e escuro); commit da fase
 
 **Checkpoint**: MVP de leitura acessível.
 
@@ -69,10 +70,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: pesquisar `Sl 23`, percorrer o painel com Tab, fechar com Esc e voltar ao campo; buscar e filtrar.
 
-- [ ] T011 [US2] Em `js/iniciar.js`, `abrirPainel()` guarda a origem do foco (data-model.md `Estado de foco.origemDialogo`) e marca `inert` no cabeçalho, no `main` e no rodapé; `fecharPainel()` retira o `inert` e devolve o foco à origem se ainda existir (research R5)
-- [ ] T012 [US2] Em `js/planos.js`, as confirmações seguem a mesma regra (`inert` no resto e foco devolvido ao botão de origem, que já é guardado); o dia concluído chama `anunciar("Dia <n> concluído")`
-- [ ] T013 [US2] Em `js/busca.js`, conferir e ajustar: o total é anunciado uma vez (região de estado só com a frase final, a contagem de livros fora dela), a falha com `role="alert"` (já existe), e o foco do roteador não briga com o foco que a busca já dá (research R2)
-- [ ] T014 [US2] Conferir quickstart.md seção 3.4, 3.5 e 3.8 só com teclado; commit da fase
+- [ ] T012 [US2] Em `js/iniciar.js`, `abrirPainel()` guarda a origem do foco (data-model.md `Estado de foco.origemDialogo`) e marca `inert` no cabeçalho, no `main` e no rodapé; `fecharPainel()` retira o `inert` e devolve o foco à origem se ainda existir (research R5)
+- [ ] T013 [US2] Em `js/planos.js`, conferir que as confirmações (dentro da página, sem `inert`) levam o foco ao abrir, fecham com Esc e devolvem o foco ao botão de origem (research R5); o dia concluído chama `anunciar("Dia <n> concluído")`
+- [ ] T014 [US2] Em `js/busca.js`, conferir e ajustar: o total é anunciado uma vez (região de estado só com a frase final, a contagem de livros fora dela), a falha com `role="alert"` (já existe), e o foco do roteador não briga com o foco que a busca já dá (research R2)
+- [ ] T015 [US2] Conferir quickstart.md seção 3.4, 3.5 e 3.8 só com teclado; commit da fase
 
 **Checkpoint**: os dois P1 de leitura e pesquisa completos.
 
@@ -84,12 +85,12 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: abrir "Viagem a Roma" e "As 12 tribos"; percorrer os passos ouvindo o anúncio; abrir a rota em texto e usar "Ver no mapa".
 
-- [ ] T015 [US3] Em `js/mapas.js`, desenho: caixa do mapa com `role="group"`, nome "Mapa: <resumo>" (data-model.md `Resumo do desenho`) e descrição "Use as setas para mudar de passo, ou a rota em texto abaixo do mapa."; SVG desenhado, imagem de base e camada de marcadores com `aria-hidden="true"`; marcadores sem `role="button"` (research R7)
-- [ ] T016 [US3] Em `js/mapas.js`, passo: o cartão deixa de ser `aria-live`; `show(i)` chama `anunciar` com o texto de data-model.md `Anúncio do passo`; o botão atual da lista com `aria-current="step"`; anúncio só quando o passo muda por ação do leitor (não ao abrir a rota, quando o foco vai ao título)
-- [ ] T017 [US3] Em `js/mapas.js`, bloco `details.rota-texto` "Ver a rota em texto" abaixo da legenda: legenda em palavras e lista de passos (data-model.md `Versão em texto da rota`), cada um com "Ver no mapa" que chama `show(i)`, leva o foco ao cartão do passo (`tabindex="-1"`) e anuncia (contracts/interface.md, "Mapas")
-- [ ] T018 [US3] Em `js/mapas.js`, miniaturas dos cartões da página de mapas com `aria-hidden="true"` (desenho e imagem)
-- [ ] T019 [P] [US3] Em `css/estilo.css`, o bloco da rota em texto (lista legível em 360 px, "Ver no mapa" com 44 px, contraste AA nos dois temas)
-- [ ] T020 [US3] Conferir quickstart.md seção 3.6 em uma rota com percurso, uma com áreas (tribos) e Jerusalém, em 360 e 1280 px, claro e escuro; confirmar que o desenho para quem enxerga não mudou (comparar com capturas de antes); commit da fase
+- [ ] T016 [US3] Em `js/mapas.js`, desenho: caixa do mapa com `role="group"`, nome "Mapa: <resumo>" (data-model.md `Resumo do desenho`) e descrição "Use as setas para mudar de passo, ou a rota em texto abaixo do mapa."; SVG desenhado, imagem de base e camada de marcadores com `aria-hidden="true"`; marcadores sem `role="button"` (research R7)
+- [ ] T017 [US3] Em `js/mapas.js`, passo: o cartão deixa de ser `aria-live`; `show(i)` chama `anunciar` com o texto de data-model.md `Anúncio do passo`; o botão atual da lista com `aria-current="step"`; anúncio só quando o passo muda por ação do leitor (não ao abrir a rota, quando o foco vai ao título)
+- [ ] T018 [US3] Em `js/mapas.js`, bloco `details.rota-texto` "Ver a rota em texto" abaixo da legenda: legenda em palavras e lista de passos (data-model.md `Versão em texto da rota`), cada um com "Ver no mapa" que chama `show(i)`, leva o foco ao cartão do passo (`tabindex="-1"`) e anuncia (contracts/interface.md, "Mapas")
+- [ ] T019 [US3] Em `js/mapas.js`, miniaturas dos cartões da página de mapas com `aria-hidden="true"` (desenho e imagem)
+- [ ] T020 [P] [US3] Em `css/estilo.css`, o bloco da rota em texto (lista legível em 360 px, "Ver no mapa" com 44 px, contraste AA nos dois temas)
+- [ ] T021 [US3] Conferir quickstart.md seção 3.6 em uma rota com percurso, uma com áreas (tribos) e Jerusalém, em 360 e 1280 px, claro e escuro; confirmar que o desenho para quem enxerga não mudou (comparar com capturas de antes); commit da fase
 
 **Checkpoint**: as três histórias P1 completas.
 
@@ -101,10 +102,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: listar títulos e regiões em cada tela; abrir um atlas e ouvir a descrição.
 
-- [ ] T021 [US4] Ler as 7 imagens de `mapas/` e escrever, em `js/mapas-dados.js`, `desc` e `itens` de cada mapa do `ATLAS` (data-model.md `Mapa do atlas.desc`, `Mapa do atlas.itens`; research R8)
-- [ ] T022 [US4] Em `js/mapas.js`, `atlasView`: imagem escondida do leitor de tela, caixa com `role="img"` e nome "<título>: <desc>", e o bloco visível "O que aparece neste mapa" com `desc` e a lista; estilo do bloco em `css/estilo.css`
-- [ ] T023 [US4] Conferir por script no navegador, em todas as telas do quickstart.md seção 2: um só `h1` visível, níveis sem salto, regiões, nomes, foco no `h1` ao navegar, `aria-current` na navegação; corrigir o que aparecer (em `js/biblia.js`, `js/planos.js`, `js/mapas.js`)
-- [ ] T024 [US4] Conferir quickstart.md seção 5 (movimento reduzido, zoom de 200%) e o contraste dos itens novos nos dois temas; `node scripts/verificar.js` com "Tudo certo"; commit da fase
+- [ ] T022 [US4] Ler as 7 imagens de `mapas/` e escrever, em `js/mapas-dados.js`, `desc` e `itens` de cada mapa do `ATLAS` (data-model.md `Mapa do atlas.desc`, `Mapa do atlas.itens`; research R8)
+- [ ] T023 [US4] Em `js/mapas.js`, `atlasView`: imagem escondida do leitor de tela, caixa com `role="img"` e nome "<título>: <desc>", e o bloco visível "O que aparece neste mapa" com `desc` e a lista; estilo do bloco em `css/estilo.css`
+- [ ] T024 [US4] Conferir por script no navegador, em todas as telas do quickstart.md seção 2: um só `h1` visível, níveis sem salto, regiões, nomes, foco no `h1` ao navegar, `aria-current` na navegação; corrigir o que aparecer (em `js/biblia.js`, `js/planos.js`, `js/mapas.js`)
+- [ ] T025 [US4] Conferir quickstart.md seção 5 (movimento reduzido, zoom de 200%) e o contraste dos itens novos nos dois temas; medir a altura de todos os elementos clicáveis fora do texto corrido (trilha "← Todos os livros", lista de passos, livros do filtro da busca, referência dos resultados e outros) e levar a 44 px em `css/estilo.css` os que ficarem abaixo (FR-015); `node scripts/verificar.js` com "Tudo certo"; commit da fase
 
 **Checkpoint**: todas as histórias completas.
 
@@ -112,11 +113,11 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T025 [P] Atualizar `CLAUDE.md`: seção 2 (acessibilidade), 3.5 (campos `desc` e `itens` do atlas; rota em texto e resumo derivados), 3.6 (regra `acessibilidade`), 6 (item 8 concluído, com a conferência manual pendente se for o caso) e 7 (limitações que restarem)
-- [ ] T026 Rodar `node scripts/verificar.js`, commit, push e PR para a `main` com o roteiro manual (quickstart.md seção 4) como lista para o responsável
-- [ ] T027 Conferir a prévia da Vercel pelo quickstart.md seção 6 (CSP real, console limpo) e marcar no PR
-- [ ] T028 Responsável faz o roteiro com NVDA e com o leitor do celular (quickstart.md seção 4); corrigir o que for apontado
-- [ ] T029 Depois da aprovação do responsável: merge na `main`, conferir a produção e apagar a branch
+- [ ] T026 [P] Atualizar `CLAUDE.md`: seção 2 (acessibilidade), 3.5 (campos `desc` e `itens` do atlas; rota em texto e resumo derivados), 3.6 (regra `acessibilidade`), 6 (item 8 concluído, com a conferência manual pendente se for o caso) e 7 (limitações que restarem)
+- [ ] T027 Rodar `node scripts/verificar.js`, commit, push e PR para a `main` com o roteiro manual (quickstart.md seção 4) como lista para o responsável
+- [ ] T028 Conferir a prévia da Vercel pelo quickstart.md seção 6 (CSP real, console limpo) e marcar no PR
+- [ ] T029 Responsável faz o roteiro com NVDA e com o leitor do celular (quickstart.md seção 4), contando as ações da capa até João 3:16 (SC-001); corrigir o que for apontado
+- [ ] T030 Depois da aprovação do responsável: merge na `main`, conferir a produção e apagar a branch
 
 ---
 
@@ -137,15 +138,15 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ### Parallel Opportunities
 
-- T003 em paralelo com T002/T004; T009, T019 (CSS) em paralelo com o JS da mesma fase; T025 em paralelo com a conferência final.
+- T003 em paralelo com T002/T004; T010, T020 (CSS) em paralelo com o JS da mesma fase; T026 em paralelo com a conferência final.
 
 ---
 
 ## Parallel Example: User Story 3
 
 ```text
-T015–T018 js/mapas.js: desenho, anúncio, rota em texto, miniaturas
-T019      css/estilo.css: bloco da rota em texto
+T016–T019 js/mapas.js: desenho, anúncio, rota em texto, miniaturas
+T020      css/estilo.css: bloco da rota em texto
 ```
 
 ---
@@ -168,4 +169,4 @@ T019      css/estilo.css: bloco da rota em texto
 
 - Nenhuma mudança em `data/`; a aparência só muda no "Pular" (com foco), na rota em texto e no atlas.
 - O link "Pular" nunca troca o `#hash` no leitor.
-- Commit ao fim de cada fase (sem push até o T026).
+- Commit ao fim de cada fase (sem push até o T027).

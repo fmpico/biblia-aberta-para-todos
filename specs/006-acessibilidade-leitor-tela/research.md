@@ -52,6 +52,12 @@ Falta:
   é fácil de esquecer em telas novas; anunciar só o título pela região de anúncios, o que não move o
   ponto de leitura.
 
+## R2b. Título principal da leitura
+
+- **Decision**: o título do capítulo (hoje `<h2>`) passa a `<h1>`, com a mesma aparência; as outras
+  telas do leitor já têm `<h1>` (livro, planos, plano, dia, mapas, rota, atlas, busca), e a capa usa o
+  `<h1>` do topo.
+
 ## R3. "Pular para o conteúdo" com roteamento por `#hash`
 
 - **Decision**: o link `<a class="pular" href="#conteudo">Pular para o conteúdo</a>` é o primeiro
@@ -74,10 +80,13 @@ Falta:
 
 ## R5. Diálogos (painel de pesquisa e confirmações dos planos)
 
-- **Decision**: ao abrir, guardar o elemento que tinha o foco e marcar `inert` no cabeçalho, no
+- **Decision (painel de pesquisa)**: ao abrir, guardar o elemento que tinha o foco e marcar `inert` no cabeçalho, no
   conteúdo e no rodapé. O `inert` prende o foco e o leitor de tela no diálogo, sem código de ciclo
   do Tab. Ao fechar, retirar o `inert` e devolver o foco ao elemento guardado, se ele ainda existir.
   Se a navegação fechou o painel (um link que leva a outra tela), o foco segue a regra R2.
+- **Decision (confirmações dos planos)**: continuam dentro da página, sem `inert` (que travaria a
+  própria confirmação, por estar dentro do conteúdo) e sem prender o foco. Já levam o foco ao botão,
+  fecham com Esc e devolvem o foco à origem; só se confere isso e se anuncia o resultado.
 - **Rationale**: o `inert` tem suporte nos navegadores atuais (Safari 15.5+, Chrome 102+) e resolve o
   foco preso e a leitura do fundo de uma vez.
 

@@ -34,10 +34,11 @@ visível nos itens novos, nos temas claro e escuro.
 6. Abrir "Viagem a Roma": setas no mapa mudam o passo; abrir "Ver a rota em texto"; "Ver no mapa" no
    passo 5 leva o mapa ao passo 5.
 7. Abrir um atlas: a descrição e a lista aparecem abaixo do mapa.
-8. Planos: começar e deixar um plano; o diálogo prende o foco e devolve ao botão.
+8. Planos: começar e deixar um plano; a confirmação recebe o foco, Esc fecha e o foco volta ao botão.
 
 ## 4. Com leitor de tela (responsável: NVDA e celular)
 
+Contar as ações da capa até ouvir João 3:16 (meta: até 6, usando a navegação por títulos e links).
 Repetir 3.1 a 3.8 ouvindo:
 
 - o título de cada tela nova, sem precisar voltar ao topo;

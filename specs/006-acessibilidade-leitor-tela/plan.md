@@ -12,8 +12,8 @@ enxerga vê:
 - **Em todo o site:** "Pular para o conteúdo" no cabeçalho compartilhado, regiões com nome, um título
   principal por tela e foco levado ao título a cada troca de tela pelo `#hash`.
 - **Anúncios:** uma região única de anúncios (`anunciar(texto)`) para o que muda sem trocar de tela.
-- **Diálogos:** o painel de pesquisa e as confirmações dos planos prendem o foco e o devolvem a quem
-  os abriu.
+- **Diálogos:** o painel de pesquisa prende o foco e o devolve a quem o abriu; as confirmações dos
+  planos, dentro da página, recebem o foco, fecham com Esc e o devolvem.
 - **Notas:** ida e volta entre o número e a nota, no leitor e nas páginas `/ler/`.
 - **Mapas:** o desenho vira uma imagem com resumo curto (rótulos e marcadores escondidos do leitor de
   tela; a lista de passos é o equivalente pelo teclado). O passo é anunciado com número, lugar, título
@@ -102,7 +102,7 @@ js/
 ├── biblia.js          # foco no título a cada troca de tela; anunciar(); "Li este capítulo" anunciado
 ├── iniciar.js         # "Pular" sem trocar o hash; painel como diálogo (inert + retorno do foco);
 │                      # notas com ida e volta no leitor
-├── planos.js          # anúncio do dia concluído; confirmações com foco preso e retorno
+├── planos.js          # anúncio do dia concluído; confirmações conferidas (foco, Esc e retorno)
 ├── busca.js           # status anunciado uma vez (conferir); nada mais além do que a 005 já fez
 ├── mapas.js           # resumo do desenho; desenho e rótulos escondidos do leitor de tela; anúncio do
 │                      # passo; bloco "Ver a rota em texto" com "Ver no mapa"; descrição do atlas;

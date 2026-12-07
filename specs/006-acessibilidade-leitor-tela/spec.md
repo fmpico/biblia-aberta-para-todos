@@ -165,8 +165,9 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
 - **FR-005**: Mudanças que não trocam de tela (capítulo marcado, dia do plano concluído, total da busca,
   passo do mapa, erro de carregamento) MUST ser anunciadas uma vez ao leitor de tela, com texto curto.
 - **FR-006**: O painel de resultado da pesquisa MUST se comportar como diálogo: foco no painel ao abrir,
-  foco preso nele enquanto aberto, fechamento por Esc e retorno do foco ao elemento que o abriu. Os
-  diálogos de confirmação dos planos MUST seguir a mesma regra.
+  foco preso nele enquanto aberto, fechamento por Esc e retorno do foco ao elemento que o abriu. As
+  confirmações dos planos, que aparecem dentro da própria página, MUST levar o foco a si ao abrir,
+  fechar com Esc e devolver o foco ao botão de origem (sem prender o foco).
 - **FR-007**: As notas de rodapé MUST ter nome claro ("Nota 3"), levar à nota e oferecer volta ao
   versículo de origem, tanto no leitor quanto nas páginas `/ler/`.
 - **FR-008**: "Senhor" em versaletes MUST ser lido como a palavra "Senhor".
@@ -192,7 +193,7 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   visível na página do atlas), e os cartões da
   página de mapas MUST ter imagens com texto alternativo ou marcadas como decorativas quando o nome já
   está no cartão.
-- **FR-015**: Todo elemento interativo MUST ter foco visível com contraste de pelo menos 3:1 e área de
+- **FR-015**: Todo elemento interativo, novo ou já existente, MUST ter foco visível com contraste de pelo menos 3:1 e área de
   toque de pelo menos 44 × 44 px (exceto links dentro do texto corrido), nos temas claro e escuro.
 - **FR-016**: Com movimento reduzido pedido pelo sistema, o site MUST não usar animações de rolagem
   suave, deslizamento ou zoom animado.
