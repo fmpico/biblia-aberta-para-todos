@@ -113,8 +113,8 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T026 [P] Atualizar `CLAUDE.md`: `js/planos.js` na estrutura e na ordem dos scripts, rotas `#planos`/`#plano-…` em 3.3, chave `biblia-plano` em 3.1/7, regra `planos` em 3.6, item 5 da seção 6 concluído
-- [ ] T027 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras, < 10 s) e o roteiro completo do quickstart seção 2 (itens 1 a 17), incluindo acessibilidade (item 16) e revisão dos textos pelo guia de voz 5.4; commit
+- [X] T026 [P] Atualizar `CLAUDE.md`: `js/planos.js` na estrutura e na ordem dos scripts, rotas `#planos`/`#plano-…` em 3.3, chave `biblia-plano` em 3.1/7, regra `planos` em 3.6, item 5 da seção 6 concluído
+- [X] T027 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras, < 10 s) e o roteiro completo do quickstart seção 2 (itens 1 a 17), incluindo acessibilidade (item 16) e revisão dos textos pelo guia de voz 5.4; commit
 - [ ] T028 Enviar a branch e abrir o PR para a `main`
 - [ ] T029 Conferir a prévia da Vercel (quickstart seção 3) com o console aberto; marcar no PR
 - [ ] T030 Com aprovação do responsável, fazer o merge na `main` e conferir a produção

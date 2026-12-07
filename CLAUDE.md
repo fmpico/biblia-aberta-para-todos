@@ -30,6 +30,9 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Página de cada livro:** link para o sumário geral, catálogo de capítulos com acesso em um clique (os lidos aparecem em verde) e mapas relacionados ao livro.
 - **Notas de rodapé:** número clicável ao lado da palavra, com a lista de notas no fim do capítulo.
 - **Capítulo concluído:** botão de marcar e desmarcar. A página inicial mostra quantos capítulos foram lidos, a porcentagem da Bíblia e um botão "Continuar a leitura".
+- **Planos de leitura:** "A Bíblia em um ano" (Antigo e Novo Testamento lado a lado), "O Novo Testamento em 90 dias" e "Os Evangelhos em 30 dias".
+  - O dia atual segue o ritmo do leitor (primeiro dia não concluído), com uma linha discreta do dia pelo calendário.
+  - A capa mostra a leitura de hoje ao lado de "Continuar". O plano tem marcas próprias: "Li este capítulo" marca no plano e no site, e deixar, trocar ou recomeçar nunca apaga os capítulos lidos do site.
 - **Pesquisa:** aceita formatos como `João 3:16`, `Jo 3.16`, `Sl 23`, `1 Coríntios 13:4-7` e `Gn 1`.
   - O resultado abre num painel lateral só com o que foi pedido, incluindo as notas desses versículos.
   - Distingue Jó (`Jó`) de João (`Jo`).
@@ -60,7 +63,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Navegação pelo `#hash`** (por exemplo `#joao-3` ou `#mapa-exodo`). Não precisa de regras de reescrita no servidor, e qualquer link pode ser compartilhado.
 - **Páginas estáticas para buscadores e compartilhamento.** Cada capítulo também tem um endereço próprio, `/ler/<livro>/<cap>/`, com o texto completo, legível sem JavaScript. Essas páginas são geradas por `scripts/gerar-paginas.js` e vão para o repositório; a Vercel só as publica. A leitura com progresso continua no leitor por hash.
 - **Dados sob demanda.** Cada livro é um JSON separado (de 2 a 300 KB), carregado só quando o livro é aberto.
-- **Progresso no navegador** (`localStorage`). Não existe conta de usuário. O progresso fica no aparelho e no navegador do leitor.
+- **Progresso no navegador** (`localStorage`). Não existe conta de usuário. O progresso fica no aparelho e no navegador do leitor: `biblia-lidos` (capítulos lidos), `biblia-ultimo` (último capítulo aberto) e `biblia-plano` (plano em andamento: plano, data de início e marcas do plano).
 
 ### 3.2 Estrutura de arquivos
 
@@ -82,9 +85,10 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 ├── js/                   Carregados nesta ordem pelo index.html:
 │   ├── texto.js          1. Livros e montagem do texto (versículos, notas); usado também pelo gerador
 │   ├── biblia.js         2. Índice de nomes, leitura, progresso, sumário, roteador (#hash), título da aba, pesquisa, Compartilhar
-│   ├── mapas-dados.js    3. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
-│   ├── mapas.js          4. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
-│   └── iniciar.js        5. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
+│   ├── planos.js         3. Planos de leitura: definição e cálculo dos dias, andamento, telas, bloco da capa, confirmações
+│   ├── mapas-dados.js    4. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
+│   ├── mapas.js          5. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
+│   └── iniciar.js        6. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
 ├── ler/                  1.189 páginas <livro>/<cap>/index.html geradas (não edite à mão)
 ├── data/                 66 arquivos <livro>.json com o texto bíblico (CC BY-SA 4.0)
 ├── mapas/                7 mapas de Shepherd (.jpg) e as miniaturas (-mini.jpg)
@@ -105,6 +109,11 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 | `#mapas` | Lista de rotas e do atlas |
 | `#mapa-<id>` (ex.: `#mapa-exodo`) | Rota interativa |
 | `#atlas-<id>` (ex.: `#atlas-persia`) | Mapa histórico para ampliar |
+| `#planos` | Lista de planos de leitura |
+| `#plano-<id>` (ex.: `#plano-biblia-em-um-ano`) | Página do plano: dia atual, leitura de hoje, todos os dias |
+| `#plano-<id>-dia-<n>` (ex.: `#plano-evangelhos-dia-3`) | Um dia do plano |
+
+Os planos ficam em `PLANOS`, no topo de `js/planos.js`. Cada plano tem trilhas (faixas de livros) que o site reparte pelos dias, sem lista gravada. Os identificadores de plano não podem terminar em dígito, para não se confundir com `#<livro>-<cap>`. Para criar um plano novo, acrescente-o em `PLANOS` e na lista `esperados` da regra `planos` do `verificar.js`.
 
 Além do hash, o site publica endereços próprios:
 
@@ -195,7 +204,7 @@ Antes de cada commit, rode a verificação automática (Node 18+, sem instalar n
 node scripts/verificar.js
 ```
 
-Ela confere títulos dos passos, grupos dos mapas, versículos dos passos, textos antigos, estilos inline e o `vercel.json`. O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
+Ela confere títulos dos passos, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas e os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados). O roteiro de conferência manual fica em `specs/001-revisao-copy/quickstart.md`.
 
 **Páginas geradas.** Rode `node scripts/gerar-paginas.js` sempre que mudar `data/`, `js/texto.js`, o cabeçalho ou o rodapé de `index.html`, ou o domínio. Ele recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html`; a regra `paginas` da verificação acusa quando você esquece. Para trocar de domínio (por exemplo, ao configurar um domínio próprio), mude a constante `DOMINIO` no topo do gerador e rode-o. Para trocar a imagem de compartilhamento, edite `scripts/compartilhar.svg`, gere um PNG de 1200×630 com outro nome (`compartilhar-v2.png`) e atualize o nome no gerador, na verificação e no `vercel.json`.
 
@@ -334,7 +343,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 2. ~~**SEO e compartilhamento**~~ — feito na feature `002-seo-compartilhamento` (título da aba, Open Graph com imagem, `robots.txt`, `sitemap.xml`, páginas `/ler/<livro>/<cap>/` e botão Compartilhar). Falta só enviar o sitemap ao Google Search Console, com a conta do responsável.
 3. **Domínio próprio** na Vercel e, se quiser, Vercel Web Analytics.
 4. **Novas rotas:** Elias e Eliseu, os reinos divididos de Israel e Judá, o exílio e o retorno, e as sete igrejas do Apocalipse. Os mapas de base `reino`, `mundo` e `mediterraneo` já servem para elas.
-5. **Plano de leitura** (por exemplo, a Bíblia em um ano), usando o mesmo sistema de capítulos lidos.
+5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
 6. **Busca por palavra** em todo o texto. Exigiria um índice e carregar cerca de 5 MB, então vale avaliar com cuidado.
 7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
 8. **Acessibilidade:** testar com leitor de tela, principalmente os mapas.
@@ -342,7 +351,8 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 
 ## 7. Limitações conhecidas
 
-- **Progresso de leitura:** fica no navegador. Se o leitor trocar de aparelho ou limpar os dados, perde o progresso.
+- **Progresso de leitura:** fica no navegador. Se o leitor trocar de aparelho ou limpar os dados, perde o progresso e o plano de leitura.
+- **Planos de leitura:** são divididos por número de capítulos, não pelo tamanho deles; um dia com o Salmo 119 é mais longo que os outros. Não há lembretes nem notificações.
 - **Fontes:** vêm do Google Fonts. Sem internet, o site usa fontes do sistema.
 - **Mapas desenhados:** os litorais foram traçados à mão, ponto a ponto, a partir de coordenadas aproximadas.
 - **Texto da ONBV:** a grafia de alguns nomes é diferente da mais comum (por exemplo "Galiléia" em alguns versículos). O site não altera o texto, por causa da licença.
