@@ -117,7 +117,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 - [X] T027 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras, < 10 s) e o roteiro completo do quickstart seção 2 (itens 1 a 17), incluindo acessibilidade (item 16) e revisão dos textos pelo guia de voz 5.4; commit
 - [X] T028 Enviar a branch e abrir o PR para a `main`
 - [X] T029 Conferir a prévia da Vercel (quickstart seção 3) com o console aberto; marcar no PR
-- [ ] T030 Com aprovação do responsável, fazer o merge na `main` e conferir a produção
+- [X] T030 Com aprovação do responsável, fazer o merge na `main` e conferir a produção
 
 ---
 
