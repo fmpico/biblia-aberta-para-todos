@@ -61,6 +61,25 @@ regra('estilos-inline', c => {
   return erros;
 });
 
+// C4 regra 2 — grupos da página de mapas na ordem da história (FR-015, data-model.md GRUPOS)
+const GRUPOS_ESPERADOS = ['Patriarcas', 'Êxodo e conquista', 'Reino', 'Jesus', 'Igreja'];
+regra('grupos', c => {
+  const { GRUPOS, ROUTES, ATLAS, MAPS } = c.mapas;
+  if (!Array.isArray(GRUPOS)) return ['GRUPOS não existe em js/mapas-dados.js'];
+  const erros = [];
+  const nomes = GRUPOS.map(g => g[0]);
+  if (nomes.join('|') !== GRUPOS_ESPERADOS.join('|')) erros.push(`grupos ${JSON.stringify(nomes)} ≠ ${JSON.stringify(GRUPOS_ESPERADOS)}`);
+  const ids = GRUPOS.flatMap(g => g[1]);
+  for (const id of Object.keys(ROUTES)) {
+    const n = ids.filter(x => x === id).length;
+    if (n !== 1) erros.push(`a rota ${id} aparece ${n} vez(es) em GRUPOS`);
+  }
+  for (const id of ids) if (!ROUTES[id]) erros.push(`GRUPOS cita a rota inexistente ${id}`);
+  const esperado = [...ids, ...Object.keys(ATLAS)];
+  if (MAPS.map(m => m.id).join('|') !== esperado.join('|')) erros.push('MAPS não segue a ordem de GRUPOS seguida do ATLAS');
+  return erros;
+});
+
 // C4 regra 4 — nenhum texto substituído pela revisão de copy (seção 5.3 do CLAUDE.md) pode voltar
 const TEXTOS_ANTIGOS = ['Sumário geral', '>Sumário<', 'Marcar capítulo como concluído', 'Capítulo concluído',
   'Pesquisar: João 3:16', 'Não reconheci o livro', 'Começar por Gênesis 1', 'Continuar a leitura',

@@ -121,17 +121,17 @@ qualquer tela com a CSP ativa
 
 ### Tests for User Story 4
 
-- [ ] T029 [US4] Acrescentar a regra `grupos` em `scripts/verificar.js`: `GRUPOS` existe, segue a ordem e os nomes de FR-015 e cobre cada id de `ROUTES` exatamente uma vez; `MAPS` segue essa ordem e termina com os itens de `ATLAS` (data-model.md, Grupo de mapas `GRUPOS`) (C4 regra 2); confirmar que falha hoje
+- [X] T029 [US4] Acrescentar a regra `grupos` em `scripts/verificar.js`: `GRUPOS` existe, segue a ordem e os nomes de FR-015 e cobre cada id de `ROUTES` exatamente uma vez; `MAPS` segue essa ordem e termina com os itens de `ATLAS` (data-model.md, Grupo de mapas `GRUPOS`) (C4 regra 2); confirmar que falha hoje
 
 ### Implementation for User Story 4
 
-- [ ] T030 [US4] Em `js/mapas-dados.js`, criar `GRUPOS` conforme research.md D5 antes de `MAPS` e reordenar `MAPS` por `GRUPOS` seguido de `ATLAS` (data-model.md, Grupo de mapas `GRUPOS`)
-- [ ] T031 [US4] Em `js/mapas-dados.js`, substituir `intro` de `mapa-exodo`, `mapa-abraao`, `mapa-davi`, `mapa-tribos` e `mapa-jerusalem` pelos textos de FR-016 (data-model.md, Rota `intro`)
-- [ ] T032 [US4] Em `js/mapas-dados.js`, ajustar `legend` (data-model.md, Rota `legend`): criar em `mapa-exodo` ("A maioria dos acampamentos não tem localização confirmada; a linha mostra uma rota possível, não estradas exatas.") e em `mapa-abraao` ("A linha segue o caminho mais provável pelos vales dos rios, não estradas exatas."); acrescentar "Fronteiras aproximadas." em `mapa-tribos` e `mapa-davi`; conferir que `mapa-jerusalem` mantém o aviso de Bezeta (FR-017)
-- [ ] T033 [US4] Em `maps()` de `js/mapas.js`: subtítulo de FR-014, um bloco com título por grupo de `GRUPOS` e o bloco final "Atlas histórico"; em `mapCard()`, etiquetas "Passo a passo" / "Atlas histórico" (FR-014, FR-015)
-- [ ] T034 [US4] Em `routeView()` de `js/mapas.js`, mostrar sempre a chave padrão de marcadores nas rotas com percurso e, quando houver `legend`, o texto ao lado (research.md D6)
-- [ ] T035 [P] [US4] Estilizar em `css/estilo.css` os títulos de grupo da página de mapas e a legenda com chave + texto, em 360 px
-- [ ] T036 [US4] Conferir que a página de cada livro (`book()` em `js/biblia.js`) lista os mapas na ordem de `MAPS` (Atos: Paulo 1, 2, 3, Roma); rodar `node scripts/verificar.js` (`grupos` e `textos-antigos` com `ok`) e quickstart.md itens 12 a 15; commit da fase
+- [X] T030 [US4] Em `js/mapas-dados.js`, criar `GRUPOS` conforme research.md D5 antes de `MAPS` e reordenar `MAPS` por `GRUPOS` seguido de `ATLAS` (data-model.md, Grupo de mapas `GRUPOS`)
+- [X] T031 [US4] Em `js/mapas-dados.js`, substituir `intro` de `mapa-exodo`, `mapa-abraao`, `mapa-davi`, `mapa-tribos` e `mapa-jerusalem` pelos textos de FR-016 (data-model.md, Rota `intro`)
+- [X] T032 [US4] Em `js/mapas-dados.js`, ajustar `legend` (data-model.md, Rota `legend`): criar em `mapa-exodo` ("A maioria dos acampamentos não tem localização confirmada; a linha mostra uma rota possível, não estradas exatas.") e em `mapa-abraao` ("A linha segue o caminho mais provável pelos vales dos rios, não estradas exatas."); acrescentar "Fronteiras aproximadas." em `mapa-tribos` e `mapa-davi`; conferir que `mapa-jerusalem` mantém o aviso de Bezeta (FR-017)
+- [X] T033 [US4] Em `maps()` de `js/mapas.js`: subtítulo de FR-014, um bloco com título por grupo de `GRUPOS` e o bloco final "Atlas histórico"; em `mapCard()`, etiquetas "Passo a passo" / "Atlas histórico" (FR-014, FR-015)
+- [X] T034 [US4] Em `routeView()` de `js/mapas.js`, mostrar sempre a chave padrão de marcadores nas rotas com percurso e, quando houver `legend`, o texto ao lado (research.md D6)
+- [X] T035 [P] [US4] Estilizar em `css/estilo.css` os títulos de grupo da página de mapas e a legenda com chave + texto, em 360 px
+- [X] T036 [US4] Conferir que a página de cada livro (`book()` em `js/biblia.js`) lista os mapas na ordem de `MAPS` (Atos: Paulo 1, 2, 3, Roma); rodar `node scripts/verificar.js` (`grupos` e `textos-antigos` com `ok`) e quickstart.md itens 12 a 15; commit da fase
 
 **Checkpoint**: mapas organizados pela história; avisos preservados
 

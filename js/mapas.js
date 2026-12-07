@@ -4,12 +4,12 @@
 function mapCard(m){
   const B=BASES[m.base];
   const pic=B.svg?`<div class="mini">${drawnSVG(B.svg)}</div>`:`<div class="mini"><img src="mapas/${m.base}-mini.jpg" alt="" loading="lazy"></div>`;
-  return`<a class="map" href="#${m.id}">${pic}<span class="tag">${m.rota?'Rota interativa':'Mapa'}</span><h3>${esc(m.t)}</h3></a>`;
+  return`<a class="map" href="#${m.id}">${pic}<span class="tag">${m.rota?'Passo a passo':'Atlas histórico'}</span><h3>${esc(m.t)}</h3></a>`;
 }
 function maps(){view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">Mapas bíblicos</h1>
- <p class="small">Siga as rotas passo a passo, com o versículo de cada lugar, ou amplie os mapas históricos.</p>
- <h2 class="t-sec sm">Rotas interativas</h2><div class="maps">${MAPS.filter(m=>m.rota).map(mapCard).join('')}</div>
- <h2 class="t-sec lg">Atlas histórico</h2><div class="maps">${MAPS.filter(m=>!m.rota).map(mapCard).join('')}</div>`}
+ <p class="small">Escolha uma história e siga o caminho passo a passo, com o versículo de cada lugar.</p>
+ ${GRUPOS.map(([g])=>`<h2 class="t-sec grupo">${esc(g)}</h2><div class="maps">${MAPS.filter(m=>m.g==g).map(mapCard).join('')}</div>`).join('')}
+ <h2 class="t-sec grupo">Atlas histórico</h2><p class="small">Mapas de William R. Shepherd (1923) para ampliar, com nomes em inglês.</p><div class="maps">${MAPS.filter(m=>!m.rota).map(mapCard).join('')}</div>`}
 
 // Visualizador com arrastar e ampliar
 function viewer(box,baseId,onScale){
@@ -54,7 +54,7 @@ function routeView(id){
     <div class="nav2"><button class="btn" id="pv">← Anterior</button><span id="pc" class="small"></span><button class="btn main" id="nx">Próximo →</button></div>
     <ol class="slist" id="sl">${R.S.map((s,i)=>`<li><button data-i="${i}"><b>${i+1}</b> ${esc(R.P[s[0]][0])}</button></li>`).join('')}</ol>
    </aside></div>
-  ${R.legend?`<div class="legend small"><span>${esc(R.legend)}</span></div>`:`<div class="legend small"><span><i class="lg ok"></i>Local provável</span><span><i class="lg unk"></i>Local incerto</span><span><i class="lg ln"></i>Percurso na ordem do relato</span></div>`}
+  <div class="legend small">${R.path.length?`<span><i class="lg ok"></i>Local provável</span><span><i class="lg unk"></i>Local incerto</span><span><i class="lg ln"></i>Percurso na ordem do relato</span>`:''}${R.legend?`<span class="lg-txt">${esc(R.legend)}</span>`:''}</div>
   <p class="small cred">Mapa: ${esc(B.cr)} Nomes e percursos em português acrescentados para este site.</p>
   <p class="small">Livros relacionados: ${related(R.books)}</p>`;
   const box=view.querySelector('.mv'),ov=box.querySelector('.ov');

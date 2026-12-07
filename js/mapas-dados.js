@@ -87,7 +87,7 @@ for(const k in BASES){const B=BASES[k];if(B.svg){[B.w,B.h]=drawnSize(B.svg);B.cr
 // c: 1 = local provável, 0 = local incerto
 const ROUTES={
  'mapa-exodo':{t:'O Êxodo e a peregrinação no deserto',base:'sinai',books:['exodo','numeros','deuteronomio','josue'],
-  intro:'Do Egito até a margem do Jordão: o caminho do povo de Israel, na ordem do relato. A maioria dos acampamentos não tem localização confirmada; a linha mostra uma rota possível, não estradas exatas.',
+  intro:'Um povo escravo sai do Egito, atravessa o mar e caminha 40 anos até a Terra Prometida. Siga cada parada, do primeiro acampamento à entrada em Canaã.',legend:'A maioria dos acampamentos não tem localização confirmada; a linha mostra uma rota possível, não estradas exatas.',
   P:{ram:['Ramessés',31.83,30.8,1],suc:['Sucote',32.1,30.55,1],eta:['Etã',32.33,30.44,0],mar:['Travessia do mar',32.45,30.22,0],mara:['Mara',32.88,29.47,0],elim:['Elim',33.05,29.2,0],sim:['Deserto de Sim',33.25,28.85,0],ref:['Refidim',33.62,28.67,0],sinai:['Monte Sinai',33.97,28.54,0],cades:['Cades-Barneia',34.43,30.62,1],ez:['Eziom-Geber',34.98,29.53,1],hor:['Monte Hor',35.4,30.32,0],edom:['',35.95,30.55],arnom:['Ribeiro de Arnom',35.78,31.45,1],nebo:['Monte Nebo',35.72,31.77,1],jer:['Jericó',35.44,31.87,1]},
   path:['ram','suc','eta','mar','mara','elim','sim','ref','sinai','cades','ez','hor','edom','arnom','nebo','jer'],
   S:[['ram','A saída do Egito','Depois da última praga, os israelitas deixam Ramessés, cidade do delta do Nilo onde tinham trabalhado como escravos.',['exodo',12,37,37]],
@@ -155,7 +155,7 @@ const ATLAS={
 const MED={ant:['Antioquia da Síria',36.16,36.2,1],sel:['Selêucia',35.93,36.12,1],tar:['Tarso',34.9,36.92,1],der:['Derbe',33.37,37.35,1],lis:['Listra',32.35,37.58,1],ico:['Icônio',32.49,37.87,1],pis:['Antioquia da Pisídia',31.19,38.31,1],gal:['Galácia e Frígia',31.9,38.9,1],mis:['',28.6,39.6],tro:['Trôade',26.16,39.75,1],sam:['',25.53,40.47],nea:['Neápolis',24.41,40.94,1],fil:['Filipos',24.29,41.01,1],anf:['',23.84,40.82],tes:['Tessalônica',22.94,40.64,1],ber:['Bereia',22.2,40.52,1,'l'],ate:['Atenas',23.73,37.98,1],cor:['Corinto',22.88,37.91,1,'l'],cen:['',23.0,37.88],efe:['Éfeso',27.34,37.94,1],ces:['Cesareia',34.89,32.5,1,'l'],jrs:['Jerusalém',35.23,31.78,1,'l'],ass:['',26.34,39.49],mit:['',26.55,39.1],qui:['',26.1,38.35],mil:['Mileto',27.28,37.53,1],cos:['',27.29,36.89],rod:['Rodes',28.23,36.44,1],pat:['',29.32,36.27],tir:['Tiro',35.2,33.27,1],ptl:['',35.08,32.92],sid:['Sidom',35.37,33.56,1],chn:['',33.8,35.95],mir:['Mirra',29.98,36.26,1],cni:['Cnido',27.37,36.69,1],sal:['',26.3,35.32],bon:['Bons Portos',24.79,34.9,1],cla:['',24.1,34.8],tem:['A tempestade',19.5,35.1,0],mal:['Malta',14.4,35.9,1],sir:['Siracusa',15.29,37.07,1],reg:['Régio',15.65,38.11,1],put:['Potéoli',14.12,40.82,1,'l'],rom:['Roma',12.48,41.9,1]};
 Object.assign(ROUTES,{
  'mapa-abraao':{t:'A caminhada de Abraão',base:'crescente',zoom:3.2,books:['genesis','hebreus'],
-  intro:'De Ur dos caldeus até a terra de Canaã: a jornada de fé de Abraão, na ordem do relato de Gênesis 11 a 25. A linha segue o caminho mais provável pelos vales dos rios, não estradas exatas.',
+  intro:'Deus chama Abraão a deixar tudo e partir sem saber para onde. Acompanhe a viagem de mais de 1.500 km, de Ur até Canaã.',legend:'A linha segue o caminho mais provável pelos vales dos rios, não estradas exatas.',
   P:{ur:['Ur dos caldeus',46.1,30.96,1],w1:['',44.4,32.6],w2:['',40.9,34.5],w3:['',39.6,35.6],har:['Harã',39.03,36.87,1],dam:['',36.3,33.5],siq:['Siquém',35.28,32.21,1],bet:['Betel',35.22,31.93,1,'l'],w4:['',34.8,31.1],w5:['',33.0,30.95],egi:['Egito',31.7,30.65,1],heb:['Hebrom (Manre)',35.1,31.53,1],da:['Dã',35.65,33.25,1],sal:['Salém / Moriá (Jerusalém)',35.23,31.78,1],sod:['Sodoma',35.42,31.05,0],ger:['Gerar',34.6,31.38,0,'l'],ber:['Berseba',34.8,31.25,1]},
   path:['ur','w1','w2','w3','har','dam','siq','bet','w4','w5','egi','w5','w4','bet','heb','da','sal','heb','sod','ger','ber','sal','ber','heb'],
   S:[['ur','A partida de Ur','Terá sai de Ur dos caldeus com o filho Abrão, a nora Sarai e o neto Ló, rumo a Canaã.',['genesis',11,31,31]],
@@ -209,8 +209,8 @@ Object.assign(ROUTES,{
    ['sir','Siracusa','Depois de três meses, partem em outro navio e param três dias em Siracusa.',['atos',28,11,12]],
    ['put','Potéoli','Em Potéoli encontram irmãos na fé e ficam uma semana com eles.',['atos',28,13,14]],
    ['rom','Roma','Por dois anos, Paulo recebe a todos na casa onde mora e anuncia o Reino de Deus sem impedimento.',['atos',28,30,31]]]},
- 'mapa-tribos':{t:'A divisão da terra entre as 12 tribos',legend:'Cores: território aproximado de cada tribo. A linha tracejada marca Dã no norte, para onde a tribo migrou depois (Juízes 18).',base:'tribos',zoom:1.6,books:['josue','juizes','numeros'],areas:true,
-  intro:'Como a terra de Canaã foi repartida entre as tribos de Israel, segundo Josué 13 a 19. As fronteiras são aproximadas. Toque numa tribo para ver o seu território e o texto de Josué.',
+ 'mapa-tribos':{t:'A divisão da terra entre as 12 tribos',legend:'Cores: território aproximado de cada tribo. A linha tracejada marca Dã no norte, para onde a tribo migrou depois (Juízes 18). Fronteiras aproximadas.',base:'tribos',zoom:1.6,books:['josue','juizes','numeros'],areas:true,
+  intro:'Toque numa tribo para ver a terra que ela recebeu e o texto de Josué que descreve as fronteiras.',
   P:{silo:['Siló',35.29,32.06,1],rub:['Rúben',35.85,31.65,1],gad:['Gade',35.85,32.1,1],mle:['Manassés (leste)',36.15,32.85,1],jud:['Judá',35.0,31.45,1],sim:['Simeão',34.72,31.15,1],ben:['Benjamim',35.3,31.86,1],dan:['Dã',34.88,31.92,1],efr:['Efraim',35.17,32.1,1],mlo:['Manassés (oeste)',35.17,32.42,1],iss:['Issacar',35.42,32.6,1],zeb:['Zebulom',35.3,32.76,1],ase:['Aser',35.18,33.08,1],naf:['Naftali',35.5,33.1,1],dn2:['Dã (norte)',35.68,33.38,1]},
   C:[['Tiro',35.2,33.27],['Dã',35.65,33.25],['Hazor',35.57,33.02],['Aco',35.08,32.92],['Dor',34.92,32.62],['Megido',35.18,32.58],['Bete-Seã',35.5,32.5],['Ramote-Gileade',35.95,32.55],['Jabes-Gileade',35.65,32.38],['Siquém',35.28,32.21],['Sucote',35.62,32.18],['Jope',34.75,32.05],['Betel',35.22,31.93],['Jericó',35.44,31.87],['Rabá',35.93,31.95],['Jerusalém',35.23,31.78],['Belém',35.2,31.7],['Asdode',34.65,31.75],['Gate',34.85,31.7],['Ascalom',34.55,31.66],['Laquis',34.85,31.56],['Hebrom',35.1,31.53],['Gaza',34.45,31.5],['Arade',35.12,31.28],['Berseba',34.8,31.24],
    ['Monte Hermom',35.86,33.42,'m'],['Monte Carmelo',35.05,32.73,'m'],['Monte Tabor',35.39,32.69,'m'],['Monte Gilboa',35.4,32.46,'m'],['Monte Ebal',35.27,32.24,'m'],['Monte Gerizim',35.27,32.19,'m'],['Monte Nebo',35.73,31.77,'m']],
@@ -319,8 +319,8 @@ Object.assign(BASES,{reino:{svg:'reino'},mundo:{svg:'mundo'},jerusalem:{svg:'jer
 for(const k of ['reino','mundo','jerusalem']){const B=BASES[k];[B.w,B.h]=drawnSize(B.svg);B.cr=k=='jerusalem'?'Planta desenhada para a Bíblia Aberta para Todos, simplificada e sem escala exata. A localização de vários lugares segue a tradição.':'Mapa desenhado para a Bíblia Aberta para Todos. Litorais simplificados; posições e fronteiras aproximadas.'}
 
 Object.assign(ROUTES,{
- 'mapa-davi':{t:'O reino de Davi e Salomão',legend:'Rosa: o reino no auge do governo de Saul. Verde: as terras dominadas por Davi e mantidas por Salomão. As faixas da Filístia e da Fenícia ficaram fora.',base:'reino',books:['1-samuel','2-samuel','1-reis','1-cronicas'],areas:true,zoom:1.7,
-  intro:'Do pequeno reino de Saul ao auge de Israel com Davi e Salomão. A cor mais forte mostra o reino de Saul; a mais clara, as terras dominadas por Davi. Fronteiras aproximadas.',
+ 'mapa-davi':{t:'O reino de Davi e Salomão',legend:'Rosa: o reino no auge do governo de Saul. Verde: as terras dominadas por Davi e mantidas por Salomão. As faixas da Filístia e da Fenícia ficaram fora. Fronteiras aproximadas.',base:'reino',books:['1-samuel','2-samuel','1-reis','1-cronicas'],areas:true,zoom:1.7,
+  intro:'Em duas gerações, Israel passa de um pequeno reino de tribos a uma potência do Egito ao Eufrates. Veja como isso aconteceu.',
   P:{saul:['Reino de Saul',35.35,32.35,1],davi:['Domínio de Davi',35.9,30.95,1],gil:['Monte Gilboa',35.4,32.46,1],heb:['Hebrom',35.1,31.53,1],jrs:['Jerusalém',35.23,31.78,1],dam:['Damasco',36.3,33.5,1],rab:['Rabá',35.93,31.95,1],dib:['Moabe',35.78,31.5,1],boz:['Bozra (Edom)',35.6,30.68,1],meg:['Megido',35.18,32.58,1],ez:['Eziom-Geber',34.98,29.53,1],da:['Dã',35.65,33.25,1]},
   A:{davi:'#cfd9a6',saul:'#e2a6b0'},
   AP:{davi:[[35.35,33.6],[36.9,33.6],[36.9,31.6],[36.5,30.6],[35.9,29.9],[35.02,29.4],[34.92,29.45],[34.6,30.0],[34.3,30.55],[34.2,30.95],[34.35,31.2],[34.55,31.45],[34.7,31.7],[34.8,32.05],[34.84,32.2],[34.84,32.33],[34.89,32.5],[34.94,32.7],[35.0,32.8],[35.15,33.0],[35.3,33.3]],
@@ -364,7 +364,7 @@ Object.assign(ROUTES,{
    ['sus','Susã','Na fortaleza de Susã, capital persa, vivem Neemias e a rainha Ester.',['neemias',1,1,1]],
    ['caf','Caftor','Deus lembra que trouxe os filisteus de Caftor, a ilha de Creta.',['amos',9,7,7]]]},
  'mapa-jerusalem':{t:'Jerusalém no tempo de Jesus',legend:'Área escura: a cidade murada no tempo de Jesus. Área clara tracejada: o bairro de Bezeta, cercado por um novo muro por volta de 41–44 d.C. Linha vermelha pontilhada: o túnel de Ezequias. Marcador vazado: localização tradicional ou incerta.',base:'jerusalem',books:['mateus','marcos','lucas','joao','atos'],zoom:2.2,
-  intro:'A cidade como era no século I: o templo reconstruído por Herodes, os palácios, os tanques e os lugares ligados aos últimos dias de Jesus. A área mais clara, ao norte, só foi cercada de muros alguns anos depois.',
+  intro:'Caminhe pela Jerusalém que Jesus conheceu: do templo ao Getsêmani, do Gólgota ao sepulcro vazio.',
   P:{tem:['Templo',607,600,1],por:['Alpendre de Salomão',648,560,1],pin:['Pináculo do Templo',652,668,0],bet:['Tanque de Betesda',584,410,1],sil:['Tanque de Siloé',557,892,1],gio:['Fonte de Giom',640,745,1],ant:['Fortaleza Antônia',539,461,1,'l'],her:['Palácio de Herodes',328,700,1,'l'],cai:['Casa de Caifás',395,815,0,'l'],cen:['Cenáculo',352,872,0,'l'],get:['Getsêmani',728,540,0],oli:['Monte das Oliveiras',800,640,1],gol:['Gólgota',430,388,0],sep:['Horto do Sepulcro',398,350,0,'l'],hin:['Vale de Hinom',450,965,1]},
   path:[],
   S:[['tem','O templo de Herodes','Aos doze anos, Jesus é encontrado no templo, sentado entre os mestres, ouvindo e fazendo perguntas.',['lucas',2,46,47]],
@@ -387,5 +387,14 @@ Object.assign(ROUTES,{
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
-const MAPS=[...Object.entries(ROUTES).map(([id,r])=>({id,t:r.t,b:r.books,base:r.base,rota:true})),...Object.entries(ATLAS).map(([id,a])=>({id,t:a.t,b:a.books,base:a.base}))];
+// Grupos da página de mapas, na ordem da história. Uma rota nova entra no grupo do seu período.
+const GRUPOS=[
+ ['Patriarcas',['mapa-mundo-at','mapa-abraao']],
+ ['Êxodo e conquista',['mapa-exodo','mapa-tribos']],
+ ['Reino',['mapa-davi']],
+ ['Jesus',['mapa-jesus','mapa-jerusalem']],
+ ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
+];
+// Lista de cartões: rotas na ordem de GRUPOS (cada uma sabe seu grupo), depois o atlas histórico
+const MAPS=[...GRUPOS.flatMap(([g,ids])=>ids.map(id=>{const r=ROUTES[id];return{id,t:r.t,b:r.books,base:r.base,rota:true,g}})),...Object.entries(ATLAS).map(([id,a])=>({id,t:a.t,b:a.books,base:a.base}))];
 

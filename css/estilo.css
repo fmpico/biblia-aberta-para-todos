@@ -101,7 +101,8 @@ footer{border-top:1px solid var(--line)}
 /* Classes que substituem os antigos estilos inline (a CSP não libera style=) */
 .t-livros{font-size:44px;margin-bottom:22px}
 .t-sec{font-size:28px;margin-top:26px}
-.t-sec.sm{margin-top:22px}.t-sec.lg{margin-top:30px}
+.t-sec.grupo{margin-top:30px}.t-sec.grupo:first-of-type{margin-top:22px}
+.lg-txt{flex-basis:100%;max-width:60em}
 .sub{margin-bottom:18px}.sub.sm{margin-bottom:10px}
 .pager{display:flex;gap:10px}
 .p-acao{margin-top:20px}
