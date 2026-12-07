@@ -182,8 +182,9 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
   título e narração, sem o versículo; o versículo MUST estar logo em seguida no conteúdo, para ser lido
   com um comando.
 - **FR-012**: O desenho de cada mapa MUST ser apresentado ao leitor de tela como uma imagem com resumo
-  curto; os rótulos e marcadores do desenho MUST não ser lidos um a um, exceto os que funcionam como
-  botões (lugares e áreas que mudam o passo), que MUST ter nome e ser alcançáveis pelo teclado.
+  curto; os rótulos e marcadores do desenho MUST não ser lidos um a um. Os lugares e áreas que mudam o
+  passo ao toque MUST ter equivalente com nome e alcançável pelo teclado: o botão do passo na lista de
+  passos.
 - **FR-013**: Os controles do mapa (passo anterior, próximo, zoom, mapa inteiro) MUST funcionar pelo
   teclado, com nome e foco visível; as setas MUST continuar mudando o passo quando o mapa tem o foco.
 - **FR-014**: Cada mapa do atlas de Shepherd MUST ter descrição em texto em português (época e região
