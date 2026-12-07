@@ -89,16 +89,21 @@ const fmt=n=>n.toLocaleString('pt-BR');
 function capa(){
   const cta=document.getElementById('heroCta'),st=document.getElementById('heroStats');
   const n=done.size,dest=destinoContinuar(),mapas=`<a class="btn alt" href="#mapas">Explorar os mapas</a>`;
+  // Plano em andamento: leitura de hoje e "Continuar" com o mesmo peso; sem plano, convite (FR-008, FR-009)
+  const pc=capaDoPlano(),convite=pc.hoje?'':`<a class="first" href="#planos">Conheça os planos de leitura</a>`;
+  document.getElementById('heroPlano').innerHTML=pc.html;
+  const continuar=dest&&dest!=pc.hoje?`<a class="btn main" href="#${esc(dest)}">Continuar: ${esc(nomeCap(dest))}</a>`:'';
+  const hoje=pc.hoje?`<a class="btn main" href="#${esc(pc.hoje)}">Ler a leitura de hoje</a>`:'';
   if(n>=TOTAL){
     st.textContent='Você leu a Bíblia inteira! Que tal começar de novo?';
-    cta.innerHTML=`<a class="btn main" href="#genesis-1">Começar de novo</a>${mapas}`;return;
+    cta.innerHTML=`${hoje}<a class="btn main" href="#genesis-1">Começar de novo</a>${mapas}${convite}`;return;
   }
   if(n){const p=Math.floor(n/TOTAL*100);
     st.innerHTML=`Você já leu <b>${fmt(n)}</b> capítulo${n==1?'':'s'} (${p?p+'%':'menos de 1%'} da Bíblia)`}
   else st.innerHTML=`<b>${BOOKS.length}</b> livros · <b>${fmt(TOTAL)}</b> capítulos · <b>${Object.keys(ROUTES).length}</b> mapas interativos`;
-  cta.innerHTML=dest?`<a class="btn main" href="#${esc(dest)}">Continuar: ${esc(nomeCap(dest))}</a>${mapas}`
+  cta.innerHTML=pc.hoje||dest?`${hoje}${continuar}${mapas}${convite}`
     :`<a class="btn main" href="#genesis-1">Começar a ler</a>${mapas}
-    <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>`;
+    <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>${convite}`;
 }
 // Título da aba: o nome da tela seguido do nome do site; hash desconhecido cai na capa, como a tela
 const SITE='Bíblia Aberta para Todos';

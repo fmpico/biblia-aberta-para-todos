@@ -72,10 +72,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: com um plano começado, abrir a capa: bloco "Leitura de hoje" e os botões corretos (quickstart itens 1 e 8).
 
-- [ ] T014 [US2] Em `capa()` de `js/biblia.js` (com a montagem do bloco em `js/planos.js`), com plano em andamento: bloco "Leitura de hoje · <nome>", "Dia N de T", capítulos do dia e, no `.cta`, "Ler a leitura de hoje" e "Continuar: <livro cap>" com a mesma classe; só o primeiro quando apontam para o mesmo capítulo (research.md D7; FR-008)
-- [ ] T015 [US2] Sem plano, acrescentar à capa o link "Conheça os planos de leitura" (FR-009); com plano concluído, parabéns e convite para outro plano
-- [ ] T016 [P] [US2] Em `css/estilo.css`, estilos do bloco "Leitura de hoje" sobre o fundo azul da capa, com contraste AA e quebra correta em 360 px
-- [ ] T017 [US2] Conferir os itens 1 e 8 do quickstart (1280 e 360 px, dois temas); commit da fase
+- [X] T014 [US2] Em `capa()` de `js/biblia.js` (com a montagem do bloco em `js/planos.js`), com plano em andamento: bloco "Leitura de hoje · <nome>", "Dia N de T", capítulos do dia e, no `.cta`, "Ler a leitura de hoje" e "Continuar: <livro cap>" com a mesma classe; só o primeiro quando apontam para o mesmo capítulo (research.md D7; FR-008)
+- [X] T015 [US2] Sem plano, acrescentar à capa o link "Conheça os planos de leitura" (FR-009); com plano concluído, parabéns e convite para outro plano
+- [X] T016 [P] [US2] Em `css/estilo.css`, estilos do bloco "Leitura de hoje" sobre o fundo azul da capa, com contraste AA e quebra correta em 360 px
+- [X] T017 [US2] Conferir os itens 1 e 8 do quickstart (1280 e 360 px, dois temas); commit da fase
 
 **Checkpoint**: a capa mostra o plano.
 

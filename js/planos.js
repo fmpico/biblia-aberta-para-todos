@@ -176,3 +176,13 @@ function confirmar(texto,sim,acao,origem){
   box.querySelector('.confirma').onkeydown=e=>{if(e.key=='Escape')fechar()};
   document.getElementById('confSim').focus();
 }
+
+// ---- Capa (FR-008, FR-009) --------------------------------------------------------------
+// Devolve o bloco "Leitura de hoje" e o capítulo de destino; plano concluído traz parabéns e convite.
+function capaDoPlano(){
+  const p=planoAtual();if(!p)return{html:'',hoje:null};
+  const d=diaAtual(p);
+  if(d>=p.dias)return{html:`<p class="hoje">Você concluiu ${esc(p.t)}! <a href="#planos">Que tal escolher outro plano?</a></p>`,hoje:null};
+  return{hoje:primeiroNaoLido(p,d),html:`<div class="hoje"><p class="hoje-t">Leitura de hoje · <a href="#plano-${p.id}">${esc(p.t)}</a></p>
+  <p class="hoje-d">Dia ${d+1} de ${p.dias}</p>${listaDoDia(p,d)}</div>`};
+}
