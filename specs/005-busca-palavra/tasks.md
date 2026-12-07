@@ -94,7 +94,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T018 [P] Atualizar `CLAUDE.md`: seção 2 (busca por palavra), 3.2 (`js/busca.js` na árvore e na ordem dos scripts), 3.3 (rotas `#busca-…` e `#<livro>-<cap>.<v>`), 3.6 (regra `busca`), 6 (item 6 concluído) e 7 (limitações: sem notas, títulos, sinônimos nem raiz das palavras; primeira busca baixa o texto completo)
+- [X] T018 [P] Atualizar `CLAUDE.md`: seção 2 (busca por palavra), 3.2 (`js/busca.js` na árvore e na ordem dos scripts), 3.3 (rotas `#busca-…` e `#<livro>-<cap>.<v>`), 3.6 (regra `busca`), 6 (item 6 concluído) e 7 (limitações: sem notas, títulos, sinônimos nem raiz das palavras; primeira busca baixa o texto completo)
 - [ ] T019 Rodar `node scripts/verificar.js` ("Tudo certo"), commit, push da branch e PR para a `main`
 - [ ] T020 Conferir a prévia da Vercel pelo quickstart.md seção 7 (CSP real, console limpo) e marcar no PR
 - [ ] T021 Depois da aprovação do responsável: merge na `main`, conferir a produção em `https://www.bibliaparatodos.casa/#busca-amor` e apagar a branch
