@@ -43,7 +43,8 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 - [ ] T004 Atualizar `scripts/verificar.js` para extrair `RAW` de `js/texto.js` (não mais de `js/biblia.js`) e acrescentar `js/texto.js` à varredura de `estilos-inline`; rodar `node scripts/verificar.js` (todas as regras `ok`)
 - [ ] T005 Conferir no navegador que nada mudou: capa, `#joao-3` (notas clicáveis, versaletes), `#salmos-23` (poesia e título), pesquisa "Jo 3:16" e uma rota; console sem erros
 - [ ] T006 Criar `scripts/gerar-paginas.js` (Node 18+, sem dependências) com a constante `DOMINIO` (data-model.md `Domínio de produção.DOMINIO`), carregamento de `js/texto.js` num escopo isolado via `new Function`, leitura de `data/*.json`, escrita determinística com LF e resumo no formato de contracts/interface.md C5; nesta fase ele ainda não gera nada
-- [ ] T007 Expor em `scripts/gerar-paginas.js` funções reutilizáveis pela verificação (`module.exports` com a geração em memória de cada arquivo), e executar a gravação só quando rodado direto (`require.main === module`)
+- [ ] T007 Marcar em `index.html` o cabeçalho (`<!-- cabecalho:inicio/fim -->`) e o rodapé (`<!-- rodape:inicio/fim -->`); trocar os links do cabeçalho por endereços absolutos (`/#sumario`, `/#mapas`) e dar ao formulário `action="/" method="get"` e ao campo `name="q"` (research.md D12, contracts/interface.md C4); conferir no navegador que logo, "Livros", "Mapas" e a pesquisa continuam sem recarregar a página
+- [ ] T008 Expor em `scripts/gerar-paginas.js` funções reutilizáveis pela verificação (`module.exports` com a geração em memória de cada arquivo), e executar a gravação só quando rodado direto (`require.main === module`)
 
 **Checkpoint**: leitor igual ao de antes; gerador e verificação compartilham o mesmo código de texto
 
@@ -57,8 +58,8 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Criar `tituloTela(h)` em `js/biblia.js` com os textos de contracts/interface.md C2 e as regras de data-model.md `Tela.tituloAba` (capa, livro, capítulo, `mapas`, `ROUTES[h].t`, `ATLAS[h].t`, hash inválido → capa) e chamá-la em `route()` antes de carregar o texto
-- [ ] T009 [US1] Conferir no navegador os itens 1 a 5 do quickstart.md (inclusive voltar e avançar e `1 Samuel 3`, `Judas 1`), em 1280 px e 360 px; commit da fase
+- [ ] T009 [US1] Criar `tituloTela(h)` em `js/biblia.js` com os textos de contracts/interface.md C2 e as regras de data-model.md `Tela.tituloAba` (capa, livro, capítulo, `mapas`, `ROUTES[h].t`, `ATLAS[h].t`, hash inválido → capa) e chamá-la em `route()` antes de carregar o texto
+- [ ] T010 [US1] Conferir no navegador os itens 1 a 5 do quickstart.md (inclusive voltar e avançar e `1 Samuel 3`, `Judas 1`), em 1280 px e 360 px; depois percorrer no navegador headless todas as telas (capa, 66 livros, 1.189 capítulos, `mapas`, 11 rotas, 7 atlas) e comparar cada `document.title` com o esperado (SC-001); commit da fase
 
 **Checkpoint**: História 1 funcionando e conferida
 
@@ -73,15 +74,15 @@ merge, quickstart.md seção 4
 
 ### Tests for User Story 2
 
-- [ ] T010 [US2] Acrescentar a regra `metadados` em `scripts/verificar.js` (research.md D10): título, descrição ≤ 160 caracteres, `canonical`, tags Open Graph e do X em `index.html` com os valores de data-model.md `Metadados de compartilhamento`; `compartilhar-v1.png` existe, é PNG 1200×630 (lido do cabeçalho IHDR) e tem menos de 300 KB; confirmar que falha
+- [ ] T011 [US2] Acrescentar a regra `metadados` em `scripts/verificar.js` (research.md D10): título, descrição ≤ 160 caracteres, `canonical`, tags Open Graph e do X em `index.html` com os valores de data-model.md `Metadados de compartilhamento`; `compartilhar-v1.png` existe, é PNG 1200×630 (lido do cabeçalho IHDR) e tem menos de 300 KB; confirmar que falha
 
 ### Implementation for User Story 2
 
-- [ ] T011 [P] [US2] Desenhar `scripts/compartilhar.svg` (1200×630) conforme research.md D8 e FR-007: fundo azul-escuro da capa, ilustração da Bíblia aberta com a fita dourada (reaproveitando o desenho de `index.html`), nome do site e a frase "A Bíblia inteira, em linguagem de hoje", com o essencial dentro do quadrado central de 630×630
-- [ ] T012 [US2] Gerar `compartilhar-v1.png` a partir de `scripts/compartilhar.svg` no navegador headless (fontes do site carregadas), conferir tamanho < 300 KB e ver a imagem inteira e o recorte quadrado
-- [ ] T013 [US2] Gerar no `scripts/gerar-paginas.js` o bloco de metadados da página inicial (contracts/interface.md C3, textos de C2) e substituí-lo em `index.html` entre `<!-- metadados:inicio -->` e `<!-- metadados:fim -->` (criar os marcadores no lugar de `<title>` e da `description` atuais)
-- [ ] T014 [US2] Acrescentar em `vercel.json` cache longo e `immutable` para `/compartilhar-v1.png`, como em `/mapas/(.*)`
-- [ ] T015 [US2] Rodar o gerador e `node scripts/verificar.js` (`metadados` ok); conferir no navegador que a capa continua igual e sem erros; commit da fase
+- [ ] T012 [P] [US2] Desenhar `scripts/compartilhar.svg` (1200×630) conforme research.md D8 e FR-007: fundo azul-escuro da capa, ilustração da Bíblia aberta com a fita dourada (reaproveitando o desenho de `index.html`), nome do site e a frase "A Bíblia inteira, em linguagem de hoje", com o essencial dentro do quadrado central de 630×630
+- [ ] T013 [US2] Gerar `compartilhar-v1.png` a partir de `scripts/compartilhar.svg` no navegador headless (fontes do site carregadas), conferir tamanho < 300 KB e ver a imagem inteira e o recorte quadrado
+- [ ] T014 [US2] Gerar no `scripts/gerar-paginas.js` o bloco de metadados da página inicial (contracts/interface.md C3, textos de C2) e substituí-lo em `index.html` entre `<!-- metadados:inicio -->` e `<!-- metadados:fim -->` (criar os marcadores no lugar de `<title>` e da `description` atuais)
+- [ ] T015 [US2] Acrescentar em `vercel.json` cache longo e `immutable` para `/compartilhar-v1.png`, como em `/mapas/(.*)`
+- [ ] T016 [US2] Rodar o gerador e `node scripts/verificar.js` (`metadados` ok); conferir no navegador que a capa continua igual e sem erros; commit da fase
 
 **Checkpoint**: Histórias 1 e 2 funcionando
 
@@ -96,14 +97,14 @@ merge, quickstart.md seção 4
 
 ### Tests for User Story 3
 
-- [ ] T016 [US3] Acrescentar a regra `sitemap` em `scripts/verificar.js` (research.md D10, data-model.md `Mapa do site e robots`): endereços começam pelo `DOMINIO`, sem `#`, cada um corresponde a um arquivo existente; `robots.txt` aponta para `<DOMINIO>/sitemap.xml`; `404.html` existe; confirmar que falha
+- [ ] T017 [US3] Acrescentar a regra `sitemap` em `scripts/verificar.js` (research.md D10, data-model.md `Mapa do site e robots`): endereços começam pelo `DOMINIO`, sem `#`, cada um corresponde a um arquivo existente; `robots.txt` aponta para `<DOMINIO>/sitemap.xml`; `404.html` existe; confirmar que falha
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Gerar `robots.txt` e `sitemap.xml` em `scripts/gerar-paginas.js` (por ora só com `<DOMINIO>/`), conforme research.md D9
-- [ ] T018 [P] [US3] Criar `404.html` sem JavaScript, com o cabeçalho, o rodapé e os textos de contracts/interface.md C2, usando caminhos absolutos para CSS, fontes e favicon
-- [ ] T019 [P] [US3] Acrescentar `"trailingSlash": true` em `vercel.json` e confirmar que a regra `vercel` de `scripts/verificar.js` continua aceitando o arquivo
-- [ ] T020 [US3] Incluir `404.html` na varredura de `estilos-inline` em `scripts/verificar.js`; rodar o gerador e a verificação (todas `ok`); abrir `404.html` no navegador em 360 px; commit da fase
+- [ ] T018 [US3] Gerar `robots.txt` e `sitemap.xml` em `scripts/gerar-paginas.js` (por ora só com `<DOMINIO>/`), conforme research.md D9
+- [ ] T019 [US3] Gerar `404.html` em `scripts/gerar-paginas.js`, sem JavaScript, com o cabeçalho e o rodapé copiados de `index.html` (T007) e os textos de contracts/interface.md C2, usando caminhos absolutos para CSS, fontes e favicon; incluí-la na comparação da regra `paginas` quando ela existir (T023)
+- [ ] T020 [P] [US3] Acrescentar `"trailingSlash": true` em `vercel.json` e confirmar que a regra `vercel` de `scripts/verificar.js` continua aceitando o arquivo
+- [ ] T021 [US3] Incluir `404.html` na varredura de `estilos-inline` em `scripts/verificar.js`; rodar o gerador e a verificação (todas `ok`); abrir `404.html` no navegador em 360 px; commit da fase
 
 **Checkpoint**: Histórias 1 a 3 funcionando
 
@@ -118,21 +119,21 @@ merge, quickstart.md seção 4
 
 ### Governança
 
-- [ ] T021 [US4] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (research.md D11): o Princípio II passa a permitir páginas estáticas geradas por script local a partir de `data/`, commitadas e publicadas sem build, mantendo o hash como navegação do leitor; atualizar a data de emenda e registrar o relatório de impacto na mensagem do commit; commit isolado
+- [ ] T022 [US4] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (research.md D11): o Princípio II passa a permitir páginas estáticas geradas por script local a partir de `data/`, commitadas e publicadas sem build, mantendo o hash como navegação do leitor; atualizar a data de emenda e registrar o relatório de impacto na mensagem do commit; commit isolado
 
 ### Tests for User Story 4
 
-- [ ] T022 [US4] Acrescentar a regra `paginas` em `scripts/verificar.js` (research.md D10): gera em memória as 1.189 páginas, o `sitemap.xml`, o `robots.txt` e o bloco de metadados, e compara com o disco ignorando CRLF/LF; acusa arquivos faltando, sobrando ou diferentes; estender `estilos-inline` a `ler/` acusando também qualquer `<script>`; confirmar que falha
+- [ ] T023 [US4] Acrescentar a regra `paginas` em `scripts/verificar.js` (research.md D10): gera em memória as 1.189 páginas, o `sitemap.xml`, o `robots.txt` e o bloco de metadados, e compara com o disco ignorando CRLF/LF; acusa arquivos faltando, sobrando ou diferentes; estender `estilos-inline` a `ler/` acusando também qualquer `<script>`; confirmar que falha
 
 ### Implementation for User Story 4
 
-- [ ] T023 [US4] Gerar em `scripts/gerar-paginas.js` a página de capítulo conforme contracts/interface.md C4 e data-model.md (`Página de capítulo.caminho`, `.titulo`, `.descricao`, `.texto`, `.anterior`, `.seguinte`, `.leitor`; `Metadados de compartilhamento` da coluna "Página de capítulo"), com cabeçalho e rodapé iguais aos de `index.html`, apagando e recriando `ler/` a cada execução (FR-015)
-- [ ] T024 [US4] Acrescentar ao `sitemap.xml` os 1.189 endereços de capítulo na ordem da Bíblia (total 1.190)
-- [ ] T025 [P] [US4] Acrescentar em `css/estilo.css` o que a página gerada precisar além das classes atuais (ações da página `/ler/`), sem estilos inline
-- [ ] T026 [US4] Rodar `node scripts/gerar-paginas.js` duas vezes e confirmar que a segunda não muda nada (`git status`); rodar `node scripts/verificar.js` (`paginas` ok)
-- [ ] T027 [P] [US4] Ler `?q=` em `js/iniciar.js` ao carregar (research.md D5, data-model.md `Pesquisa vinda de fora.q`): termo não vazio preenche `#q` e chama `search()`; depois remove `?q=` com `history.replaceState`, mantendo o hash
-- [ ] T028 [US4] Acrescentar o botão "Compartilhar" na tela de capítulo em `js/biblia.js` e seus eventos (research.md D6, estados em data-model.md `Compartilhamento a partir do leitor`, textos de contracts/interface.md C2), com região `aria-live` para "Link copiado" e o campo de cópia manual; estilos em `css/estilo.css` (44 px, contraste AA nos dois temas)
-- [ ] T029 [US4] Conferir no navegador os itens 6 a 17 do quickstart.md, em 1280 px e 360 px, temas claro e escuro, com JavaScript ligado e desligado em `/ler/joao/3/`; medir o contraste do botão novo; commit da fase (incluindo `ler/`, `sitemap.xml` e `robots.txt` gerados)
+- [ ] T024 [US4] Gerar em `scripts/gerar-paginas.js` a página de capítulo conforme contracts/interface.md C4 e data-model.md (`Página de capítulo.caminho`, `.titulo`, `.descricao`, `.texto`, `.anterior`, `.seguinte`, `.leitor`; `Metadados de compartilhamento` da coluna "Página de capítulo"), com cabeçalho e rodapé copiados dos marcadores de `index.html` (T007, research.md D12), apagando e recriando `ler/` a cada execução (FR-015)
+- [ ] T025 [US4] Acrescentar ao `sitemap.xml` os 1.189 endereços de capítulo na ordem da Bíblia (total 1.190)
+- [ ] T026 [P] [US4] Acrescentar em `css/estilo.css` o que a página gerada precisar além das classes atuais (ações da página `/ler/`), sem estilos inline
+- [ ] T027 [US4] Rodar `node scripts/gerar-paginas.js` duas vezes e confirmar que a segunda não muda nada (`git status`); rodar `node scripts/verificar.js` (`paginas` ok)
+- [ ] T028 [P] [US4] Ler `?q=` em `js/iniciar.js` ao carregar (research.md D5, data-model.md `Pesquisa vinda de fora.q`): termo não vazio preenche `#q` e chama `search()`; depois remove `?q=` com `history.replaceState`, mantendo o hash
+- [ ] T029 [US4] Acrescentar o botão "Compartilhar" na tela de capítulo em `js/biblia.js` e seus eventos (research.md D6, estados em data-model.md `Compartilhamento a partir do leitor`, textos de contracts/interface.md C2), com região `aria-live` para "Link copiado" e o campo de cópia manual; estilos em `css/estilo.css` (44 px, contraste AA nos dois temas)
+- [ ] T030 [US4] Conferir no navegador os itens 6 a 17 do quickstart.md, em 1280 px e 360 px, temas claro e escuro, com JavaScript ligado e desligado em `/ler/joao/3/`; medir o contraste do botão novo; commit da fase (incluindo `ler/`, `sitemap.xml` e `robots.txt` gerados)
 
 **Checkpoint**: todas as histórias funcionando e conferidas localmente
 
@@ -140,11 +141,11 @@ merge, quickstart.md seção 4
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T030 Atualizar `CLAUDE.md`: estrutura de arquivos (`js/texto.js`, `ler/`, `404.html`, `robots.txt`, `sitemap.xml`, `compartilhar-v1.png`, `scripts/gerar-paginas.js`, `scripts/compartilhar.svg`, `.gitattributes`), ordem dos scripts, rota `/ler/<livro>/<cap>/` e `/?q=` na seção 3.3, quando rodar o gerador (contracts/interface.md C5) na seção 3.6, onde trocar o domínio, e o item 2 da seção 6 como concluído
-- [ ] T031 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras `ok`, < 10 s) e repassar a seção 2 inteira do quickstart.md; revisar os textos novos pelo guia de voz; commit
-- [ ] T032 Enviar a branch `002-seo-compartilhamento` ao GitHub e abrir o pull request para a `main`
-- [ ] T033 Conferir a prévia da Vercel pela seção 3 do quickstart.md (cabeçalhos, `X-Robots-Tag: noindex`, redirecionamento com barra, 404, `robots.txt`, 1.190 endereços no sitemap, imagem com cache longo) e no navegador com console limpo; marcar no PR
-- [ ] T034 Com aprovação do responsável, fazer o merge na `main` e conferir a produção pela seção 4 do quickstart.md (sitemap com amostra de 20 endereços com resposta 200; prévias em 3 validadores ou aplicativos)
+- [ ] T031 Atualizar `CLAUDE.md`: estrutura de arquivos (`js/texto.js`, `ler/`, `404.html`, `robots.txt`, `sitemap.xml`, `compartilhar-v1.png`, `scripts/gerar-paginas.js`, `scripts/compartilhar.svg`, `.gitattributes`), ordem dos scripts, rota `/ler/<livro>/<cap>/` e `/?q=` na seção 3.3, quando rodar o gerador (contracts/interface.md C5) na seção 3.6, onde trocar o domínio, e o item 2 da seção 6 como concluído
+- [ ] T032 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras `ok`, < 10 s) e repassar a seção 2 inteira do quickstart.md; revisar os textos novos pelo guia de voz; commit
+- [ ] T033 Enviar a branch `002-seo-compartilhamento` ao GitHub e abrir o pull request para a `main`
+- [ ] T034 Conferir a prévia da Vercel pela seção 3 do quickstart.md (cabeçalhos, `X-Robots-Tag: noindex`, redirecionamento com barra, 404, `robots.txt`, 1.190 endereços no sitemap, imagem com cache longo); testar com `curl` todos os 1.190 endereços do sitemap trocando o domínio pelo da prévia, todos com resposta 200 (SC-008) e no navegador com console limpo; marcar no PR
+- [ ] T035 Com aprovação do responsável, fazer o merge na `main` e conferir a produção pela seção 4 do quickstart.md (sitemap com amostra de 20 endereços com resposta 200; prévias em 3 validadores ou aplicativos)
 
 ---
 
@@ -157,7 +158,7 @@ merge, quickstart.md seção 4
 - **US1 (Fase 3)**: depende só de T002–T005 (o título usa `BY` e `ROUTES`); pode vir antes do gerador
 - **US2 (Fase 4)**: depende da Fase 2 (gerador)
 - **US3 (Fase 5)**: depende da Fase 2; usa o `DOMINIO`
-- **US4 (Fase 6)**: depende das Fases 2, 4 (metadados e imagem) e 5 (sitemap); T021 antes de tudo na fase
+- **US4 (Fase 6)**: depende das Fases 2, 4 (metadados e imagem) e 5 (sitemap); T022 antes de tudo na fase
 - **Polish (Fase 7)**: depende de todas as histórias
 
 ### Within Each User Story
@@ -168,19 +169,19 @@ merge, quickstart.md seção 4
 
 ### Parallel Opportunities
 
-- T011 (SVG) em paralelo com T010 e T013
-- T018 (404) e T019 (`vercel.json`) em paralelo
-- T025 (CSS), T027 (`iniciar.js`) em paralelo com T023 (gerador)
+- T012 (SVG) em paralelo com T011 e T014
+- T020 (`vercel.json`) em paralelo com T018 e T019
+- T026 (CSS), T028 (`iniciar.js`) em paralelo com T024 (gerador)
 
 ---
 
 ## Parallel Example: User Story 4
 
 ```text
-Depois de T022:
-  T023 gerador das páginas (scripts/gerar-paginas.js)
-  T025 estilos da página gerada (css/estilo.css)
-  T027 pesquisa vinda de ?q= (js/iniciar.js)
+Depois de T023:
+  T024 gerador das páginas (scripts/gerar-paginas.js)
+  T026 estilos da página gerada (css/estilo.css)
+  T028 pesquisa vinda de ?q= (js/iniciar.js)
 ```
 
 ---
@@ -208,4 +209,4 @@ Depois de T022:
 - Nunca editar `ler/`, `sitemap.xml`, `robots.txt` nem o bloco de metadados de `index.html` à mão:
   rodar o gerador
 - `data/` não muda em nenhuma tarefa (Princípio III)
-- Commit ao fim de cada fase; push só em T032
+- Commit ao fim de cada fase; push só em T033

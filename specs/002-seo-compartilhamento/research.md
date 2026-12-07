@@ -48,9 +48,8 @@ de implementação levantados na leitura do código e da spec.
 ## D4. Página de capítulo
 
 - **Decisão:** HTML estático com o mesmo `<head>` de fontes e `/css/estilo.css` (caminhos
-  absolutos), o mesmo cabeçalho (logo para `/`, pesquisa, "Livros" para `/#sumario`, "Mapas" para
-  `/#mapas`), `<article class="read">` com o capítulo montado por `verses(..., 'link')`, notas com
-  âncoras `n0…`, e uma barra de ações com "Ler no leitor" (`/#<livro>-<cap>`, onde se marca como
+  absolutos), o cabeçalho e o rodapé copiados de `index.html` entre marcadores (D12), `<article class="read">` com o capítulo montado por `verses(..., 'link')`, notas com
+  âncoras `n0…`, e uma barra de ações com "Abrir no leitor do site" (`/#<livro>-<cap>`, onde se marca como
   lido), capítulo anterior e seguinte (atravessando livros, pela `ORDEM`) e "Mapas bíblicos". O
   rodapé é o mesmo do site, com os créditos completos em `<details>`. Nenhum `<script>`.
 - **Metadados:** `<title>` "João 3 · Bíblia Aberta para Todos"; `description` com o começo do
@@ -136,3 +135,15 @@ de implementação levantados na leitura do código e da spec.
   permitidas para buscadores e compartilhamento; a navegação do leitor continua por hash." O
   relatório de impacto da emenda vai na mensagem do commit.
 - **Motivo:** FR-014c.
+
+## D12. Cabeçalho e rodapé num lugar só (achado U1 da análise)
+
+- **Decisão:** `index.html` ganha os marcadores `<!-- cabecalho:inicio/fim -->` e
+  `<!-- rodape:inicio/fim -->`; o gerador copia esses trechos para as páginas `ler/` e para a
+  `404.html`, que passa a ser gerada também. Para o mesmo cabeçalho servir às duas páginas, os
+  links de `index.html` ficam absolutos (`/#sumario`, `/#mapas`) e o formulário ganha
+  `action="/" method="get"` e `name="q"`; no leitor, `iniciar.js` continua impedindo o envio e
+  pesquisando na própria página. Do endereço `/`, um link `/#mapas` só troca o hash, sem recarregar.
+- **Motivo:** sem isso, uma mudança no rodapé de `index.html` deixaria as 1.189 páginas
+  desatualizadas sem que a regra `paginas` percebesse, porque ela compara o disco com o gerador.
+  Agora a regra pega a diferença.

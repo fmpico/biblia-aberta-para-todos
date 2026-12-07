@@ -32,7 +32,7 @@ Cabeçalhos: todos os endereços mantêm os cabeçalhos de segurança atuais (CS
 | Botão no leitor | `Compartilhar` |
 | Aviso de cópia | `Link copiado` |
 | Falha ao copiar | `Copie o link:` seguido do campo com o link |
-| Ações na página de capítulo | `Ler no leitor do site` · `← <Livro> <cap>` · `<Livro> <cap> →` · `Mapas bíblicos` |
+| Ações na página de capítulo | `Abrir no leitor do site` · `← <Livro> <cap>` · `<Livro> <cap> →` · `Mapas bíblicos` |
 | Página 404 | Título `Página não encontrada`; texto `Este endereço não existe. Veja todos os livros ou busque um versículo.` |
 
 ## C3. Metadados da página inicial
@@ -49,13 +49,16 @@ Estrutura obrigatória, nesta ordem:
 
 1. `<html lang="pt-BR">`, `<head>` com charset, viewport, metadados (C3, valores do capítulo), fontes,
    `/css/estilo.css` e `/favicon.svg`.
-2. Cabeçalho igual ao do site: logo (`/`), `<form action="/" method="get" role="search">` com
-   `<input name="q" type="search">` e os mesmos rótulos acessíveis, links `/#sumario` ("Livros") e
-   `/#mapas` ("Mapas").
+2. Cabeçalho copiado byte a byte de `index.html` (entre `<!-- cabecalho:inicio -->` e
+   `<!-- cabecalho:fim -->`). Para servir às duas páginas, o cabeçalho de `index.html` passa a usar
+   endereços absolutos (logo `/#sumario`, "Livros" `/#sumario`, "Mapas" `/#mapas`) e o formulário
+   `<form action="/" method="get" role="search">` com `<input name="q">`; no leitor, o JavaScript
+   continua interceptando o envio.
 3. `<main>` com `<article class="read">`: trilha (`/#sumario`, `/#<livro>`), `<h1>` "<Livro> <cap>",
    "Nova Bíblia Viva", o texto montado por `verses(...,'link')`, notas com âncoras `#n<i>`, ações
    (C2).
-4. Rodapé igual ao do site, com os créditos completos em `<details>`.
+4. Rodapé copiado byte a byte de `index.html` (entre `<!-- rodape:inicio -->` e
+   `<!-- rodape:fim -->`), com os créditos completos em `<details>`.
 
 Proibido: `<script>`, `<style>`, atributos `style=` e `on*=`.
 
@@ -63,7 +66,7 @@ Proibido: `<script>`, `<style>`, atributos `style=` e `on*=`.
 
 | Comando | Faz | Saída |
 |---|---|---|
-| `node scripts/gerar-paginas.js` | Recria `ler/`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html` | Resumo com o número de páginas; código 0. Determinístico. |
+| `node scripts/gerar-paginas.js` | Recria `ler/`, `404.html`, `sitemap.xml`, `robots.txt` e o bloco de metadados de `index.html` | Resumo com o número de páginas; código 0. Determinístico. |
 | `node scripts/verificar.js` | Regras antigas + `paginas`, `metadados`, `sitemap` (D10) | `ok <regra>` ou `FALHA [regra] …`; código 0 ou 1; < 10 s. |
 
 Quando rodar o gerador: sempre que mudar `data/`, `js/texto.js`, o `DOMINIO`, o cabeçalho ou o

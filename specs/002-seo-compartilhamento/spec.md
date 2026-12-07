@@ -129,7 +129,7 @@ navegador e num validador de prévias.
 4. **Given** um endereço próprio de capítulo, **When** o visitante quer continuar, **Then** encontra
    links para ler no leitor do site (`/#joao-3`, onde pode marcar o capítulo como lido), para os
    capítulos anterior e seguinte (nos endereços próprios deles) e para os mapas.
-5. **Given** o leitor do site em `#joao-3`, **When** o leitor toca em "Compartilhar", **Then** no
+5. **Given** o visitante no leitor do site em `#joao-3`, **When** ele toca em "Compartilhar", **Then** no
    celular abre o menu de compartilhar do aparelho com o link `…/ler/joao/3/` e o título "João 3",
    e no computador o link é copiado e aparece o aviso "Link copiado".
 6. **Given** uma página de capítulo, **When** o visitante busca "Sl 23" no cabeçalho, **Then** o
@@ -171,7 +171,7 @@ navegador e num validador de prévias.
   Todos": livro ("Gênesis"), capítulo ("João 3"), página de mapas ("Mapas bíblicos"), rota (título
   da rota), mapa do atlas (título do mapa).
 - **FR-002**: A capa MUST ter o título "Bíblia Aberta para Todos · A Bíblia inteira em linguagem de
-  hoje" (ou equivalente aprovado que siga o guia de voz).
+  hoje" (texto canônico em contracts/interface.md, C2).
 - **FR-003**: O título MUST mudar a cada troca de tela, inclusive pelos botões voltar e avançar do
   navegador, sem recarregar a página.
 - **FR-004**: Os nomes usados no título MUST ser os mesmos exibidos na tela (nome do livro com
@@ -187,8 +187,8 @@ navegador e num validador de prévias.
 - **FR-007**: O site MUST ter uma única imagem de compartilhamento, usada pela página inicial e por
   todas as páginas de capítulo, com o fundo azul-escuro da capa, a ilustração da Bíblia aberta com
   a fita dourada, o nome do site e a frase "A Bíblia inteira, em linguagem de hoje", em formato
-  aceito por todos os aplicativos (não vetorial), com proporção de cartão grande (cerca de 1,91:1) e o nome do site
-  legível também no recorte central quadrado.
+  aceito por todos os aplicativos (não vetorial), com proporção de cartão grande (cerca de
+  1,91:1) e o nome do site legível também no recorte central quadrado.
 - **FR-008**: A imagem MUST ter texto alternativo declarado e MUST NOT usar material com licença
   incompatível (pode usar a ilustração da capa, os mapas próprios ou mapas de Shepherd com crédito).
 
@@ -215,18 +215,18 @@ navegador e num validador de prévias.
 - **FR-014b**: A página de capítulo MUST ter links para o leitor do site no mesmo capítulo
   (`/#<livro>-<capítulo>`), para os capítulos anterior e seguinte (endereços próprios), para a lista
   de livros e para os mapas.
-- **FR-014e**: A página de capítulo MUST ter o mesmo cabeçalho do site (logo, pesquisa, "Livros" e
-  "Mapas"). A pesquisa MUST funcionar sem JavaScript na página gerada, levando ao leitor do site com
-  o termo pedido; o leitor MUST abrir o resultado dessa pesquisa ao carregar, como se o termo
-  tivesse sido digitado nele, e o termo MUST ser tratado como texto (sem virar HTML).
+- **FR-014c**: Antes da implementação da História 4, a constituição MUST receber uma emenda ao
+  Princípio II que permita páginas estáticas geradas por script local, mantendo o hash como a
+  navegação do leitor.
 - **FR-014d**: A tela de capítulo do leitor MUST ter um botão "Compartilhar", ao lado de "Li este
   capítulo", que compartilha o endereço próprio do capítulo: pelo menu de compartilhar do aparelho
   quando o navegador oferece; senão, copiando o link e mostrando "Link copiado" de forma anunciada
   a leitores de tela. Se nem copiar for possível, MUST mostrar o link selecionável para copiar à
   mão. O botão MUST seguir as regras de toque (44 px), teclado e contraste.
-- **FR-014c**: Antes da implementação da História 4, a constituição MUST receber uma emenda ao
-  Princípio II que permita páginas estáticas geradas por script local, mantendo o hash como a
-  navegação do leitor.
+- **FR-014e**: A página de capítulo MUST ter o mesmo cabeçalho do site (logo, pesquisa, "Livros" e
+  "Mapas"). A pesquisa MUST funcionar sem JavaScript na página gerada, levando ao leitor do site com
+  o termo pedido; o leitor MUST abrir o resultado dessa pesquisa ao carregar, como se o termo
+  tivesse sido digitado nele, e o termo MUST ser tratado como texto (sem virar HTML).
 - **FR-015**: Essas páginas MUST ser geradas por um script local sem dependências a partir de
   `data/`, sem alterar o texto da ONBV, todas dentro da pasta `ler/`, que vai para o repositório e é
   publicada como arquivos estáticos, sem etapa de build na Vercel. Rodar o script de novo MUST
@@ -235,7 +235,7 @@ navegador e num validador de prévias.
 
 **Restrições gerais**
 
-- **FR-017**: Nada desta feature MUST exigir estilos, scripts ou manipuladores de evento inline; a
+- **FR-017**: Esta feature MUST NOT exigir estilos, scripts ou manipuladores de evento inline; a
   CSP atual continua sem `unsafe-inline`.
 - **FR-018**: Os links `#hash` existentes MUST continuar funcionando e abrindo a mesma tela.
 - **FR-019**: `node scripts/verificar.js` MUST conferir as novas regras verificáveis: presença das
@@ -266,10 +266,10 @@ navegador e num validador de prévias.
 - **SC-005**: Zero bloqueios da CSP e zero erros no console nas telas conferidas.
 - **SC-006**: A verificação automática continua rodando em menos de 10 segundos e passa em todas as
   regras.
-- **SC-008**: 100% dos 1.189 endereços de capítulo respondem com sucesso, mostram o texto
-  completo sem JavaScript e têm título e prévia próprios; o texto exibido é idêntico ao de `data/`.
 - **SC-007**: Trocar o domínio de produção exige mudar um único valor do projeto (e, se houver
   páginas geradas, rodar o script de novo).
+- **SC-008**: 100% dos 1.189 endereços de capítulo respondem com sucesso, mostram o texto
+  completo sem JavaScript e têm título e prévia próprios; o texto exibido é idêntico ao de `data/`.
 
 ## Assumptions
 
