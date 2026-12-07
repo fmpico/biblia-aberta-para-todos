@@ -4,7 +4,7 @@
    PICTURE: livro aberto com luz suave e fita, no topo do sumário
    COLOUR and TYPE: índigo profundo + papel branco + dourado da fita; Cormorant nos títulos, Literata no texto
    LAYOUT: faixa índigo com busca, depois sumário em duas colunas (AT/NT), leitura em coluna única */
-:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#11142a);--ink:light-dark(#1b1e2e,#ecebe4);--soft:light-dark(#5b5f73,#a9abbb);--ind:light-dark(#1d2547,#0b0e20);--gold:light-dark(#b8862a,#e0b45a);--line:light-dark(#e4e3dc,#2a2e4a);--card:light-dark(#f4f3ee,#181c36);--done:light-dark(#2f6b4f,#7fc9a2)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#11142a);--ink:light-dark(#1b1e2e,#ecebe4);--soft:light-dark(#5b5f73,#a9abbb);--ind:light-dark(#1d2547,#0b0e20);--gold:light-dark(#b8862a,#e0b45a);--line:light-dark(#e4e3dc,#2a2e4a);--card:light-dark(#f4f3ee,#181c36);--done:light-dark(#2f6b4f,#7fc9a2);--gold-txt:light-dark(#7a5710,#e0b45a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
@@ -25,8 +25,13 @@ form.search button{border:0;background:var(--gold);color:#1b1e2e;font-weight:600
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(36px,5vw,52px)}.hero p{max-width:34em;color:#d9d8e6}
 .hero svg{width:100%;height:auto;display:block}
-.cont{display:inline-flex;gap:10px;align-items:center;margin-top:12px;background:var(--gold);color:#1b1e2e;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;min-height:44px}
-.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}.stat b{display:block;font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold)}
+/* Capa: números do site ou resumo do progresso, depois os caminhos de entrada */
+.hero .stat{margin:18px 0 0;font-size:17px;color:#e6e4ef}.stat b{font:700 28px/1 "Cormorant Garamond",serif;color:#e0b45a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.cta .btn{font-size:17px;padding:12px 20px;min-height:48px}
+.cta .btn.alt{background:transparent;border-color:#ffffff66;color:#f3f1ea}.cta .btn.alt:hover{border-color:#e0b45a}
+.cta .first{flex-basis:100%;color:#f3f1ea;font-size:15px;text-underline-offset:3px;padding:10px 0;min-height:44px}
+.cta .first:hover{color:#e0b45a}
 @media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:420px;margin:0 auto}}
 main{min-height:60vh}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
@@ -49,10 +54,10 @@ main{min-height:60vh}
 .read{max-width:42em;margin:0 auto}
 .read h2{font-size:clamp(40px,6vw,52px);margin-bottom:4px}
 .v{margin:0 0 .7em}.v.q1{padding-left:1.5em}.v.q2{padding-left:3em}.v.li{padding-left:1.5em}
-.vn{font:600 11px Literata,serif;color:var(--gold);margin-right:3px}
+.vn{font:600 11px Literata,serif;color:var(--gold-txt);margin-right:3px}
 .nd{font-variant:small-caps;letter-spacing:.02em}
 .vh{font:italic 600 16px/1.4 Literata,serif;color:var(--soft);margin:1.2em 0 .5em}
-.fn{border:0;background:none;color:var(--gold);font-size:11px;line-height:1;vertical-align:super;padding:0 2px;margin:0;font-weight:600}
+.fn{border:0;background:none;color:var(--gold-txt);font-size:11px;line-height:1;vertical-align:super;padding:0 2px;margin:0;font-weight:600}
 .notes{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:15px;color:var(--soft)}
 .notes ol{padding-left:0;list-style:none}.notes li{margin-bottom:8px;scroll-margin-top:90px}.notes li.hi{color:var(--ink);background:var(--card);border-radius:6px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
@@ -75,13 +80,13 @@ main{min-height:60vh}
 .pt .lb{font-family:Literata,Georgia,serif;font-weight:600;fill:#1b1e2e;stroke:#fffdf4;paint-order:stroke;stroke-linejoin:round}.pt.on .lb{fill:#6b1d16}
 .zc{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zc button{width:44px;height:44px;border-radius:10px;border:1px solid #0002;background:#fffdf6;color:#1b1e2e;font-size:20px;box-shadow:0 2px 6px #0002}
 .steps{background:var(--card);border-radius:12px;padding:18px;display:grid;gap:14px}
-.stepcard h2{font-size:32px;margin:2px 0}.stepcard h3{font:600 17px Literata,serif;margin:0 0 6px;color:var(--gold)}.stepcard p{margin:0 0 8px}
+.stepcard h2{font-size:32px;margin:2px 0}.stepcard h3{font:600 17px Literata,serif;margin:0 0 6px;color:var(--gold-txt)}.stepcard p{margin:0 0 8px}
 .stepcard blockquote{margin:10px 0 0;padding:10px 0 0 14px;border-left:3px solid var(--gold);font-size:16px}.stepcard blockquote .v{margin:0 0 .4em}
-.vref{display:inline-block;margin-top:6px;font-size:14px;color:var(--gold);font-weight:600;text-decoration:none}
+.vref{display:inline-block;margin-top:6px;font-size:14px;color:var(--gold-txt);font-weight:600;text-decoration:none}
 .nav2{display:flex;gap:8px;align-items:center;justify-content:space-between}.nav2 .btn{padding:8px 12px;white-space:nowrap}.nav2 .small{white-space:nowrap}
 .slist{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:260px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
 .slist button{width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:40px;font-size:15px}
-.slist button b{display:inline-block;width:1.8em;color:var(--gold)}.slist button:hover{background:var(--bg)}.slist button[aria-current]{background:var(--bg);outline:1px solid var(--gold)}
+.slist button b{display:inline-block;width:1.8em;color:var(--gold-txt)}.slist button:hover{background:var(--bg)}.slist button[aria-current]{background:var(--bg);outline:1px solid var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:6px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:50%}.lg.ok{background:#b3261e;border:2px solid #fff;box-shadow:0 0 0 1px #b3261e}.lg.unk{background:#fff;border:2px dashed #b3261e}.lg.ln{width:22px;height:3px;border-radius:2px;background:#b3261e}
 .cred{margin-top:6px}
@@ -92,3 +97,21 @@ main{min-height:60vh}
 .x{float:right;border:0;background:var(--card);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px}
 .err{background:var(--card);padding:14px;border-radius:10px}
 footer{border-top:1px solid var(--line)}
+
+/* Classes que substituem os antigos estilos inline (a CSP não libera style=) */
+.t-livros{font-size:44px;margin-bottom:22px}
+.t-sec{font-size:28px;margin-top:26px}
+.t-sec.grupo{margin-top:30px}.t-sec.grupo:first-of-type{margin-top:22px}
+.lg-txt{flex-basis:100%;max-width:60em}
+.sub{margin-bottom:18px}.sub.sm{margin-bottom:10px}
+.pager{display:flex;gap:10px}
+.p-acao{margin-top:20px}
+.f1{margin:0 0 8px}.f2{margin:0}
+/* Rodapé de uma linha; os créditos completos abrem logo abaixo */
+.rodape{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.creditos summary{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.creditos summary:hover{color:var(--gold-txt)}
+.creditos[open]{flex-basis:100%}.creditos[open] summary{margin-bottom:6px}
+/* Sugestão da pesquisa ("Você quis dizer…?") */
+.sug{display:inline-flex;align-items:center;margin:10px 0 4px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:16px}
+.sug:hover{background:var(--card)}

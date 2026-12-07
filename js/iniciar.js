@@ -4,7 +4,8 @@
 const dr=document.getElementById('drawer');
 function abrirPainel(){dr.classList.add('open');dr.querySelector('.x').focus()}
 function fecharPainel(){dr.classList.remove('open')}
-dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))fecharPainel()});
+dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return fecharPainel();
+  const s=e.target.closest('.sug');if(s){document.getElementById('q').value=s.dataset.q;search(s.dataset.q)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')fecharPainel()});
 document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value;if(q.trim())search(q)});
 view.addEventListener('click',e=>{const f=e.target.closest('.fn');if(!f)return;const li=document.getElementById('n'+f.dataset.fn);document.querySelectorAll('.notes li.hi').forEach(x=>x.classList.remove('hi'));li.classList.add('hi');li.scrollIntoView({behavior:'smooth',block:'center'})});

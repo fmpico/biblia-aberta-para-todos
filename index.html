@@ -16,20 +16,20 @@
   <div class="bar">
     <a class="logo" href="#sumario"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 7c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 8v17" stroke="currentColor" stroke-width="2"/><path d="M20 6v10l2-2 2 2V6" fill="#e0b45a"/></svg>Bíblia <b>Aberta</b> para Todos</a>
     <form class="search" id="sf" role="search">
-      <input id="q" type="search" placeholder="Pesquisar: João 3:16 ou Salmos 23" aria-label="Pesquisar livro, capítulo e versículo" autocomplete="off">
+      <input id="q" type="search" placeholder="Busque um versículo: Jo 3:16, Sl 23…" aria-label="Busque um versículo por livro, capítulo e versículo, por exemplo Jo 3:16 ou Sl 23" autocomplete="off">
       <button>Buscar</button>
     </form>
-    <nav><a href="#sumario" data-n="sumario">Sumário</a><a href="#mapas" data-n="mapas">Mapas</a></nav>
+    <nav><a href="#sumario" data-n="sumario">Livros</a><a href="#mapas" data-n="mapas">Mapas</a></nav>
   </div>
 </header>
 
 <section class="hero band" id="hero" hidden>
   <div class="wrap">
     <div>
-      <h1>A Palavra em linguagem de hoje, ao alcance de todos</h1>
-      <p>Leia a Nova Bíblia Viva livro por livro, encontre qualquer versículo em segundos e acompanhe os capítulos que você já concluiu.</p>
-      <div id="contBox"></div>
-      <div class="stat"><div><b id="stDone">0</b>capítulos concluídos</div><div><b id="stPct">0%</b>da Bíblia lida</div><div><b>66</b>livros</div></div>
+      <h1>A Bíblia inteira, em linguagem de hoje. Grátis e sem cadastro.</h1>
+      <p>Leia os 66 livros, ache qualquer versículo em segundos e veja no mapa por onde Abraão, Moisés, Jesus e Paulo andaram.</p>
+      <p class="stat" id="heroStats"></p>
+      <div class="cta" id="heroCta"></div>
     </div>
     <svg viewBox="0 0 520 360" role="img" aria-label="Bíblia aberta com fita marcadora dourada">
       <defs><radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f6d98f" stop-opacity=".55"/><stop offset="1" stop-color="#f6d98f" stop-opacity="0"/></radialGradient>
@@ -56,7 +56,13 @@
   <aside><button class="x" data-close aria-label="Fechar">×</button><div class="small">Resultado da pesquisa</div><div id="res"></div></aside>
 </div>
 
-<footer class="band small"><div class="wrap"><p style="margin:0 0 8px">Texto bíblico: Biblica® Open Nova Bíblia Viva™, Copyright © 2007, 2010 by Biblica, Inc. Disponibilizado sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)</a>. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Fonte: <a href="https://ebible.org/details.php?id=poronbv">eBible.org</a>. O texto foi convertido do formato USFM para exibição neste site, sem alterações no conteúdo.</p><p style="margin:0">Bíblia Aberta para Todos · O progresso de leitura fica salvo neste navegador.</p></div></footer>
+<footer class="band small"><div class="wrap rodape">
+  <span>Texto: Nova Bíblia Viva (Biblica, CC BY-SA 4.0) · Mapas: Shepherd (1923) e mapas próprios ·</span>
+  <details class="creditos"><summary>Créditos completos</summary>
+  <p class="f1">Texto bíblico: Biblica® Open Nova Bíblia Viva™, Copyright © 2007, 2010 by Biblica, Inc. Disponibilizado sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)</a>. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Fonte: <a href="https://ebible.org/details.php?id=poronbv">eBible.org</a>. O texto foi convertido do formato USFM para exibição neste site, sem alterações no conteúdo.</p>
+  <p class="f1">Mapas históricos: William R. Shepherd, <i>Historical Atlas</i>, Henry Holt and Company, 1923 (domínio público). Digitalização: <a href="https://maps.lib.utexas.edu/maps/historical/shepherd/">Perry-Castañeda Library Map Collection</a>, Universidade do Texas em Austin. Mapas desenhados: Bíblia Aberta para Todos, com litorais simplificados e fronteiras aproximadas.</p>
+  <p class="f2">Bíblia Aberta para Todos · O progresso de leitura fica salvo neste navegador.</p>
+  </details></div></footer>
 
 <script src="js/biblia.js"></script>
 <script src="js/mapas-dados.js"></script>
