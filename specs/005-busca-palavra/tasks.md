@@ -83,10 +83,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: "amor" → Novo Testamento → 1 João; o endereço aberto em outra aba repete a tela.
 
-- [ ] T014 [US3] Em `js/busca.js`, calcular `porLivro`, `totalAT` e `totalNT` (data-model.md `Resultado.porLivro`, `Resultado.totalAT`, `Resultado.totalNT`) e desenhar os botões "Toda a Bíblia / Antigo Testamento / Novo Testamento" com totais e `aria-pressed`, e abaixo a contagem por livro do Testamento escolhido, com "Todos os livros" para voltar (contracts/interface.md, item 4; data-model.md `Filtro`)
-- [ ] T015 [US3] Ao escolher um filtro, atualizar o endereço para `#busca-<termo>~<filtro>` sem refazer a busca nem baixar nada, voltar aos primeiros 50 itens e manter o foco no botão escolhido, em `js/busca.js`
-- [ ] T016 [P] [US3] Em `css/estilo.css`, os botões do filtro e da contagem por livro (quebra de linha em 360 px, estado pressionado visível, contraste AA)
-- [ ] T017 [US3] Conferir quickstart.md seção 4 (filtro, endereço em aba nova, "Mostrar mais" até o fim) e seção 6 (teclado, `aria-live`, contraste); commit da fase
+- [X] T014 [US3] Em `js/busca.js`, calcular `porLivro`, `totalAT` e `totalNT` (data-model.md `Resultado.porLivro`, `Resultado.totalAT`, `Resultado.totalNT`) e desenhar os botões "Toda a Bíblia / Antigo Testamento / Novo Testamento" com totais e `aria-pressed`, e abaixo a contagem por livro do Testamento escolhido, com "Todos os livros" para voltar (contracts/interface.md, item 4; data-model.md `Filtro`)
+- [X] T015 [US3] Ao escolher um filtro, atualizar o endereço para `#busca-<termo>~<filtro>` sem refazer a busca nem baixar nada, voltar aos primeiros 50 itens e manter o foco no botão escolhido, em `js/busca.js`
+- [X] T016 [P] [US3] Em `css/estilo.css`, os botões do filtro e da contagem por livro (quebra de linha em 360 px, estado pressionado visível, contraste AA)
+- [X] T017 [US3] Conferir quickstart.md seção 4 (filtro, endereço em aba nova, "Mostrar mais" até o fim) e seção 6 (teclado, `aria-live`, contraste); commit da fase
 
 **Checkpoint**: as três histórias completas.
 

@@ -29,11 +29,13 @@
 
 1. `← Todos os livros` (como nas outras telas).
 2. Título: `Busca: “<termo>”` (recebe o foco ao abrir).
-3. Linha de estado (`aria-live="polite"`): "Preparando o texto da Bíblia… 23 de 66 livros", depois
-   "<N> versículos encontrados" (ou "1 versículo encontrado").
-4. Filtro: botões "Toda a Bíblia (N)", "Antigo Testamento (N)", "Novo Testamento (N)" com
-   `aria-pressed`; abaixo, a contagem por livro do Testamento escolhido ("Salmos 34", …), também como
-   botões; "Todos os livros" volta.
+3. Linha de estado (`role="status"`): "Preparando o texto da Bíblia…" com barra de progresso e
+   "23 de 66 livros" fora da região anunciada; depois "<N> versículos encontrados" (ou "1 versículo
+   encontrado"), seguido de "no Novo Testamento", "no Antigo Testamento" ou "em <livro>" quando filtrado.
+4. Filtro: botões "Toda a Bíblia N", "Antigo Testamento N", "Novo Testamento N" com `aria-pressed`;
+   abaixo, o bloco recolhível "Ver por livro (<quantos livros>)" com a contagem por livro do Testamento
+   escolhido (todos os livros com resultado quando é "Toda a Bíblia"), também como botões. O bloco abre
+   quando há um livro escolhido; tocar de novo no livro escolhido volta ao Testamento dele.
 5. Lista: cada item com a referência (link para `#<livro>-<cap>.<v>`) e o versículo inteiro, termo em
    `<mark>`.
 6. "Mostrar mais (restam N)" enquanto houver mais itens.

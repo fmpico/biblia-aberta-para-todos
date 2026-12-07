@@ -114,7 +114,9 @@ function itemBusca(i,k){
 async function telaBusca(){
   const t=ticket,{termo,filtro}=lerHashDaBusca(location.hash),k=lerConsulta(termo),q=termo.trim();
   const topo=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt" tabindex="-1">Busca: “${esc(q)}”</h1>`;
-  const focar=()=>{const f=focoFiltro&&view.querySelector(`[data-f="${focoFiltro}"]`);focoFiltro=null;(f||view.querySelector('h1')).focus({preventScroll:!!f})};
+  // Foco: no título ao abrir; depois de escolher um filtro, no botão escolhido (depois do scrollTo do roteador)
+  const focar=()=>{const f=focoFiltro&&view.querySelector(`[data-id="${focoFiltro}"]`);focoFiltro=null;
+    if(f)setTimeout(()=>f.focus());else view.querySelector('h1').focus()};
   if(!k.valida){view.innerHTML=topo+`<div class="err" role="status">Use uma palavra mais específica. Palavras como “de” e “que” são ignoradas, a não ser entre aspas.</div>${DICA}`;return focar()}
   if(!PREP){
     view.innerHTML=topo+`<p class="bstatus" role="status">Preparando o texto da Bíblia…</p><progress class="bprog" max="${BOOKS.length}" value="0" aria-label="Livros preparados"></progress> <span class="small bconta">0 de ${BOOKS.length} livros</span>`;
@@ -133,9 +135,22 @@ async function telaBusca(){
     return focar();
   }
   const nome=filtro=='at'?'no Antigo Testamento':filtro=='nt'?'no Novo Testamento':filtro!='toda'?'em '+BY[filtro].name:'';
-  view.innerHTML=topo+`<p class="bstatus" role="status">${nVers(lista.length)} encontrado${lista.length==1?'':'s'}${nome?' '+esc(nome):''}.</p>
+  // Filtro (data-model.md "Filtro"): Testamento e, abaixo, a contagem por livro do Testamento escolhido.
+  // Tocar de novo no livro escolhido volta ao Testamento dele.
+  const bot=(id,alvo,txt,n,on)=>`<button type="button" class="bfil" data-id="${id}" data-f="${alvo}" aria-pressed="${on}"${n||on?'':' disabled'}>${txt} <span class="bn">${n.toLocaleString('pt-BR')}</span></button>`;
+  const test=filtro=='toda'?null:filtro=='at'||filtro=='nt'?filtro:(BY[filtro].t=='AT'?'at':'nt');
+  const livros=BOOKS.filter(b=>R.porLivro[b.id]&&(!test||(b.t=='AT')==(test=='at')));
+  const filtros=`<div class="bfiltro" role="group" aria-label="Onde mostrar os resultados">
+    ${bot('toda','toda','Toda a Bíblia',R.itens.length,filtro=='toda')}${bot('at','at','Antigo Testamento',R.totalAT,filtro=='at')}${bot('nt','nt','Novo Testamento',R.totalNT,filtro=='nt')}</div>
+  <details class="bpor"${BY[filtro]||BY[focoFiltro]?' open':''}><summary>Ver por livro (${livros.length})</summary>
+  <div class="blivros" role="group" aria-label="Resultados por livro${test?(test=='at'?' do Antigo Testamento':' do Novo Testamento'):''}">
+    ${livros.map(b=>bot(b.id,filtro==b.id?test:b.id,esc(b.name),R.porLivro[b.id],filtro==b.id)).join('')}</div></details>`;
+  view.innerHTML=topo+`<p class="bstatus" role="status">${nVers(lista.length)} encontrado${lista.length==1?'':'s'}${nome?' '+esc(nome):''}.</p>${filtros}
   <ol class="bres">${lista.slice(0,POR_PAGINA).map(i=>itemBusca(i,R.k)).join('')}</ol>
   <p class="bmais"></p>${DICA}`;
+  // Trocar o filtro muda só o endereço; o resultado guardado é filtrado de novo, sem buscar nem baixar nada
+  view.querySelectorAll('.bfil').forEach(b=>b.addEventListener('click',()=>{const h=hashDaBusca(termo,b.dataset.f);
+    if(location.hash!=h){focoFiltro=b.dataset.id;location.hash=h}}));
   let mostrados=Math.min(POR_PAGINA,lista.length);
   const mais=view.querySelector('.bmais'),ol=view.querySelector('.bres');
   const botaoMais=()=>{const r=lista.length-mostrados;mais.innerHTML=r>0?`<button class="btn">Mostrar mais (restam ${r.toLocaleString('pt-BR')})</button>`:''};
