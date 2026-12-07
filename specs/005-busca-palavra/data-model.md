@@ -22,7 +22,7 @@ de novo" volta a `carregando`, reaproveitando os livros já recebidos).
 | Campo | Tipo | Regras |
 |---|---|---|
 | `bruto` | texto | O que o leitor digitou, sem espaços nas pontas |
-| `palavras` | lista | Palavras soltas normalizadas, sem as palavras comuns (research R4) |
+| `palavras` | lista | Palavras soltas normalizadas, sem as palavras comuns; a comparação com a lista usa a forma digitada em minúsculas, com acento (research R4) |
 | `prefixos` | conjunto | Palavras soltas que terminavam em `*` |
 | `expressoes` | lista de listas | Cada expressão entre aspas, normalizada, com as palavras comuns mantidas |
 | `valida` | sim/não | Não quando não sobra palavra útil nem expressão, ou só palavras de menos de 3 letras |

@@ -45,12 +45,16 @@
 - Palavras comuns (lista fixa, cerca de 40): ignoradas só entre as palavras soltas; a lista:
   a, o, as, os, um, uma, uns, umas, de, da, do, das, dos, em, na, no, nas, nos, por, pela, pelo,
   pelas, pelos, para, com, sem, e, ou, que, se, ao, aos, à, às, num, numa, mas, nem, como, me, te, lhe.
+  A comparação com a lista é feita na palavra digitada **antes** de tirar os acentos (só em
+  minúsculas): assim "pôr", "dá", "dê" e "é" continuam valendo como palavras e não se confundem com
+  "por", "da", "de" e "e".
 - Busca recusada (mensagem pedindo termo mais específico): sem nenhuma palavra solta útil nem
   expressão, ou só com palavras de menos de 3 letras.
 
 ## R5. Endereço da busca
 
-- **Decision**: `#busca-<termo>` com o termo em `encodeURIComponent` e espaços como `+`; filtro opcional
+- **Decision**: `#busca-<termo>` com o termo em `encodeURIComponent`, espaços como `+` e `~` como
+  `%7E` (o `encodeURIComponent` não codifica o `~`, que separa o filtro); filtro opcional
   depois de `~`: `~at`, `~nt` ou `~<idDoLivro>` (por exemplo `#busca-amor~nt`, `#busca-amor~joao`).
 - **Rationale**: segue o padrão de hash do site; o roteador testa `busca-` antes do padrão
   `<livro>-<cap>`; ids de livro não contêm `~`.
@@ -86,4 +90,5 @@
   feita com expressão regular sobre o texto sem acentos; (2) a busca sem acento, com maiúsculas e com
   asterisco; (3) uma expressão entre aspas; (4) que o destaque, depois de retirar as marcas, devolve o
   texto original; (5) que palavras comuns e termos curtos são recusados; (6) que o endereço
-  `#busca-…` ida e volta preserva termo e filtro.
+  `#busca-…` ida e volta preserva termo e filtro, inclusive com `~`, `+` e aspas no termo; (7) que
+  "pôr", "dá" e "é" não são tratados como palavras comuns.
