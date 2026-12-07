@@ -70,10 +70,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: pesquisar `Sl 23`, percorrer o painel com Tab, fechar com Esc e voltar ao campo; buscar e filtrar.
 
-- [ ] T012 [US2] Em `js/iniciar.js`, `abrirPainel()` guarda a origem do foco (data-model.md `Estado de foco.origemDialogo`) e marca `inert` no cabeçalho, no `main` e no rodapé; `fecharPainel()` retira o `inert` e devolve o foco à origem se ainda existir (research R5)
-- [ ] T013 [US2] Em `js/planos.js`, conferir que as confirmações (dentro da página, sem `inert`) levam o foco ao abrir, fecham com Esc e devolvem o foco ao botão de origem (research R5); o dia concluído chama `anunciar("Dia <n> concluído")`
-- [ ] T014 [US2] Em `js/busca.js`, conferir e ajustar: o total é anunciado uma vez (região de estado só com a frase final, a contagem de livros fora dela), a falha com `role="alert"` (já existe), e o foco do roteador não briga com o foco que a busca já dá (research R2)
-- [ ] T015 [US2] Conferir quickstart.md seção 3.4, 3.5 e 3.8 só com teclado; commit da fase
+- [X] T012 [US2] Em `js/iniciar.js`, `abrirPainel()` guarda a origem do foco (data-model.md `Estado de foco.origemDialogo`) e marca `inert` no cabeçalho, no `main` e no rodapé; `fecharPainel()` retira o `inert` e devolve o foco à origem se ainda existir (research R5)
+- [X] T013 [US2] Em `js/planos.js`, conferir que as confirmações (dentro da página, sem `inert`) levam o foco ao abrir, fecham com Esc e devolvem o foco ao botão de origem (research R5); o dia concluído chama `anunciar("Dia <n> concluído")`
+- [X] T014 [US2] Em `js/busca.js`, conferir e ajustar: o total é anunciado uma vez (região de estado só com a frase final, a contagem de livros fora dela), a falha com `role="alert"` (já existe), e o foco do roteador não briga com o foco que a busca já dá (research R2)
+- [X] T015 [US2] Conferir quickstart.md seção 3.4, 3.5 e 3.8 só com teclado; commit da fase
 
 **Checkpoint**: os dois P1 de leitura e pesquisa completos.
 

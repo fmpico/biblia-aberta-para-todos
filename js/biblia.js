@@ -85,8 +85,10 @@ async function read(b,c,keepScroll){
   if(keepScroll)scrollTo(0,sy);
   // No plano em andamento, o botão segue as marcas do plano e marca nos dois lugares (FR-006)
   // O botão é desenhado de novo: o foco volta a ele e o novo estado é anunciado (feature 006)
-  document.getElementById('mk').onclick=()=>{if(pl)alternarNoPlano(pl,k);else{done.has(k)?done.delete(k):done.add(k);save()}
-    read(b,c,true).then(()=>{const m=document.getElementById('mk');if(!m)return;m.focus();anunciar(m.getAttribute('aria-pressed')=='true'?'Capítulo marcado como lido':'Capítulo desmarcado')})};
+  document.getElementById('mk').onclick=()=>{const d=pl&&diaDoCap(pl,k),antes=pl&&diaConcluido(pl,d);
+    if(pl)alternarNoPlano(pl,k);else{done.has(k)?done.delete(k):done.add(k);save()}
+    const dia=pl&&!antes&&diaConcluido(pl,d)?` Leitura do dia ${d+1} concluída.`:'';
+    read(b,c,true).then(()=>{const m=document.getElementById('mk');if(!m)return;m.focus();anunciar((m.getAttribute('aria-pressed')=='true'?'Capítulo marcado como lido.':'Capítulo desmarcado.')+dia)})};
   document.getElementById('compartilhar').onclick=()=>compartilhar(b,c);
 }
 // Compartilhar o capítulo pelo endereço próprio (/ler/<livro>/<cap>/), que tem prévia com o nome do capítulo.

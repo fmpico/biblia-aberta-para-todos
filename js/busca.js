@@ -119,7 +119,7 @@ async function telaBusca(){
   // Foco: no título ao abrir; depois de escolher um filtro, no botão escolhido (depois do scrollTo do roteador)
   const focar=()=>{const f=focoFiltro&&view.querySelector(`[data-id="${focoFiltro}"]`);focoFiltro=null;
     if(f)setTimeout(()=>f.focus());else view.querySelector('h1').focus()};
-  if(!k.valida){view.innerHTML=topo+`<div class="err" role="status">Use uma palavra mais específica. Palavras como “de” e “que” são ignoradas, a não ser entre aspas.</div>${DICA}`;return focar()}
+  if(!k.valida){view.innerHTML=topo+`<div class="err">Use uma palavra mais específica. Palavras como “de” e “que” são ignoradas, a não ser entre aspas.</div>${DICA}`;anunciar('Use uma palavra mais específica.');return focar()}
   if(!PREP){
     view.innerHTML=topo+`<p class="bstatus" role="status">Preparando o texto da Bíblia…</p><progress class="bprog" max="${BOOKS.length}" value="0" aria-label="Livros preparados"></progress> <span class="small bconta">0 de ${BOOKS.length} livros</span>`;
     focar();
@@ -132,9 +132,9 @@ async function telaBusca(){
   const lista=R.itens.filter(i=>{const v=PREP.vs[i];return filtro=='toda'||(filtro=='at'?PREP.livros[v.i].at:filtro=='nt'?!PREP.livros[v.i].at:v.b==filtro)});
   if(!R.itens.length){
     const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/),s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
-    view.innerHTML=topo+`<div class="err bvazio" role="status">Nenhum versículo tem ${esc(entreAspas(q))}. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
+    view.innerHTML=topo+`<div class="err bvazio">Nenhum versículo tem ${esc(entreAspas(q))}. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
     const b=view.querySelector('.sug');if(b)b.addEventListener('click',()=>{document.getElementById('q').value=b.dataset.q;search(b.dataset.q)});
-    return focar();
+    anunciar(`Nenhum versículo tem ${entreAspas(q)}.`);return focar();
   }
   const nome=filtro=='at'?'no Antigo Testamento':filtro=='nt'?'no Novo Testamento':filtro!='toda'?'em '+BY[filtro].name:'';
   // Filtro (data-model.md "Filtro"): Testamento e, abaixo, a contagem por livro do Testamento escolhido.
@@ -147,7 +147,7 @@ async function telaBusca(){
   <details class="bpor"${BY[filtro]||BY[focoFiltro]?' open':''}><summary>Ver por livro (${livros.length})</summary>
   <div class="blivros" role="group" aria-label="Resultados por livro${test?(test=='at'?' do Antigo Testamento':' do Novo Testamento'):''}">
     ${livros.map(b=>bot(b.id,filtro==b.id?test:b.id,esc(b.name),R.porLivro[b.id],filtro==b.id)).join('')}</div></details>`;
-  view.innerHTML=topo+`<p class="bstatus" role="status">${nVers(lista.length)} encontrado${lista.length==1?'':'s'}${nome?' '+esc(nome):''}.</p>${filtros}
+  view.innerHTML=topo+`<p class="bstatus">${nVers(lista.length)} encontrado${lista.length==1?'':'s'}${nome?' '+esc(nome):''}.</p>${filtros}
   <ol class="bres">${lista.slice(0,POR_PAGINA).map(i=>itemBusca(i,R.k)).join('')}</ol>
   <p class="bmais"></p>${DICA}`;
   // Trocar o filtro muda só o endereço; o resultado guardado é filtrado de novo, sem buscar nem baixar nada
@@ -161,7 +161,7 @@ async function telaBusca(){
     const ini=mostrados;mostrados=Math.min(mostrados+POR_PAGINA,lista.length);
     ol.insertAdjacentHTML('beforeend',lista.slice(ini,mostrados).map(i=>itemBusca(i,R.k)).join(''));
     botaoMais();ol.children[ini].querySelector('a').focus()});
-  focar();
+  anunciar(view.querySelector('.bstatus').textContent);focar();
 }
 // Título da aba (contracts/interface.md, "Endereços")
 const tituloBusca=()=>entreAspas(lerHashDaBusca(location.hash).termo.trim())+' · Busca';

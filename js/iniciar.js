@@ -4,8 +4,15 @@
 const dr=document.getElementById('drawer');
 // "Pular para o conteúdo": no leitor, leva o foco ao conteúdo sem trocar o #hash (o roteador abriria a capa)
 document.querySelector('.pular').addEventListener('click',e=>{e.preventDefault();document.getElementById('conteudo').focus()});
-function abrirPainel(){dr.classList.add('open');dr.querySelector('.x').focus()}
-function fecharPainel(){dr.classList.remove('open')}
+// Painel de pesquisa como diálogo (feature 006): o resto da página fica inerte enquanto ele está aberto
+// (o foco e o leitor de tela ficam no painel) e, ao fechar, o foco volta a quem o abriu, a menos que a
+// tela tenha mudado (aí o foco vai para o título da tela nova).
+let origemPainel=null;
+const fundoDoPainel=()=>document.querySelectorAll('body > .pular, body > header, body > #hero, body > main, body > footer');
+function abrirPainel(){if(!dr.classList.contains('open'))origemPainel=document.activeElement;
+  dr.classList.add('open');fundoDoPainel().forEach(el=>el.inert=true);dr.querySelector('.x').focus()}
+function fecharPainel(){if(!dr.classList.contains('open'))return;dr.classList.remove('open');fundoDoPainel().forEach(el=>el.inert=false);
+  const o=origemPainel;origemPainel=null;if(!focoPendente&&o&&o.isConnected)o.focus()}
 dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return fecharPainel();
   const s=e.target.closest('.sug');if(s){document.getElementById('q').value=s.dataset.q;search(s.dataset.q)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')fecharPainel()});
