@@ -23,6 +23,8 @@
 
 - Q: Ao avançar um passo no mapa, quanto o leitor de tela lê sozinho? → A: Número do passo, total,
   lugar, título e a narração; o versículo fica logo abaixo, para ler com um comando.
+- Q: Na "rota em texto", cada passo leva até ele no mapa? → A: Sim, cada passo tem o botão "Ver no
+  mapa", que leva o mapa àquele passo e anuncia o passo.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -96,7 +98,7 @@ cada um traz lugar, título, narração e versículo; conferir a rota inteira em
 2. **Given** uma rota, **When** o leitor procura a versão em texto, **Then** encontra a lista ordenada
    de todos os passos, com lugar, título, narração e referência do versículo, e se o lugar é provável
    ou incerto, num bloco "Ver a rota em texto", abaixo do mapa, que abre e fecha e informa se está
-   aberto.
+   aberto. Cada passo tem o botão "Ver no mapa", que leva o mapa àquele passo e o anuncia.
 3. **Given** o desenho do mapa, **When** o leitor de tela passa por ele, **Then** ouve um resumo curto
    (o que o mapa mostra e quantos passos tem) em vez de dezenas de rótulos soltos.
 4. **Given** os botões de zoom e de passo, **When** o leitor usa só o teclado, **Then** alcança todos,
@@ -174,7 +176,8 @@ conferir que há um só título principal, níveis sem saltos e regiões com nom
 - **FR-010**: Cada rota de mapa MUST oferecer, abaixo do mapa, um bloco "Ver a rota em texto" que abre
   e fecha (fechado ao abrir a rota, para todos) com uma versão em texto com todos os passos na ordem: número,
   lugar, título, narração, referência do versículo e se o lugar é provável ou incerto, mais a
-  introdução e a legenda em palavras.
+  introdução e a legenda em palavras. Cada passo MUST ter o botão "Ver no mapa", que leva o mapa
+  àquele passo, com o mesmo anúncio de FR-011.
 - **FR-011**: Ao mudar de passo, o leitor de tela MUST anunciar uma vez número do passo, total, lugar,
   título e narração, sem o versículo; o versículo MUST estar logo em seguida no conteúdo, para ser lido
   com um comando.
