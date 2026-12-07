@@ -133,7 +133,7 @@ ordem de Apocalipse 2–3 e o cartão na página de Apocalipse.
 - **Lugar fora da área do mapa de base** (por exemplo, o monte Horebe, ao sul do mapa do reino): o
   passo fica no último lugar visível do caminho (Berseba) e a narração cita o destino; o mapa de base
   não é ampliado, para não mudar as rotas atuais.
-- **Local de identificação incerta** (Querite, Tisbe, o lugar da subida de Elias): marcador
+- **Local de identificação incerta** (Querite, Tesbi, o lugar da subida de Elias): marcador
   vazado e menção curta na narração ou na legenda ("localização incerta", "a tradição identifica…"),
   sem esconder nem exagerar.
 - **Nomes com grafia diferente na Nova Bíblia Viva** (por exemplo, Sarepta/Zarefate, Senaqueribe): o
