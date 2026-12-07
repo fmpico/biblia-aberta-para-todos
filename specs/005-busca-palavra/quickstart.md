@@ -34,7 +34,7 @@ Em 360 px e 1280 px, claro e escuro, com o cache do navegador limpo:
 1. Pesquisar `João 3:16`, `Jo 3.16`, `Sl 23`, `1 Coríntios 13:4-7`, `Gn 1`. Esperado: o painel de
    sempre.
 2. Pesquisar `Atos`. Esperado: o livro e o botão "Buscar “Atos” no texto".
-3. Pesquisar `joa`. Esperado: tela de busca; sem resultado, aparece "Você quis dizer João?".
+3. Pesquisar `Gênisis 1`. Esperado: tela de busca sem resultado, com "Você quis dizer Gênesis?", que abre Gênesis 1 no painel.
 4. Abrir uma página `/ler/joao/3/`, pesquisar `luz`. Esperado: leitor com `#busca-luz`.
 
 ## 4. Filtro e endereço (US3)

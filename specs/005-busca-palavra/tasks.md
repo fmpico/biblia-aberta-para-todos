@@ -68,10 +68,10 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: os cinco formatos atuais dão o mesmo painel; "Atos" oferece "Buscar no texto"; "amor" abre a busca.
 
-- [ ] T010 [US2] Em `js/biblia.js`, `search(q)`: livro não reconhecido vai para `location.hash = hashDaBusca(q)` em vez da mensagem "Não encontrei o livro"; só nome de livro mostra o painel atual com o botão "Buscar “<termo>” no texto" (contracts/interface.md, Decisão da pesquisa; research R7)
-- [ ] T011 [US2] Em `js/busca.js`, na tela vazia, mostrar "Você quis dizer <livro>?" quando `sugerirLivro` encontrar um livro parecido (research R7), reaproveitando o botão `.sug` tratado em `js/iniciar.js`
-- [ ] T012 [US2] Em `index.html`, trocar o placeholder e o rótulo acessível do campo de pesquisa (research R8; contracts/interface.md, Campo de pesquisa); rodar `node scripts/gerar-paginas.js` para levar o cabeçalho a `ler/` e `404.html`
-- [ ] T013 [US2] Conferir quickstart.md seção 3 (formatos de referência, "Atos", "joa", pesquisa a partir de `/ler/joao/3/`) e `node scripts/verificar.js` ("Tudo certo"); reler o botão "Buscar no texto" e a sugestão contra o guia de voz 5.4; commit da fase
+- [X] T010 [US2] Em `js/biblia.js`, `search(q)`: livro não reconhecido vai para `location.hash = hashDaBusca(q)` em vez da mensagem "Não encontrei o livro"; só nome de livro mostra o painel atual com o botão "Buscar “<termo>” no texto" (contracts/interface.md, Decisão da pesquisa; research R7)
+- [X] T011 [US2] Em `js/busca.js`, na tela vazia, mostrar "Você quis dizer <livro>?" quando `sugerirLivro` encontrar um livro parecido (research R7), reaproveitando o botão `.sug` tratado em `js/iniciar.js`
+- [X] T012 [US2] Em `index.html`, trocar o placeholder e o rótulo acessível do campo de pesquisa (research R8; contracts/interface.md, Campo de pesquisa); rodar `node scripts/gerar-paginas.js` para levar o cabeçalho a `ler/` e `404.html`
+- [X] T013 [US2] Conferir quickstart.md seção 3 (formatos de referência, "Atos", "joa", pesquisa a partir de `/ler/joao/3/`) e `node scripts/verificar.js` ("Tudo certo"); reler o botão "Buscar no texto" e a sugestão contra o guia de voz 5.4; commit da fase
 
 **Checkpoint**: os dois P1 completos.
 
