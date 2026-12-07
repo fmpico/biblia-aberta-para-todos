@@ -15,8 +15,9 @@ const ORDEM=BOOKS.flatMap(b=>Array.from({length:b.n},(_,i)=>b.id+'-'+(i+1)));
 
 // Monta o texto: ⟨Senhor⟩ em versaletes, ⟦i⟧ = nota i, ¶ = quebra de parágrafo.
 // Modo da nota: 'botao' (leitor, abre a nota com JavaScript), 'link' (página gerada, âncora #n<i>) ou false (sem nota).
-const marcaNota=(i,modo)=>modo=='botao'?`<button class="fn" data-fn="${i}" aria-label="Nota ${+i+1}">${+i+1}</button>`
-  :modo=='link'?`<a class="fn" href="#n${i}" aria-label="Nota ${+i+1}">${+i+1}</a>`:'';
+// O número da nota tem id="fr<i>", para a volta ("Voltar ao versículo") encontrá-lo (feature 006).
+const marcaNota=(i,modo)=>modo=='botao'?`<button class="fn" id="fr${i}" data-fn="${i}" aria-label="Nota ${+i+1}">${+i+1}</button>`
+  :modo=='link'?`<a class="fn" id="fr${i}" href="#n${i}" aria-label="Nota ${+i+1}">${+i+1}</a>`:'';
 function vtext(t,modo){
   return esc(t).replace(/⟨/g,'<span class="nd">').replace(/⟩/g,'</span>').replace(/¶/g,'<br>')
     .replace(/⟦(\d+)⟧/g,(_,i)=>marcaNota(i,modo));
@@ -26,11 +27,15 @@ function verses(ch,a,z,modo){
   for(const [n,t,st] of ch.v){
     if(n<a||n>z)continue;
     const hs=ch.h[n];
-    if(hs){if(open){out+='</p>';open=false}out+=hs.map(h=>`<h3 class="vh">${vtext(h,false)}</h3>`).join('')}
+    if(hs){if(open){out+='</p>';open=false}out+=hs.map(h=>`<h2 class="vh">${vtext(h,false)}</h2>`).join('')}
     if(st||!open){if(open)out+='</p>';out+=`<p class="v ${st&&st!='p'?st:''}">`;open=true}
     out+=`<span id="v${n}"><sup class="vn">${n}</sup>${vtext(t,modo)} </span>`;
   }
   return out+(open?'</p>':'');
 }
-// Lista de notas do fim do capítulo
-const notas=(ch,c)=>ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:'';
+// Lista de notas do fim do capítulo. Cada nota recebe o foco ao ser aberta e termina com a volta ao
+// número da nota: botão no leitor (modo 'botao'), link nas páginas geradas (padrão).
+// Discreta na tela ("↩ voltar"), completa para o leitor de tela ("Voltar ao versículo 5")
+const voltaNota=(n,j,modo)=>modo=='botao'?`<button class="volta" type="button" data-volta="${j}" aria-label="Voltar ao versículo ${n[0]}">↩ voltar</button>`
+  :`<a class="volta" href="#fr${j}" aria-label="Voltar ao versículo ${n[0]}">↩ voltar</a>`;
+const notas=(ch,c,modo)=>ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}" tabindex="-1"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)} ${voltaNota(n,j,modo)}</li>`).join('')}</ol></div>`:'';

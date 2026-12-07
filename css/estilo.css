@@ -191,3 +191,6 @@ mark{background:light-dark(#f6dd8c,#6b5214);color:var(--ink);border-radius:3px;p
 .pular{position:absolute;left:12px;top:-100px;z-index:20;background:var(--gold);color:#1b1e2e;font-weight:600;padding:12px 18px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .pular:focus{top:8px}
 main:focus{outline:none}
+.volta{border:0;background:none;padding:2px 4px;margin:0;color:var(--gold-txt);font-size:14px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.volta:hover{text-decoration-thickness:2px}
+.notes li:focus{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}

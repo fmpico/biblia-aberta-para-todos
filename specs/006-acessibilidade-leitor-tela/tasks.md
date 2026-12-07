@@ -53,12 +53,12 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Independent Test**: só com teclado (e depois com NVDA), da capa até João 3:16, abrir e voltar de uma nota e marcar o capítulo.
 
-- [ ] T006 [US1] Em `js/biblia.js`, o título do capítulo passa de `<h2>` a `<h1>` com a mesma aparência (ajustar o seletor em `css/estilo.css`), para a tela de leitura ter título principal e receber o foco (research R2b)
-- [ ] T007 [US1] Notas no leitor: em `js/texto.js`, o botão da nota (modo 'botao') ganha `id="fr<i>"` e o link (modo 'link') `id="fr<i>"`; na lista de notas, cada item recebe `tabindex="-1"` e termina com a volta: no leitor, botão "Voltar ao versículo <n>" (`data-volta`); nas páginas geradas, link `href="#fr<i>"` com o mesmo texto (research R6)
-- [ ] T008 [US1] Em `js/iniciar.js`, ativar a nota leva o foco à nota (rolagem imediata com movimento reduzido) e "Voltar ao versículo" devolve o foco ao número da nota (research R6)
-- [ ] T009 [US1] Em `js/biblia.js`, "Li este capítulo" chama `anunciar("Capítulo marcado como lido")` / `anunciar("Capítulo desmarcado")`; mensagens de falha de carregamento (`failed`) com `role="alert"`
-- [ ] T010 [P] [US1] Em `css/estilo.css`, o botão/link "Voltar ao versículo" (44 px de altura, discreto) e o foco visível na nota
-- [ ] T011 [US1] Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`; conferir quickstart.md seção 3.1–3.3 no leitor e em `/ler/joao/3/` (360 e 1280 px, claro e escuro); commit da fase
+- [X] T006 [US1] Em `js/biblia.js`, o título do capítulo passa de `<h2>` a `<h1>` com a mesma aparência (ajustar o seletor em `css/estilo.css`), para a tela de leitura ter título principal e receber o foco (research R2b)
+- [X] T007 [US1] Notas no leitor: em `js/texto.js`, o botão da nota (modo 'botao') ganha `id="fr<i>"` e o link (modo 'link') `id="fr<i>"`; na lista de notas, cada item recebe `tabindex="-1"` e termina com a volta: no leitor, botão "Voltar ao versículo <n>" (`data-volta`); nas páginas geradas, link `href="#fr<i>"` com o mesmo texto (research R6)
+- [X] T008 [US1] Em `js/iniciar.js`, ativar a nota leva o foco à nota (rolagem imediata com movimento reduzido) e "Voltar ao versículo" devolve o foco ao número da nota (research R6)
+- [X] T009 [US1] Em `js/biblia.js`, "Li este capítulo" chama `anunciar("Capítulo marcado como lido")` / `anunciar("Capítulo desmarcado")`; mensagens de falha de carregamento (`failed`) com `role="alert"`
+- [X] T010 [P] [US1] Em `css/estilo.css`, o botão/link "Voltar ao versículo" (44 px de altura, discreto) e o foco visível na nota
+- [X] T011 [US1] Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`; conferir quickstart.md seção 3.1–3.3 no leitor e em `/ler/joao/3/` (360 e 1280 px, claro e escuro); commit da fase
 
 **Checkpoint**: MVP de leitura acessível.
 

@@ -11,7 +11,7 @@ Object.assign(LOOSE,{cantares:BY.canticodoscanticos,canticos:BY.canticodoscantic
 const CACHE={};
 function loadBook(b){return CACHE[b.id]??=fetch('data/'+b.id+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete CACHE[b.id];throw e})}
 async function chapter(b,c){const d=await loadBook(b);return d.ch[c-1]}
-const loading='<p class="small">Carregando o texto…</p>',failed='<div class="err">Não foi possível carregar o texto. Verifique a conexão e tente de novo.</div>';
+const loading='<p class="small">Carregando o texto…</p>',failed='<div class="err" role="alert">Não foi possível carregar o texto. Verifique a conexão e tente de novo.</div>';
 let ticket=0;
 
 // Progresso salvo no navegador
@@ -75,16 +75,18 @@ async function read(b,c,keepScroll){
   const prev=c>1?`#${b.id}-${c-1}`:null,next=c<b.n?`#${b.id}-${c+1}`:null;
   view.innerHTML=`<article class="read">
   <div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
-  <h2>${esc(b.name)} ${c}</h2><div class="small sub">Nova Bíblia Viva</div>
+  <h1>${esc(b.name)} ${c}</h1><div class="small sub">Nova Bíblia Viva</div>
   ${verses(ch,1,1e9,'botao')}
-  ${notas(ch,c)}
+  ${notas(ch,c,'botao')}
   <div class="acts"><span class="acoes"><button class="btn ${ok?'on':'main'}" id="mk" aria-pressed="${ok}">${ok?'✓ Lido':'Li este capítulo'}</button><button class="btn" id="compartilhar" type="button">Compartilhar</button></span>
   <span class="pager">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div>
   ${pl?linkDoPlano(pl,k):''}
   <p class="aviso-comp" id="avisoComp" role="status" aria-live="polite"></p></article>`;
   if(keepScroll)scrollTo(0,sy);
   // No plano em andamento, o botão segue as marcas do plano e marca nos dois lugares (FR-006)
-  document.getElementById('mk').onclick=()=>{if(pl)alternarNoPlano(pl,k);else{done.has(k)?done.delete(k):done.add(k);save()}read(b,c,true)};
+  // O botão é desenhado de novo: o foco volta a ele e o novo estado é anunciado (feature 006)
+  document.getElementById('mk').onclick=()=>{if(pl)alternarNoPlano(pl,k);else{done.has(k)?done.delete(k):done.add(k);save()}
+    read(b,c,true).then(()=>{const m=document.getElementById('mk');if(!m)return;m.focus();anunciar(m.getAttribute('aria-pressed')=='true'?'Capítulo marcado como lido':'Capítulo desmarcado')})};
   document.getElementById('compartilhar').onclick=()=>compartilhar(b,c);
 }
 // Compartilhar o capítulo pelo endereço próprio (/ler/<livro>/<cap>/), que tem prévia com o nome do capítulo.
