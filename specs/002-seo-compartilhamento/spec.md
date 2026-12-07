@@ -12,12 +12,24 @@
 
 ### Session 2026-12-07
 
-- Q: Quais endereços próprios (sem `#`) criar? → A: Um por capítulo (1.189, por exemplo `/joao/3/`),
+- Q: Quais endereços próprios (sem `#`) criar? → A: Um por capítulo (1.189, por exemplo `/ler/joao/3/`),
   gerados por script local a partir de `data/`, numa fase depois das Histórias 1 a 3. Exige emenda
   na constituição (Princípio II), porque a navegação deixa de ser só por hash.
 - Q: O que o visitante vê ao abrir um endereço próprio? → A: A página completa do capítulo, legível
   sem JavaScript, com o visual do site, o crédito da ONBV e links para o leitor (`#joao-3`), para os
   capítulos anterior e seguinte e para os mapas; sem redirecionamento.
+- Q: Onde ficam as páginas de capítulo geradas e qual é o endereço delas? → A: Numa pasta só,
+  `ler/`, gerada pelo script local e incluída no repositório; endereço `/ler/<livro>/<capítulo>/`
+  (por exemplo `/ler/joao/3/`). Nada é gerado na Vercel.
+- Q: O leitor deve ter um botão para compartilhar o capítulo com o endereço próprio? → A: Sim, só
+  na tela de capítulo, ao lado de "Li este capítulo": no celular abre o menu de compartilhar do
+  aparelho; no computador copia o link `/ler/<livro>/<capítulo>/` e avisa "Link copiado".
+- Q: A página de capítulo deve ter a barra de pesquisa do site? → A: Sim, o mesmo cabeçalho (logo,
+  pesquisa, Livros, Mapas); a pesquisa abre o leitor do site já com o resultado (por exemplo
+  `/?q=Sl+23`), e a página gerada continua sem JavaScript.
+- Q: Como deve ser a imagem de compartilhamento? → A: Uma imagem só para todas as páginas, com o
+  fundo azul-escuro da capa, a ilustração da Bíblia aberta com a fita dourada, o nome do site e a
+  frase "A Bíblia inteira, em linguagem de hoje".
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -97,26 +109,31 @@ são válidos e apontam um para o outro; conferir o endereço oficial declarado 
 
 Quem procura "João 3 Nova Bíblia Viva" ou "Salmo 23 linguagem de hoje" encontra a página daquele
 capítulo, e quem compartilha um capítulo vê uma prévia com o nome dele. Para isso, o site oferece
-endereços próprios, sem hash, para cada um dos 1.189 capítulos (por exemplo `/joao/3/`).
+endereços próprios, sem hash, para cada um dos 1.189 capítulos (por exemplo `/ler/joao/3/`).
 
 **Why this priority**: é o maior ganho de busca, mas também a maior mudança do projeto: cria
 centenas de arquivos gerados e pode exigir ajustar a constituição (Princípio II, navegação por
 hash). Por isso vem por último, numa fase separada da mesma feature, depois das Histórias 1 a 3.
 
-**Independent Test**: abrir um endereço próprio de capítulo (por exemplo `/joao/3/`) direto no
+**Independent Test**: abrir um endereço próprio de capítulo (por exemplo `/ler/joao/3/`) direto no
 navegador e num validador de prévias.
 
 **Acceptance Scenarios**:
 
 1. **Given** um endereço próprio de capítulo, **When** ele é aberto, **Then** o visitante vê o
    capítulo completo, com o visual do site, mesmo sem JavaScript, e sem ser redirecionado.
-4. **Given** um endereço próprio de capítulo, **When** o visitante quer continuar, **Then** encontra
-   links para ler no leitor do site (`/#joao-3`, onde pode marcar o capítulo como lido), para os
-   capítulos anterior e seguinte (nos endereços próprios deles) e para os mapas.
 2. **Given** um endereço próprio de capítulo, **When** ele é compartilhado, **Then** a prévia mostra
    "João 3 · Bíblia Aberta para Todos" e o início do texto do capítulo.
 3. **Given** um endereço próprio de capítulo, **When** ele é exibido, **Then** traz o crédito da
    ONBV exigido pela licença, como todas as páginas de leitura.
+4. **Given** um endereço próprio de capítulo, **When** o visitante quer continuar, **Then** encontra
+   links para ler no leitor do site (`/#joao-3`, onde pode marcar o capítulo como lido), para os
+   capítulos anterior e seguinte (nos endereços próprios deles) e para os mapas.
+5. **Given** o leitor do site em `#joao-3`, **When** o leitor toca em "Compartilhar", **Then** no
+   celular abre o menu de compartilhar do aparelho com o link `…/ler/joao/3/` e o título "João 3",
+   e no computador o link é copiado e aparece o aviso "Link copiado".
+6. **Given** uma página de capítulo, **When** o visitante busca "Sl 23" no cabeçalho, **Then** o
+   leitor do site abre com o resultado de Salmos 23 no painel de pesquisa.
 
 ---
 
@@ -135,6 +152,13 @@ navegador e num validador de prévias.
   arquivo, como já vale para `mapas/`.
 - Domínio: hoje o endereço de produção é `biblia-aberta-para-todos.vercel.app`; um domínio próprio
   (CLAUDE.md, seção 6, item 3) muda todos os endereços absolutos de uma vez.
+- Pesquisa vinda da página de capítulo com termo vazio ou só com espaços: o leitor abre a capa,
+  sem painel de erro.
+- Pesquisa vinda de fora com termo malicioso (`/?q=<script>…`): aparece como texto na mensagem
+  "Não encontrei o livro…", sem executar nada.
+- Compartilhar cancelado pelo leitor no menu do aparelho: nada acontece, sem mensagem de erro.
+- Navegador sem menu de compartilhar e sem permissão de copiar: o link aparece selecionável para
+  copiar à mão.
 - Prévias de branch na Vercel não devem aparecer nos buscadores nem competir com a produção.
 
 ## Requirements *(mandatory)*
@@ -160,8 +184,10 @@ navegador e num validador de prévias.
   pelos principais aplicativos de mensagem e redes sociais, incluindo o cartão grande do X.
 - **FR-006**: A descrição MUST ter até 160 caracteres, seguir o guia de voz e falar do benefício
   (grátis, sem cadastro, linguagem de hoje, mapas).
-- **FR-007**: O site MUST ter uma imagem de compartilhamento própria, em formato aceito por todos os
-  aplicativos (não vetorial), com proporção de cartão grande (cerca de 1,91:1) e o nome do site
+- **FR-007**: O site MUST ter uma única imagem de compartilhamento, usada pela página inicial e por
+  todas as páginas de capítulo, com o fundo azul-escuro da capa, a ilustração da Bíblia aberta com
+  a fita dourada, o nome do site e a frase "A Bíblia inteira, em linguagem de hoje", em formato
+  aceito por todos os aplicativos (não vetorial), com proporção de cartão grande (cerca de 1,91:1) e o nome do site
   legível também no recorte central quadrado.
 - **FR-008**: A imagem MUST ter texto alternativo declarado e MUST NOT usar material com licença
   incompatível (pode usar a ilustração da capa, os mapas próprios ou mapas de Shepherd com crédito).
@@ -180,7 +206,7 @@ navegador e num validador de prévias.
 **Páginas próprias (História 4)**
 
 - **FR-014**: O site MUST oferecer um endereço próprio, sem hash, para cada capítulo
-  (`/<livro>/<capítulo>/`, com os mesmos identificadores de livro usados no hash), cada um com
+  (`/ler/<livro>/<capítulo>/`, com os mesmos identificadores de livro usados no hash), cada um com
   título ("João 3 · Bíblia Aberta para Todos"), descrição (início do texto do capítulo), endereço
   oficial e prévia de compartilhamento próprios, e todos listados no mapa do site.
 - **FR-014a**: A página de capítulo MUST mostrar o texto completo do capítulo (títulos, parágrafos,
@@ -189,12 +215,22 @@ navegador e num validador de prévias.
 - **FR-014b**: A página de capítulo MUST ter links para o leitor do site no mesmo capítulo
   (`/#<livro>-<capítulo>`), para os capítulos anterior e seguinte (endereços próprios), para a lista
   de livros e para os mapas.
+- **FR-014e**: A página de capítulo MUST ter o mesmo cabeçalho do site (logo, pesquisa, "Livros" e
+  "Mapas"). A pesquisa MUST funcionar sem JavaScript na página gerada, levando ao leitor do site com
+  o termo pedido; o leitor MUST abrir o resultado dessa pesquisa ao carregar, como se o termo
+  tivesse sido digitado nele, e o termo MUST ser tratado como texto (sem virar HTML).
+- **FR-014d**: A tela de capítulo do leitor MUST ter um botão "Compartilhar", ao lado de "Li este
+  capítulo", que compartilha o endereço próprio do capítulo: pelo menu de compartilhar do aparelho
+  quando o navegador oferece; senão, copiando o link e mostrando "Link copiado" de forma anunciada
+  a leitores de tela. Se nem copiar for possível, MUST mostrar o link selecionável para copiar à
+  mão. O botão MUST seguir as regras de toque (44 px), teclado e contraste.
 - **FR-014c**: Antes da implementação da História 4, a constituição MUST receber uma emenda ao
   Princípio II que permita páginas estáticas geradas por script local, mantendo o hash como a
   navegação do leitor.
 - **FR-015**: Essas páginas MUST ser geradas por um script local sem dependências a partir de
-  `data/`, sem alterar o texto da ONBV, e o resultado MUST ser publicado como arquivos estáticos,
-  sem etapa de build na Vercel.
+  `data/`, sem alterar o texto da ONBV, todas dentro da pasta `ler/`, que vai para o repositório e é
+  publicada como arquivos estáticos, sem etapa de build na Vercel. Rodar o script de novo MUST
+  recriar a pasta inteira, sem sobras de páginas antigas.
 - **FR-016**: Cada página com texto bíblico MUST exibir o crédito da ONBV (CC BY-SA 4.0).
 
 **Restrições gerais**
