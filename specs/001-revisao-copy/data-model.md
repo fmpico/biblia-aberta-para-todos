@@ -41,10 +41,13 @@ sem escape (FR-024).
 
 | Lidos | Último aberto válido | Capa mostra |
 |---|---|---|
-| 0 | não | Números do site (FR-003) + "Começar a ler" como principal |
-| 0 | sim | Números do site + "Continuar: X" como principal |
-| ≥ 1 | sim/não | "Você já leu N capítulo(s) (P% da Bíblia)" + "Continuar: X" |
-| todos | — | Mensagem de parabéns, sem "Continuar" |
+| 0 | não | Números do site (FR-003) + "Começar a ler" (principal) + "Primeira vez?…" + "Explorar os mapas" |
+| 0 | sim | Números do site + "Continuar: X" (principal) + "Explorar os mapas" |
+| ≥ 1 | — | "Você já leu N capítulo(s) (P% da Bíblia)" + "Continuar: X" (principal) + "Explorar os mapas" |
+| todos | — | "Você leu a Bíblia inteira! Que tal começar de novo?" com link para Gênesis 1 + "Explorar os mapas" |
+
+Com 1 ou mais lidos sempre existe destino para "Continuar": se o último aberto for inválido ou não
+existir, o destino é o primeiro capítulo não lido da Bíblia.
 
 **Destino de "Continuar":** último aberto; se ele estiver lido, o próximo em ordem canônica; se for
 Apocalipse 22 e estiver lido, o primeiro não lido da Bíblia.

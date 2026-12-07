@@ -166,7 +166,8 @@ de FR-018.
   Bíblia", e não "0%".
 - Último capítulo aberto é o último de um livro e já está lido: "Continuar" leva ao capítulo 1
   do livro seguinte. Se for Apocalipse 22, leva ao primeiro capítulo não lido da Bíblia; se todos
-  foram lidos, a capa mostra uma mensagem de parabéns sem botão de continuar.
+  foram lidos, a capa mostra "Você leu a Bíblia inteira! Que tal começar de novo?", com link
+  para Gênesis 1, sem botão de continuar.
 - Leitor que abriu capítulos mas não marcou nenhum: a capa mostra os números do site (FR-003) e
   também o botão "Continuar" para o último capítulo aberto.
 - Valor de progresso salvo inválido ou adulterado no navegador (capítulo inexistente): é
@@ -197,7 +198,9 @@ de FR-018.
 - **FR-004**: Para quem tem capítulos lidos, a capa MUST mostrar "Você já leu N capítulo(s)
   (P% da Bíblia)" e o botão "Continuar: <Livro> <capítulo>", apontando para o último capítulo
   aberto ou, se ele já estiver marcado como lido, para o capítulo seguinte na ordem da Bíblia
-  (passando ao livro seguinte quando for o caso). Nesse estado, "Começar a ler" deixa de ser o botão principal.
+  (passando ao livro seguinte quando for o caso). Sempre que houver destino para "Continuar", ele
+  é o botão principal, "Explorar os mapas" continua como secundário e "Começar a ler" e "Primeira
+  vez?…" não aparecem.
 
 **Navegação e leitura**
 
@@ -373,7 +376,8 @@ de FR-018.
   especificado, conferidos tela a tela.
 - **SC-002**: Um visitante novo chega a um capítulo ou a um mapa em no máximo 1 toque a partir da
   capa.
-- **SC-003**: Um leitor que volta chega ao próximo capítulo em 1 toque a partir da capa.
+- **SC-003**: Um leitor que volta chega ao capítulo indicado por "Continuar" em 1 toque a partir
+  da capa.
 - **SC-004**: Nenhuma tela mostra "0 capítulos" ou "0%" a quem nunca marcou um capítulo.
 - **SC-005**: O mesmo destino tem o mesmo nome em 100% das telas ("Livros" no menu, "← Todos os
   livros" nos links de volta).

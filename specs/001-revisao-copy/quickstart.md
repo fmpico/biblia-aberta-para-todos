@@ -42,6 +42,9 @@ sem erros.
 | 13 | Rota Êxodo | Introdução nova; legenda com o aviso dos acampamentos e a chave de marcadores; passo 4 "O mar se abre" |
 | 14 | Rota 12 tribos | Introdução nova; passo de Judá "A maior porção"; legenda com "Fronteiras aproximadas." |
 | 15 | Página do livro Atos | Mapas deste livro na ordem histórica (Paulo 1, 2, 3, Roma) |
+| 16 | Só teclado (Tab, Enter, Espaço, Esc): capa, pesquisa com sugestão, botão "Li este capítulo", "Créditos completos" | Todos alcançáveis, com foco visível; `<details>` abre e fecha pelo teclado; leitor de tela anuncia "Li este capítulo" como botão com estado (constituição, Princípio V) |
+| 17 | Contraste dos elementos novos (botões da capa, link "Primeira vez?", sugestão, rodapé) nos temas claro e escuro, com o inspetor de acessibilidade do navegador | Razão ≥ 4,5:1 para texto normal (WCAG 2.1 AA) |
+| 18 | Abrir direto pela URL `#joao-3`, `#mapa-exodo`, `#atlas-persia`, `#1-samuel` | Cada link abre a tela certa (FR-021) |
 
 ## 3. Prévia na Vercel (antes do merge na `main`)
 

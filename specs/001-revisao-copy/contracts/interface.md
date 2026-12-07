@@ -50,3 +50,5 @@ FR-019.
      `index.html` ou `js/`.
   5. `estilos-inline`: nenhum atributo `style=` em `index.html` ou `js/` (ignora `font-style=`).
   6. `vercel`: `vercel.json` é JSON válido e tem os cabeçalhos de C3.
+  7. `titulos-esperados`: cada par (rota, lugar) das tabelas de FR-018 e FR-019 tem exatamente o
+     título novo da spec.

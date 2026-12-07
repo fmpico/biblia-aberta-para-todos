@@ -45,7 +45,7 @@ qualquer tela com a CSP ativa
 - [ ] T005 [P] Atualizar `vercel.json` com a regra `source: "/(.*)"` e os cabeçalhos de research.md D2, mantendo as regras de cache existentes (FR-022, FR-023)
 - [ ] T006 [P] Criar em `css/estilo.css` as classes que substituem os estilos inline (título grande da lista de livros, subtítulos de seção com margem, `.small` com margem do capítulo e da pesquisa, grupo de botões de navegação do capítulo, parágrafo do botão "Ler o capítulo inteiro", parágrafos do rodapé, títulos de seção da página de mapas) (research.md D1)
 - [ ] T007 Trocar os 9 atributos `style=` de `js/biblia.js` pelas classes de T006; na barra de progresso (`meter`), emitir `data-p="<porcentagem>"` e, depois de cada `innerHTML` que contém barras, aplicar `el.style.width` via uma função `aplicarBarras(raiz)` (research.md D1)
-- [ ] T008 [P] Trocar os 2 atributos `style=` de `js/mapas.js` e os 2 de `index.html` pelas classes de T006
+- [ ] T008 Trocar os 2 atributos `style=` de `js/mapas.js` e os 2 de `index.html` pelas classes de T006
 - [ ] T009 Rodar `node scripts/verificar.js` (regras `estilos-inline` e `vercel` com `ok`) e abrir capa, um livro, um capítulo e a página de mapas em `python3 -m http.server 8000` para conferir que o visual não mudou; commit da fase
 
 **Checkpoint**: publicação segura e sem estilos inline; histórias podem começar
@@ -79,7 +79,7 @@ qualquer tela com a CSP ativa
 
 - [ ] T014 [US2] Em `js/biblia.js`, validar o progresso ao carregar: descartar de `done` os itens que não correspondem a livro e capítulo existentes e ignorar `last` inválido (data-model.md, Progresso de leitura `biblia-lidos` e `biblia-ultimo`, regra "Validação ao ler")
 - [ ] T015 [US2] Em `js/biblia.js`, criar `destinoContinuar()` que aplica a regra de data-model.md (Progresso de leitura, "Destino de Continuar"): último aberto; se lido, o seguinte na ordem de `BOOKS`; Apocalipse 22 lido → primeiro não lido; tudo lido → `null`
-- [ ] T016 [US2] Estender `capa()` em `js/biblia.js` com os demais estados de data-model.md (tabela "Estados da capa"): "Você já leu N capítulo(s) (P% da Bíblia)" com singular/plural e "menos de 1%" (regra "Porcentagem"), botão principal "Continuar: <Livro> <cap>" escapado com `esc`, e mensagem de parabéns sem botão quando tudo foi lido (FR-004, FR-024)
+- [ ] T016 [US2] Estender `capa()` em `js/biblia.js` com os demais estados de data-model.md (tabela "Estados da capa", incluindo quais botões aparecem em cada estado): "Você já leu N capítulo(s) (P% da Bíblia)" com singular/plural e "menos de 1%" (regra "Porcentagem"), botão principal "Continuar: <Livro> <cap>" escapado com `esc`, "Explorar os mapas" como secundário, e "Você leu a Bíblia inteira! Que tal começar de novo?" com link para Gênesis 1 quando tudo foi lido (FR-004, FR-024)
 - [ ] T017 [US2] Em `read()` de `js/biblia.js`, trocar o botão por "Li este capítulo" / "✓ Lido" com `aria-pressed` refletindo o estado (data-model.md, Botão de capítulo lido) (FR-007)
 - [ ] T018 [US2] Em `js/biblia.js`, trocar "concluído(s)" por "lido(s)" na página do livro (contador e `aria-label` dos capítulos: "Capítulo N, lido") e manter "N lidos" na lista de livros (FR-008, contracts/interface.md C2)
 - [ ] T019 [US2] Conferir quickstart.md itens 3, 4 e 5, mais os casos de borda: só capítulos abertos sem marcar; `localStorage` com `biblia-ultimo` adulterado para `<img src=x onerror=alert(1)>` (deve ser ignorado e nada executado); commit da fase
@@ -96,7 +96,7 @@ qualquer tela com a CSP ativa
 
 ### Tests for User Story 3
 
-- [ ] T020 [US3] Acrescentar a regra `textos-antigos` em `scripts/verificar.js` com a lista de textos substituídos que não podem aparecer em `index.html` e `js/*.js`: "Sumário geral", ">Sumário<", "Marcar capítulo como concluído", "Capítulo concluído", "Pesquisar: João 3:16", "Não reconheci o livro", "Começar por Gênesis 1", "Continuar a leitura", "A Palavra em linguagem de hoje", "capítulos concluídos", "Rota interativa", "Siga as rotas passo a passo" (C4 regra 4); confirmar que falha hoje
+- [ ] T020 [US3] Acrescentar a regra `textos-antigos` em `scripts/verificar.js` com a lista de textos substituídos que não podem aparecer em `index.html` e `js/*.js`: "Sumário geral", ">Sumário<", "Marcar capítulo como concluído", "Capítulo concluído", "Pesquisar: João 3:16", "Não reconheci o livro", "Começar por Gênesis 1", "Continuar a leitura", "A Palavra em linguagem de hoje", "capítulos concluídos", "Rota interativa", "Rotas interativas", "Siga as rotas passo a passo" (C4 regra 4); confirmar que falha hoje
 
 ### Implementation for User Story 3
 
@@ -145,7 +145,7 @@ qualquer tela com a CSP ativa
 
 ### Tests for User Story 5
 
-- [ ] T037 [US5] Acrescentar a regra `titulos` em `scripts/verificar.js`: fora de `mapa-jerusalem`, nenhum `S[i][1]` igual ao nome do lugar `P[S[i][0]][0]`, comparando sem acentos, sem maiúsculas e sem artigo inicial ("O", "A", "Os", "As") (data-model.md, Rota `S[i][1]`) (C4 regra 1); confirmar que falha hoje
+- [ ] T037 [US5] Acrescentar a regra `titulos` em `scripts/verificar.js`: fora de `mapa-jerusalem`, nenhum `S[i][1]` igual ao nome do lugar `P[S[i][0]][0]`, comparando sem acentos, sem maiúsculas e sem artigo inicial ("O", "A", "Os", "As") (data-model.md, Rota `S[i][1]`) (C4 regra 1); e a regra `titulos-esperados` com a tabela (rota, lugar, título novo) de FR-018 e FR-019, conferindo cada um dos 51 títulos (C4 regra 7); confirmar que as duas falham hoje
 - [ ] T038 [P] [US5] Acrescentar a regra `versiculos` em `scripts/verificar.js`: para cada passo, livro, capítulo e versículos de `S[i][3]` existem em `data/` (data-model.md, Rota `S[i][3]`) (C4 regra 3); deve passar já hoje
 
 ### Implementation for User Story 5
@@ -165,7 +165,7 @@ qualquer tela com a CSP ativa
 **Purpose**: documentação, validação final e publicação
 
 - [ ] T044 [P] Atualizar `CLAUDE.md`: seção 3.5 com `GRUPOS` (como incluir uma rota nova num grupo) e o novo comportamento de `legend`; seção 3.6 com `node scripts/verificar.js`; seção 3.7 com os cabeçalhos de segurança; seção 6 marcando o item 1 como feito
-- [ ] T045 Rodar `node scripts/verificar.js` com todas as regras `ok` em < 10 s (SC-010) e percorrer quickstart.md seção 2 inteira em computador e 360 px, temas claro e escuro, console sem erros (SC-001 a SC-009); commit
+- [ ] T045 Rodar `node scripts/verificar.js` com todas as regras `ok` em < 10 s (SC-010) e percorrer quickstart.md seção 2 inteira (itens 1 a 18, incluindo teclado, contraste e links diretos) em computador e 360 px, temas claro e escuro, console sem erros (SC-001 a SC-009, constituição Princípio V); revisar os textos sem tabela na spec (erro de capítulo, parabéns, rótulos) contra o guia de voz (FR-020); commit
 - [ ] T046 Publicar no GitHub (exige login do responsável): criar o repositório, enviar a `master` local como `main` e enviar a branch `001-revisao-copy`
 - [ ] T047 Importar o repositório na Vercel (exige login do responsável; Framework "Other", sem build, saída na raiz) e obter a URL da prévia da branch `001-revisao-copy`
 - [ ] T048 Conferir a prévia conforme quickstart.md seção 3: cabeçalhos com `curl -sI` na página inicial, em `data/joao.json` e em `mapas/palestina-mini.jpg` (SC-011) e itens 1, 3, 12 e 13 no navegador sem bloqueios da CSP (FR-027)
@@ -190,7 +190,7 @@ qualquer tela com a CSP ativa
 
 ### Parallel Opportunities
 
-- Fase 2: T005, T006 e T008 (arquivos diferentes)
+- Fase 2: T005 e T006 (arquivos diferentes); T007 e T008 depois de T006
 - US1: T011 (CSS) em paralelo com T010/T012
 - US3: T021, T022, T023 e T025 em paralelo; T024, T026 e T027 em sequência (`js/biblia.js`)
 - US4: T035 (CSS) em paralelo com T030 a T034
