@@ -30,7 +30,7 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: arquivo novo carregado na ordem certa, sem mudança visível.
 
-- [ ] T001 Criar `js/planos.js` vazio com o cabeçalho de comentário do projeto e carregá-lo em `index.html` depois de `js/biblia.js` e antes de `js/mapas-dados.js` (plan.md, Structure Decision); conferir no navegador que capa, leitura e mapas continuam iguais e o console está limpo
+- [X] T001 Criar `js/planos.js` vazio com o cabeçalho de comentário do projeto e carregá-lo em `index.html` depois de `js/biblia.js` e antes de `js/mapas-dados.js` (plan.md, Structure Decision); conferir no navegador que capa, leitura e mapas continuam iguais e o console está limpo
 
 ---
 
@@ -38,11 +38,11 @@ Site estático na raiz: `index.html`, `js/`, `css/`, `scripts/`, `ler/` (gerado)
 
 **Purpose**: dados dos planos, cálculo dos dias, andamento guardado e cabeçalho. Bloqueia todas as histórias.
 
-- [ ] T002 Acrescentar a regra `planos` em `scripts/verificar.js` (research.md D9): avaliar `js/texto.js` + `js/planos.js` num escopo isolado e conferir, para cada plano, cobertura exata e ordenada das trilhas sem repetição, número de dias, nenhum dia vazio, diferença ≤ 2 entre o maior e o menor dia, Malaquias 4 e Apocalipse 22 no dia 365 de "A Bíblia em um ano", `Plano.id` sem dígito no fim (data-model.md `Plano.id`) e o link `/#planos` no cabeçalho de `index.html`; rodar e confirmar que falha
-- [ ] T003 Em `js/planos.js`, definir `PLANOS` com os três planos (data-model.md `Plano.id`, `Plano.t`, `Plano.frase`, `Plano.dias`, `Plano.trilhas`; textos de contracts/interface.md C2) e `diasDoPlano(plano)` com a repartição por arredondamento (research.md D2), com cache por plano; sem tocar no DOM ao carregar
-- [ ] T004 Em `js/planos.js`, implementar o andamento: ler `localStorage['biblia-plano']` com validação de `PlanoEmAndamento.v`, `PlanoEmAndamento.id`, `PlanoEmAndamento.inicio` e `PlanoEmAndamento.lidos` (data-model.md; inválido descarta tudo, item fora do plano é ignorado, data futura vira hoje), gravar com `try/catch` como `save()`, e as funções derivadas dia atual, dia do calendário (datas locais via `Date.UTC`, research.md D4), porcentagem e leitura de hoje (data-model.md, Derivados exibidos)
-- [ ] T005 Trocar a `nav` de `index.html` para `Livros · Planos · Mapas` (contracts/interface.md C4); em `js/biblia.js`, marcar `aria-current` em "Planos" para `#planos` e `#plano-…`
-- [ ] T006 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`: regras `paginas` e `planos` ok; conferir em 360 px que o cabeçalho cabe sem rolagem lateral no leitor e numa página `/ler/`
+- [X] T002 Acrescentar a regra `planos` em `scripts/verificar.js` (research.md D9): avaliar `js/texto.js` + `js/planos.js` num escopo isolado e conferir, para cada plano, cobertura exata e ordenada das trilhas sem repetição, número de dias, nenhum dia vazio, diferença ≤ 2 entre o maior e o menor dia, Malaquias 4 e Apocalipse 22 no dia 365 de "A Bíblia em um ano", `Plano.id` sem dígito no fim (data-model.md `Plano.id`) e o link `/#planos` no cabeçalho de `index.html`; rodar e confirmar que falha
+- [X] T003 Em `js/planos.js`, definir `PLANOS` com os três planos (data-model.md `Plano.id`, `Plano.t`, `Plano.frase`, `Plano.dias`, `Plano.trilhas`; textos de contracts/interface.md C2) e `diasDoPlano(plano)` com a repartição por arredondamento (research.md D2), com cache por plano; sem tocar no DOM ao carregar
+- [X] T004 Em `js/planos.js`, implementar o andamento: ler `localStorage['biblia-plano']` com validação de `PlanoEmAndamento.v`, `PlanoEmAndamento.id`, `PlanoEmAndamento.inicio` e `PlanoEmAndamento.lidos` (data-model.md; inválido descarta tudo, item fora do plano é ignorado, data futura vira hoje), gravar com `try/catch` como `save()`, e as funções derivadas dia atual, dia do calendário (datas locais via `Date.UTC`, research.md D4), porcentagem e leitura de hoje (data-model.md, Derivados exibidos)
+- [X] T005 Trocar a `nav` de `index.html` para `Livros · Planos · Mapas` (contracts/interface.md C4); em `js/biblia.js`, marcar `aria-current` em "Planos" para `#planos` e `#plano-…`
+- [X] T006 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js`: regras `paginas` e `planos` ok; conferir em 360 px que o cabeçalho cabe sem rolagem lateral no leitor e numa página `/ler/`
 
 **Checkpoint**: planos calculados e conferidos; cabeçalho novo em todo o site.
 

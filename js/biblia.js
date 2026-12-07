@@ -110,7 +110,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
   document.title=tituloTela(h);
   hero.hidden=h!='sumario';
-  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))));
+  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
   const m=h.match(/^(.+)-(\d+)$/);
   if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
