@@ -59,7 +59,7 @@ A conferência no navegador segue o [quickstart.md](quickstart.md).
 ### Implementation for User Story 1
 
 - [X] T009 [US1] Criar `tituloTela(h)` em `js/biblia.js` com os textos de contracts/interface.md C2 e as regras de data-model.md `Tela.tituloAba` (capa, livro, capítulo, `mapas`, `ROUTES[h].t`, `ATLAS[h].t`, hash inválido → capa) e chamá-la em `route()` antes de carregar o texto
-- [ ] T010 [US1] Conferir no navegador os itens 1 a 5 do quickstart.md (inclusive voltar e avançar e `1 Samuel 3`, `Judas 1`), em 1280 px e 360 px; depois percorrer no navegador headless todas as telas (capa, 66 livros, 1.189 capítulos, `mapas`, 11 rotas, 7 atlas) e comparar cada `document.title` com o esperado (SC-001); commit da fase
+- [X] T010 [US1] Conferir no navegador os itens 1 a 5 do quickstart.md (inclusive voltar e avançar e `1 Samuel 3`, `Judas 1`), em 1280 px e 360 px; depois percorrer no navegador headless todas as telas (capa, 66 livros, 1.189 capítulos, `mapas`, 11 rotas, 7 atlas) e comparar cada `document.title` com o esperado (SC-001); commit da fase
 
 **Checkpoint**: História 1 funcionando e conferida
 
@@ -74,7 +74,7 @@ merge, quickstart.md seção 4
 
 ### Tests for User Story 2
 
-- [ ] T011 [US2] Acrescentar a regra `metadados` em `scripts/verificar.js` (research.md D10): título, descrição ≤ 160 caracteres, `canonical`, tags Open Graph e do X em `index.html` com os valores de data-model.md `Metadados de compartilhamento`; `compartilhar-v1.png` existe, é PNG 1200×630 (lido do cabeçalho IHDR) e tem menos de 300 KB; confirmar que falha
+- [X] T011 [US2] Acrescentar a regra `metadados` em `scripts/verificar.js` (research.md D10): título, descrição ≤ 160 caracteres, `canonical`, tags Open Graph e do X em `index.html` com os valores de data-model.md `Metadados de compartilhamento`; `compartilhar-v1.png` existe, é PNG 1200×630 (lido do cabeçalho IHDR) e tem menos de 300 KB; confirmar que falha
 
 ### Implementation for User Story 2
 

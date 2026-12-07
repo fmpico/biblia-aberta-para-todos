@@ -84,8 +84,17 @@ function capa(){
     :`<a class="btn main" href="#genesis-1">Começar a ler</a>${mapas}
     <a class="first" href="#joao-1">Primeira vez? Comece pelo Evangelho de João</a>`;
 }
+// Título da aba: o nome da tela seguido do nome do site; hash desconhecido cai na capa, como a tela
+const SITE='Bíblia Aberta para Todos';
+function tituloTela(h){
+  const m=h.match(/^(.+)-(\d+)$/);
+  const nome=m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n?BY[m[1]].name+' '+(+m[2])
+    :BY[h]?BY[h].name:h=='mapas'?'Mapas bíblicos':ROUTES[h]?ROUTES[h].t:ATLAS[h]?ATLAS[h].t:null;
+  return nome?nome+' · '+SITE:SITE+' · A Bíblia inteira em linguagem de hoje';
+}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'sumario';
+  document.title=tituloTela(h);
   hero.hidden=h!='sumario';
   document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))));
   ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
