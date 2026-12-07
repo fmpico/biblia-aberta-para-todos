@@ -101,9 +101,9 @@ gerador.
 
 **Independent Test**: abrir `#mapa-igrejas`; oito passos na ordem de Apocalipse 1–3; cartão em `#apocalipse`.
 
-- [ ] T018 [US4] Declarar `ROUTES['mapa-igrejas']` em `js/mapas-dados.js`: `t`, `intro`, `legend`, `base:'mediterraneo'`, `books:['apocalipse']`, `zoom` alto o bastante para separar as cidades (research R1), `P` (research R4), `path` Patmos → Éfeso → Esmirna → Pérgamo → Tiatira → Sardes → Filadélfia → Laodiceia e 8 passos `S` (Ap 1.9–11 e uma mensagem de cada carta em Ap 2–3)
-- [ ] T019 [US4] Incluir `mapa-igrejas` no segundo laço de conversão e em `GRUPOS`, grupo "Igreja", depois de `mapa-roma`, em `js/mapas-dados.js`
-- [ ] T020 [US4] Rodar a verificação e conferir `#mapa-igrejas` pelo quickstart.md (seção 3, rótulos sem sobreposição no passo atual em 360 px) e o cartão em `#apocalipse` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); commit da fase
+- [X] T018 [US4] Declarar `ROUTES['mapa-igrejas']` em `js/mapas-dados.js`: `t`, `intro`, `legend`, `base:'mediterraneo'`, `books:['apocalipse']`, `zoom` alto o bastante para separar as cidades (research R1), `P` (research R4), `path` Patmos → Éfeso → Esmirna → Pérgamo → Tiatira → Sardes → Filadélfia → Laodiceia e 8 passos `S` (Ap 1.9–11 e uma mensagem de cada carta em Ap 2–3)
+- [X] T019 [US4] Incluir `mapa-igrejas` no segundo laço de conversão e em `GRUPOS`, grupo "Igreja", depois de `mapa-roma`, em `js/mapas-dados.js`
+- [X] T020 [US4] Rodar a verificação e conferir `#mapa-igrejas` pelo quickstart.md (seção 3, rótulos sem sobreposição no passo atual em 360 px) e o cartão em `#apocalipse` e reler as narrações contra o guia de voz 5.4 (presente, "você", "a.C."); commit da fase
 
 **Checkpoint**: as quatro rotas completas.
 

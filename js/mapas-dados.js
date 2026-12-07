@@ -455,7 +455,23 @@ Object.assign(ROUTES,{
    ['sus','O pedido do copeiro','No palácio de Susã, Neemias, copeiro do rei Artaxerxes, pede licença para reconstruir a cidade dos seus pais. O rei concorda.',['neemias',2,5,6]],
    ['jrs','Muros em 52 dias','Mesmo sob ameaças dos inimigos, o povo termina de reconstruir os muros de Jerusalém em apenas 52 dias.',['neemias',6,15,15]]]}
 });
-{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos','mapa-exilio']){const r=ROUTES[id],pj=PROJ(r.base);
+// 004 · As sete igrejas do Apocalipse (mapa do Mediterrâneo), na ordem das cartas
+Object.assign(ROUTES,{
+ 'mapa-igrejas':{t:'As sete igrejas do Apocalipse',base:'mediterraneo',books:['apocalipse'],zoom:5,
+  intro:'Exilado em Patmos, João recebe de Jesus sete cartas para sete igrejas da Ásia. Siga o caminho do mensageiro, na ordem em que as cartas aparecem.',
+  legend:'O percurso liga as cidades na ordem das cartas, que acompanha uma estrada romana em círculo pela província da Ásia. As ruínas das sete cidades ficam na Turquia de hoje.',
+  P:{pat:['Patmos',26.55,37.32,1,'l'],efe:['Éfeso',27.34,37.94,1],esm:['Esmirna',27.14,38.42,1,'l'],per:['Pérgamo',27.18,39.12,1,'l'],tia:['Tiatira',27.84,38.92,1],sar:['Sardes',28.04,38.48,1],fil:['Filadélfia',28.52,38.35,1],lao:['Laodiceia',29.11,37.84,1]},
+  path:['pat','efe','esm','per','tia','sar','fil','lao'],
+  S:[['pat','A visão no dia do Senhor','Exilado na ilha por causa da palavra de Deus, João vê Jesus glorificado e recebe a ordem de escrever às sete igrejas.',['apocalipse',1,9,11]],
+   ['efe','O primeiro amor','A igreja trabalha muito e não desiste, mas já não ama Jesus como no princípio. Ele a chama de volta.',['apocalipse',2,2,4]],
+   ['esm','Fiéis até a morte','Pobre e perseguida, a igreja é rica aos olhos de Deus. Jesus pede que ela não tenha medo e seja fiel até a morte.',['apocalipse',2,9,10]],
+   ['per','Firmes numa cidade difícil','A igreja vive onde está o trono de Satanás e continua fiel, mesmo depois da morte de Antipas, testemunha de Jesus.',['apocalipse',2,13,13]],
+   ['tia','Um amor que cresce','Jesus elogia o amor, a fé, o serviço e a paciência da igreja, que faz mais agora do que no princípio.',['apocalipse',2,19,19]],
+   ['sar','Viva só na fama','A igreja tem fama de viva, mas está morta. Jesus manda que ela acorde e fortaleça o pouco que resta.',['apocalipse',3,1,2]],
+   ['fil','Uma porta aberta','A igreja tem pouca força, mas guarda a palavra de Jesus. Diante dela, ele abre uma porta que ninguém pode fechar.',['apocalipse',3,8,8]],
+   ['lao','Nem quente nem frio','A igreja se acha rica e sem necessidades, mas está morna. Mesmo assim, Jesus bate à porta e quer entrar.',['apocalipse',3,15,20]]]}
+});
+{const seen=new Set();for(const id of ['mapa-davi','mapa-mundo-at','mapa-elias','mapa-reinos','mapa-exilio','mapa-igrejas']){const r=ROUTES[id],pj=PROJ(r.base);
   for(const k in r.P){const p=r.P[k];if(seen.has(p))continue;seen.add(p);const[x,y]=pj(p[1],p[2]);p[1]=x;p[2]=y}
   if(r.AP)for(const k in r.AP)r.AP[k]=r.AP[k].map(([a,b])=>pj(a,b));if(r.C)r.C=r.C.map(([n,a,b,t])=>{const[x,y]=pj(a,b);return[n,x,y,t]})}}
 
@@ -466,7 +482,7 @@ const GRUPOS=[
  ['Reino',['mapa-davi','mapa-reinos','mapa-elias']],
  ['Exílio e retorno',['mapa-exilio']],
  ['Jesus',['mapa-jesus','mapa-jerusalem']],
- ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma']]
+ ['Igreja',['mapa-paulo','mapa-paulo-2','mapa-paulo-3','mapa-roma','mapa-igrejas']]
 ];
 // Lista de cartões: rotas na ordem de GRUPOS (cada uma sabe seu grupo), depois o atlas histórico
 const MAPS=[...GRUPOS.flatMap(([g,ids])=>ids.map(id=>{const r=ROUTES[id];return{id,t:r.t,b:r.books,base:r.base,rota:true,g}})),...Object.entries(ATLAS).map(([id,a])=>({id,t:a.t,b:a.books,base:a.base}))];
