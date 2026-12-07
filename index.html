@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bíblia Aberta para Todos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Leia a Bíblia completa em linguagem de hoje, encontre qualquer versículo, acompanhe sua leitura e explore mapas bíblicos interativos. Gratuito e sem cadastro.">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#sumario"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 7c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 8v17" stroke="currentColor" stroke-width="2"/><path d="M20 6v10l2-2 2 2V6" fill="#e0b45a"/></svg>Bíblia <b>Aberta</b> para Todos</a>
+    <form class="search" id="sf" role="search">
+      <input id="q" type="search" placeholder="Pesquisar: João 3:16 ou Salmos 23" aria-label="Pesquisar livro, capítulo e versículo" autocomplete="off">
+      <button>Buscar</button>
+    </form>
+    <nav><a href="#sumario" data-n="sumario">Sumário</a><a href="#mapas" data-n="mapas">Mapas</a></nav>
+  </div>
+</header>
+
+<section class="hero band" id="hero" hidden>
+  <div class="wrap">
+    <div>
+      <h1>A Palavra em linguagem de hoje, ao alcance de todos</h1>
+      <p>Leia a Nova Bíblia Viva livro por livro, encontre qualquer versículo em segundos e acompanhe os capítulos que você já concluiu.</p>
+      <div id="contBox"></div>
+      <div class="stat"><div><b id="stDone">0</b>capítulos concluídos</div><div><b id="stPct">0%</b>da Bíblia lida</div><div><b>66</b>livros</div></div>
+    </div>
+    <svg viewBox="0 0 520 360" role="img" aria-label="Bíblia aberta com fita marcadora dourada">
+      <defs><radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f6d98f" stop-opacity=".55"/><stop offset="1" stop-color="#f6d98f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e9e5d6"/></linearGradient>
+      <linearGradient id="pg2" x1="1" x2="0"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e9e5d6"/></linearGradient>
+      <g id="ln"><rect width="150" height="5" rx="2.5" fill="#c9c4b2"/></g></defs>
+      <ellipse cx="260" cy="170" rx="260" ry="190" fill="url(#glow)"/>
+      <ellipse cx="260" cy="318" rx="215" ry="20" fill="#000" opacity=".28"/>
+      <path d="M40 300 L260 318 L480 300 L480 88 L260 104 L40 88Z" fill="#6b2430"/>
+      <path d="M50 290 C130 270 200 280 260 306 L260 92 C200 66 130 58 50 78Z" fill="url(#pg)"/>
+      <path d="M470 290 C390 270 320 280 260 306 L260 92 C320 66 390 58 470 78Z" fill="url(#pg2)"/>
+      <path d="M260 92 L260 306" stroke="#bdb59c" stroke-width="2"/>
+      <g transform="translate(82 108) rotate(4)"><use href="#ln"/><use href="#ln" y="18"/><use href="#ln" y="36"/><use href="#ln" y="54" width="120"/><use href="#ln" y="80"/><use href="#ln" y="98"/><use href="#ln" y="116"/><use href="#ln" y="134"/></g>
+      <g transform="translate(290 118) rotate(-4)"><use href="#ln"/><use href="#ln" y="18"/><use href="#ln" y="36"/><use href="#ln" y="62"/><use href="#ln" y="80"/><use href="#ln" y="98"/><use href="#ln" y="116"/><use href="#ln" y="134"/></g>
+      <path d="M330 72 L330 338 L344 324 L358 338 L358 70Z" fill="#d6a33e"/><path d="M330 72 L336 72 L336 332 L330 338Z" fill="#f2cd7a"/>
+    </svg>
+  </div>
+</section>
+
+<main id="app" class="band"><div class="wrap" id="view"></div></main>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="shade" data-close></div>
+  <aside><button class="x" data-close aria-label="Fechar">×</button><div class="small">Resultado da pesquisa</div><div id="res"></div></aside>
+</div>
+
+<footer class="band small"><div class="wrap"><p style="margin:0 0 8px">Texto bíblico: Biblica® Open Nova Bíblia Viva™, Copyright © 2007, 2010 by Biblica, Inc. Disponibilizado sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)</a>. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Fonte: <a href="https://ebible.org/details.php?id=poronbv">eBible.org</a>. O texto foi convertido do formato USFM para exibição neste site, sem alterações no conteúdo.</p><p style="margin:0">Bíblia Aberta para Todos · O progresso de leitura fica salvo neste navegador.</p></div></footer>
+
+<script src="js/biblia.js"></script>
+<script src="js/mapas-dados.js"></script>
+<script src="js/mapas.js"></script>
+<script src="js/iniciar.js"></script>
+</body>
+</html>

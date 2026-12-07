@@ -1,0 +1,116 @@
+// Bíblia Aberta para Todos — livros, leitura, pesquisa, progresso e rotas da página (#hash)
+// Scripts clássicos (sem módulos e sem build): as constantes ficam no escopo global e os arquivos são carregados em ordem pelo index.html.
+
+const RAW="AT:Gênesis|Gn|50;Êxodo|Êx|40;Levítico|Lv|27;Números|Nm|36;Deuteronômio|Dt|34;Josué|Js|24;Juízes|Jz|21;Rute|Rt|4;1 Samuel|1Sm|31;2 Samuel|2Sm|24;1 Reis|1Rs|22;2 Reis|2Rs|25;1 Crônicas|1Cr|29;2 Crônicas|2Cr|36;Esdras|Ed|10;Neemias|Ne|13;Ester|Et|10;Jó|Jó|42;Salmos|Sl|150;Provérbios|Pv|31;Eclesiastes|Ec|12;Cântico dos Cânticos|Ct|8;Isaías|Is|66;Jeremias|Jr|52;Lamentações|Lm|5;Ezequiel|Ez|48;Daniel|Dn|12;Oseias|Os|14;Joel|Jl|3;Amós|Am|9;Obadias|Ob|1;Jonas|Jn|4;Miqueias|Mq|7;Naum|Na|3;Habacuque|Hc|3;Sofonias|Sf|3;Ageu|Ag|2;Zacarias|Zc|14;Malaquias|Ml|4#NT:Mateus|Mt|28;Marcos|Mc|16;Lucas|Lc|24;João|Jo|21;Atos|At|28;Romanos|Rm|16;1 Coríntios|1Co|16;2 Coríntios|2Co|13;Gálatas|Gl|6;Efésios|Ef|6;Filipenses|Fp|4;Colossenses|Cl|4;1 Tessalonicenses|1Ts|5;2 Tessalonicenses|2Ts|3;1 Timóteo|1Tm|6;2 Timóteo|2Tm|4;Tito|Tt|3;Filemom|Fm|1;Hebreus|Hb|13;Tiago|Tg|5;1 Pedro|1Pe|5;2 Pedro|2Pe|3;1 João|1Jo|5;2 João|2Jo|1;3 João|3Jo|1;Judas|Jd|1;Apocalipse|Ap|22";
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const key=s=>strip(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOOKS=[];
+RAW.split('#').forEach(part=>{const[t,list]=part.split(':');list.split(';').forEach(x=>{const[name,ab,n]=x.split('|');BOOKS.push({id:key(name).replace(/^(\d)/,'$1-'),name,ab,n:+n,t})})});
+const BY=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+const TOTAL=BOOKS.reduce((a,b)=>a+b.n,0);
+// índice de nomes: com acento primeiro (distingue Jó de Jo/João), depois sem acento
+const EXACT={},LOOSE={};
+BOOKS.forEach(b=>{const lc=s=>s.toLowerCase().replace(/\s/g,'');EXACT[lc(b.name)]=EXACT[lc(b.ab)]=b;LOOSE[key(b.name)]??=b;LOOSE[key(b.ab)]??=b});
+Object.assign(LOOSE,{cantares:BY.canticodoscanticos,canticos:BY.canticodoscanticos,jo:BY.joao});
+
+// Texto: um arquivo data/<livro>.json por livro, carregado quando necessário
+const CACHE={};
+function loadBook(b){return CACHE[b.id]??=fetch('data/'+b.id+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete CACHE[b.id];throw e})}
+async function chapter(b,c){const d=await loadBook(b);return d.ch[c-1]}
+// Monta o texto: ⟨Senhor⟩ em versaletes, ⟦i⟧ = nota i, ¶ = quebra de parágrafo
+function vtext(t,withNotes){
+  return esc(t).replace(/⟨/g,'<span class="nd">').replace(/⟩/g,'</span>').replace(/¶/g,'<br>')
+    .replace(/⟦(\d+)⟧/g,(_,i)=>withNotes?`<button class="fn" data-fn="${i}" aria-label="Nota ${+i+1}">${+i+1}</button>`:'');
+}
+function verses(ch,a,z,withNotes){
+  let out='',open=false;
+  for(const [n,t,st] of ch.v){
+    if(n<a||n>z)continue;
+    const hs=ch.h[n];
+    if(hs){if(open){out+='</p>';open=false}out+=hs.map(h=>`<h3 class="vh">${vtext(h,false)}</h3>`).join('')}
+    if(st||!open){if(open)out+='</p>';out+=`<p class="v ${st&&st!='p'?st:''}">`;open=true}
+    out+=`<span id="v${n}"><sup class="vn">${n}</sup>${vtext(t,withNotes)} </span>`;
+  }
+  return out+(open?'</p>':'');
+}
+const loading='<p class="small">Carregando o texto…</p>',failed='<div class="err">Não foi possível carregar o texto. Verifique a conexão e tente de novo.</div>';
+let ticket=0;
+
+// Progresso salvo no navegador
+let done=new Set(),last=null;
+try{done=new Set(JSON.parse(localStorage.getItem('biblia-lidos')||'[]'));last=localStorage.getItem('biblia-ultimo')}catch(e){}
+const save=()=>{try{localStorage.setItem('biblia-lidos',JSON.stringify([...done]));if(last)localStorage.setItem('biblia-ultimo',last)}catch(e){}};
+const bookDone=b=>{let k=0;for(let c=1;c<=b.n;c++)if(done.has(b.id+'-'+c))k++;return k};
+
+const view=document.getElementById('view'),hero=document.getElementById('hero');
+const meter=p=>`<div class="meter" aria-hidden="true"><i style="width:${p}%"></i></div>`;
+
+function home(){
+  const col=(t,title)=>`<section class="sec"><h2>${title}</h2><div class="small">${BOOKS.filter(b=>b.t==t).length} livros</div><ul class="books">${BOOKS.filter(b=>b.t==t).map(b=>{const d=bookDone(b);return`<li><a href="#${b.id}">${esc(b.name)}<span>${b.n} cap. · ${d} lidos</span>${meter(d/b.n*100)}</a></li>`}).join('')}</ul></section>`;
+  view.innerHTML=`<h2 style="font-size:44px;margin-bottom:22px">Sumário geral</h2><div class="cols">${col('AT','Antigo Testamento')}${col('NT','Novo Testamento')}</div>`;
+}
+function book(b){
+  const d=bookDone(b),rel=MAPS.filter(m=>m.b.includes(b.id));
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Sumário geral da Bíblia</a></div>
+  <h1 class="bt">${esc(b.name)}</h1><div class="small">${b.t=='AT'?'Antigo':'Novo'} Testamento · ${b.n} capítulo${b.n>1?'s':''} · ${d} concluído${d==1?'':'s'}</div>${meter(d/b.n*100)}
+  <h2 style="font-size:28px;margin-top:26px">Capítulos</h2>
+  <nav class="chaps" aria-label="Capítulos de ${esc(b.name)}">${Array.from({length:b.n},(_,i)=>{const c=i+1,ok=done.has(b.id+'-'+c);return`<a href="#${b.id}-${c}" class="${ok?'ok':''}" aria-label="Capítulo ${c}${ok?', concluído':''}">${c}</a>`}).join('')}</nav>
+  ${rel.length?`<h2 style="font-size:28px;margin-top:26px">Mapas deste livro</h2><div class="maps">${rel.map(mapCard).join('')}</div>`:''}`;
+}
+async function read(b,c,keepScroll){
+  const k=b.id+'-'+c,ok=done.has(k),t=++ticket;last=k;save();
+  if(!keepScroll)view.innerHTML=loading;
+  let ch;try{ch=await chapter(b,c)}catch(e){if(t==ticket)view.innerHTML=failed;return}
+  if(t!=ticket)return;
+  const sy=scrollY;
+  const prev=c>1?`#${b.id}-${c-1}`:null,next=c<b.n?`#${b.id}-${c+1}`:null;
+  view.innerHTML=`<article class="read">
+  <div class="crumb"><a href="#sumario">← Sumário geral</a><a href="#${b.id}">Capítulos de ${esc(b.name)}</a></div>
+  <h2>${esc(b.name)} ${c}</h2><div class="small" style="margin-bottom:18px">Nova Bíblia Viva</div>
+  ${verses(ch,1,1e9,true)}
+  ${ch.n.length?`<div class="notes"><strong>Notas</strong><ol>${ch.n.map((n,j)=>`<li id="n${j}"><b>${j+1}</b> ${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
+  <div class="acts"><button class="btn ${ok?'on':'main'}" id="mk">${ok?'✓ Capítulo concluído':'Marcar capítulo como concluído'}</button>
+  <span style="display:flex;gap:10px">${prev?`<a class="btn" href="${prev}">← Cap. ${c-1}</a>`:''}${next?`<a class="btn" href="${next}">Cap. ${c+1} →</a>`:''}</span></div></article>`;
+  if(keepScroll)scrollTo(0,sy);
+  document.getElementById('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);save();read(b,c,true)};
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||'sumario';
+  hero.hidden=h!='sumario';
+  document.querySelectorAll('nav a[data-n]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.n==h||(a.dataset.n=='mapas'&&(ROUTES[h]||ATLAS[h]))));
+  ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
+  const m=h.match(/^(.+)-(\d+)$/);
+  if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
+  else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
+  if(h=='sumario'){const n=done.size;document.getElementById('stDone').textContent=n;document.getElementById('stPct').textContent=(n/TOTAL*100).toFixed(n&&n<TOTAL/100?1:0)+'%';
+    const lb=last&&last.match(/^(.+)-(\d+)$/);document.getElementById('contBox').innerHTML=lb&&BY[lb[1]]?`<a class="cont" href="#${esc(last)}">Continuar a leitura: ${esc(BY[lb[1]].name)} ${lb[2]} →</a>`:`<a class="cont" href="#genesis-1">Começar por Gênesis 1 →</a>`}
+  window.scrollTo(0,0);
+}
+
+// Pesquisa: mostra só o que foi pedido
+function findBook(s){
+  const raw=s.toLowerCase().replace(/\s/g,'');if(EXACT[raw])return EXACT[raw];
+  const k=key(s);if(LOOSE[k])return LOOSE[k];
+  if(k.length>=3)return BOOKS.find(b=>key(b.name).startsWith(k));
+}
+async function search(q){
+  const res=document.getElementById('res');q=q.trim();
+  const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
+  const b=m&&findBook(m[1]);
+  const help='<p>Exemplos: <b>João 3:16</b>, <b>Salmos 23</b>, <b>1 Coríntios 13:4-7</b>, <b>Gn 1:1</b>.</p>';
+  if(!b){res.innerHTML=`<h2 id="rt">Não encontrado</h2><div class="err">Não reconheci o livro em “${esc(q)}”.${help}</div>`;return abrirPainel()}
+  const c=+m[2]||0;
+  if(!c){res.innerHTML=`<h2 id="rt">${esc(b.name)}</h2><p>${b.n} capítulos.</p><a class="btn main" href="#${b.id}" data-close>Abrir catálogo de capítulos</a>`;return abrirPainel()}
+  if(c>b.n){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2><div class="err">${esc(b.name)} tem ${b.n} capítulo${b.n>1?'s':''}.${help}</div>`;return abrirPainel()}
+  res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${loading}`;abrirPainel();
+  let ch;try{ch=await chapter(b,c)}catch(e){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${failed}`;return}
+  const max=ch.v.length?ch.v[ch.v.length-1][0]:0,a=+m[3]||1,z=m[3]?Math.min(Math.max(+m[4]||a,a),max):max;
+  const ref=`${b.name} ${c}${m[3]?':'+a+(z>a?'-'+z:''):''}`;
+  if(a>max){res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="err">${esc(b.name)} ${c} tem ${max} versículos.</div>`;return}
+  const ns=ch.n.map((n,j)=>[n,j]).filter(([n])=>n[0]>=a&&n[0]<=z);
+  res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="small" style="margin-bottom:10px">Nova Bíblia Viva</div>
+  ${verses(ch,a,z,false)}
+  ${ns.length?`<div class="notes"><strong>Notas</strong><ol>${ns.map(([n])=>`<li>${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
+  <p style="margin-top:20px"><a class="btn main" href="#${b.id}-${c}" data-close>Ler o capítulo inteiro</a></p>`;
+}
