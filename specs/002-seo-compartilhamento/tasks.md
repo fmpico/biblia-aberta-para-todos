@@ -145,7 +145,7 @@ merge, quickstart.md seção 4
 - [X] T032 Rodar `node scripts/gerar-paginas.js` e `node scripts/verificar.js` (todas as regras `ok`, < 10 s) e repassar a seção 2 inteira do quickstart.md; revisar os textos novos pelo guia de voz; commit
 - [X] T033 Enviar a branch `002-seo-compartilhamento` ao GitHub e abrir o pull request para a `main`
 - [X] T034 Conferir a prévia da Vercel pela seção 3 do quickstart.md (cabeçalhos, `X-Robots-Tag: noindex`, redirecionamento com barra, 404, `robots.txt`, 1.190 endereços no sitemap, imagem com cache longo); testar com `curl` todos os 1.190 endereços do sitemap trocando o domínio pelo da prévia, todos com resposta 200 (SC-008) e no navegador com console limpo; marcar no PR
-- [ ] T035 Com aprovação do responsável, fazer o merge na `main` e conferir a produção pela seção 4 do quickstart.md (sitemap com amostra de 20 endereços com resposta 200; prévias em 3 validadores ou aplicativos)
+- [X] T035 Com aprovação do responsável, fazer o merge na `main` e conferir a produção pela seção 4 do quickstart.md (sitemap com amostra de 20 endereços com resposta 200; prévias em 3 validadores ou aplicativos)
 
 ---
 
