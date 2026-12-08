@@ -45,11 +45,11 @@ quickstart.md.
 
 **Independent Test**: quickstart.md seção 2, itens 1 a 7 e 10.
 
-- [ ] T005 [US1] Em `js/biblia.js`, reescrever `search(q)`: `lerPesquisa`; sem referência → `#busca-…` (como hoje); com referência → `location.hash=hashDeVer(partes)` (ou `route()` se o hash já for esse); guardar `cortadas` numa variável da tela para o aviso de "Mostrei os 20 primeiros trechos"
-- [ ] T006 [US1] Em `js/biblia.js`, escrever `telaVer()` (research.md R5): lê o hash cru com `lerHashDeVer`; desenha o esqueleto (trilha, título, "Carregando o texto…" por trecho); carrega os livros distintos com `Promise.all` sobre `loadBook`; preenche cada trecho (data-model.md `Trecho na tela`: título, `verses(ch,v,w,false)`, notas desses versículos sem `id`, "Ler no capítulo" → `#<livro>-<c>.<v>` ou `#<livro>-<c>`); versículo inexistente e falha de livro (com "Tentar de novo") só no trecho; mensagens de erro com sugestão (`.sug`) e "Buscar “<texto>” no texto"; tudo protegido pelo `ticket`
-- [ ] T007 [US1] Em `js/biblia.js`, no roteador: tratar `ver-…` antes dos casos `<livro>-<cap>`; em `tituloTela`, o título da tela (contracts/interface.md "Aba do navegador"), montado com `lerHashDeVer(location.hash)` (o hash cru, research.md R4), não com o hash decodificado
-- [ ] T008 [P] [US1] Em `css/estilo.css`, o bloco `.trechos` (espaço entre trechos, título de cada um, notas e link), legível em 360 px, nos dois temas
-- [ ] T009 [US1] Conferir quickstart.md seção 2 (itens 1 a 7 e 10) em 1280 px; medir no navegador o tempo de uma pesquisa de 3 trechos com livros já carregados (SC-005: menos de 1 s) e anotar; `node scripts/verificar.js`; commit da fase
+- [X] T005 [US1] Em `js/biblia.js`, reescrever `search(q)`: `lerPesquisa`; sem referência → `#busca-…` (como hoje); com referência → `location.hash=hashDeVer(partes)` (ou `route()` se o hash já for esse); guardar `cortadas` numa variável da tela para o aviso de "Mostrei os 20 primeiros trechos"
+- [X] T006 [US1] Em `js/biblia.js`, escrever `telaVer()` (research.md R5): lê o hash cru com `lerHashDeVer`; desenha o esqueleto (trilha, título, "Carregando o texto…" por trecho); carrega os livros distintos com `Promise.all` sobre `loadBook`; preenche cada trecho (data-model.md `Trecho na tela`: título, `verses(ch,v,w,false)`, notas desses versículos sem `id`, "Ler no capítulo" → `#<livro>-<c>.<v>` ou `#<livro>-<c>`); versículo inexistente e falha de livro (com "Tentar de novo") só no trecho; mensagens de erro com sugestão (`.sug`) e "Buscar “<texto>” no texto"; tudo protegido pelo `ticket`
+- [X] T007 [US1] Em `js/biblia.js`, no roteador: tratar `ver-…` antes dos casos `<livro>-<cap>`; em `tituloTela`, o título da tela (contracts/interface.md "Aba do navegador"), montado com `lerHashDeVer(location.hash)` (o hash cru, research.md R4), não com o hash decodificado
+- [X] T008 [P] [US1] Em `css/estilo.css`, o bloco `.trechos` (espaço entre trechos, título de cada um, notas e link), legível em 360 px, nos dois temas
+- [X] T009 [US1] Conferir quickstart.md seção 2 (itens 1 a 7 e 10) em 1280 px; medir no navegador o tempo de uma pesquisa de 3 trechos com livros já carregados (SC-005: menos de 1 s) e anotar (medido: 14 ms); `node scripts/verificar.js`; commit da fase
 
 **Checkpoint**: vários trechos na tela própria (o painel ainda existe, mas não é mais aberto pela pesquisa).
 

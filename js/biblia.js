@@ -126,6 +126,7 @@ const SITE='Bíblia Aberta para Todos';
 function tituloTela(h){
   const pl=tituloPlano(h);if(pl)return pl+' · '+SITE;
   if(h.startsWith('busca-'))return tituloBusca()+' · '+SITE;
+  if(h.startsWith('ver-'))return tituloVer(lerHashDeVer(location.hash))+' · '+SITE;
   const m=h.match(/^(.+)-(\d+)(?:\.\d+)?$/);
   const nome=m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n?BY[m[1]].name+' '+(+m[2])
     :BY[h]?BY[h].name:h=='mapas'?'Mapas bíblicos':ROUTES[h]?ROUTES[h].t:ATLAS[h]?ATLAS[h].t:null;
@@ -142,6 +143,7 @@ function route(){
   const m=h.match(/^(.+)-(\d+)$/),mv=h.match(/^(.+)-(\d+)\.(\d+)$/);
   if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
   else if(h.startsWith('busca-'))telaBusca();
+  else if(h.startsWith('ver-'))telaVer();
   else if(mv&&BY[mv[1]]&&+mv[2]>=1&&+mv[2]<=BY[mv[1]].n)lerVersiculo(BY[mv[1]],+mv[2],+mv[3]);
   else if(m&&BY[m[1]]&&+m[2]>=1&&+m[2]<=BY[m[1]].n)read(BY[m[1]],+m[2]);
   else if(BY[h])book(BY[h]);else if(h=='mapas')maps();else if(ROUTES[h])routeView(h);else if(ATLAS[h])atlasView(h);else home();
@@ -150,25 +152,50 @@ function route(){
   focarTitulo();
 }
 
-// Pesquisa: mostra só o que foi pedido
-async function search(q){
-  const res=document.getElementById('res');q=q.trim();
-  const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
-  const b=m&&findBook(m[1]);
-  // Sem livro reconhecido: busca por palavra na tela #busca-… (feature 005), que também sugere um livro parecido
-  if(!b){const h=hashDaBusca(q);if(location.hash==h)route();else location.hash=h;return}
-  const c=+m[2]||0;
-  if(!c){res.innerHTML=`<h2 id="rt">${esc(b.name)}</h2><p>${b.n} capítulos.</p><a class="btn main" href="#${b.id}" data-close>Abrir catálogo de capítulos</a>
-    <p><a class="btn" href="${esc(hashDaBusca(q))}" data-close>Buscar “${esc(q)}” no texto</a></p>`;return abrirPainel()}
-  if(c>b.n){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2><div class="err">${esc(b.name)} tem ${b.n>1?b.n+' capítulos. Tente um número de 1 a '+b.n:'só 1 capítulo. Tente '+esc(b.name)+' 1'}.</div>`;return abrirPainel()}
-  res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${loading}`;abrirPainel();
-  let ch;try{ch=await chapter(b,c)}catch(e){res.innerHTML=`<h2 id="rt">${esc(b.name)} ${c}</h2>${failed}`;return}
-  const max=ch.v.length?ch.v[ch.v.length-1][0]:0,a=+m[3]||1,z=m[3]?Math.min(Math.max(+m[4]||a,a),max):max;
-  const ref=`${b.name} ${c}${m[3]?':'+a+(z>a?'-'+z:''):''}`;
-  if(a>max){res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="err">${esc(b.name)} ${c} tem ${max} versículos. Tente um número de 1 a ${max}.</div>`;return}
-  const ns=ch.n.map((n,j)=>[n,j]).filter(([n])=>n[0]>=a&&n[0]<=z);
-  res.innerHTML=`<h2 id="rt">${esc(ref)}</h2><div class="small sub sm">Nova Bíblia Viva</div>
-  ${verses(ch,a,z,false)}
-  ${ns.length?`<div class="notes"><strong>Notas</strong><ol>${ns.map(([n])=>`<li>${esc(n[1]||c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
-  <p class="p-acao"><a class="btn main" href="#${b.id}-${c}" data-close>Ler o capítulo inteiro</a></p>`;
+// Pesquisa (feature 007): uma ou várias referências abrem a tela #ver-…; sem nenhuma referência, a busca por
+// palavra (#busca-…). A leitura fica em js/referencias.js.
+let avisoCorte=0; // trechos que passaram do limite na última pesquisa (o aviso aparece só logo depois dela)
+function search(q){
+  q=q.trim();const r=lerPesquisa(q),h=r.temReferencia?hashDeVer(r.partes):hashDaBusca(q);
+  avisoCorte=r.temReferencia?r.cortadas:0;
+  if(location.hash==h)route();else location.hash=h;
+}
+
+// ---- Tela #ver-…: um trecho depois do outro, na ordem pedida (research.md R5) ----
+const pluralTrechos=n=>n==1?'1 trecho':n+' trechos';
+const tituloVer=partes=>partes.length>1?pluralTrechos(partes.length):textoDaParte(partes[0])||'Pesquisa';
+function telaVer(){
+  const t=ticket,partes=lerHashDeVer(location.hash),varios=partes.length>1,corte=avisoCorte;avisoCorte=0;
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">${esc(tituloVer(partes))}</h1>
+  ${varios?`<p class="small sub">${esc(textoDaPesquisa(partes))}</p>`:''}
+  ${corte?'<div class="err">Mostrei os 20 primeiros trechos. Pesquise os outros em seguida.</div>':''}
+  <div class="trechos">${partes.map((p,i)=>`<div class="trecho" id="t${i}">${varios?`<h2>${esc(textoDaParte(p)||'Pesquisa')}</h2>`:''}<div class="corpo">${p.tipo=='erro'||p.tipo=='livro'?'':loading}</div></div>`).join('')}</div>`;
+  anunciar(pluralTrechos(partes.length));
+  partes.forEach((p,i)=>preencherTrecho(t,p,i,partes));
+}
+// Mensagem de um trecho com problema, com "Você quis dizer…?" e "Buscar no texto" quando o livro não existe
+function erroDoTrecho(p,i,partes){
+  const livro=p.msg.match(/^Não encontrei o livro “(.*)”\.$/),sug=p.sugestao&&BY[p.sugestao];
+  const corr=sug&&livro?textoDaPesquisa(partes.map((x,k)=>k==i?{tipo:'erro',texto:sug.name+p.texto.slice(livro[1].length)}:x)):'';
+  return`<div class="err">${esc(p.msg)}${sug&&livro?`<br><button class="sug" type="button" data-q="${esc(corr)}">Você quis dizer ${esc(sug.name)}?</button>`:''}</div>
+  ${livro&&p.texto?`<p class="p-acao"><a class="btn" href="${esc(hashDaBusca(p.texto))}">Buscar “${esc(p.texto)}” no texto</a></p>`:''}`;
+}
+async function preencherTrecho(t,p,i,partes){
+  const caixa=()=>t==ticket?view.querySelector(`#t${i} .corpo`):null;
+  if(!caixa())return;
+  if(p.tipo=='erro'){caixa().innerHTML=erroDoTrecho(p,i,partes);return}
+  const b=BY[p.livro];
+  if(p.tipo=='livro'){caixa().innerHTML=`<p>${b.n>1?b.n+' capítulos':'1 capítulo'}.</p>
+    <p class="acoes"><a class="btn main" href="#${b.id}">Abrir catálogo de capítulos</a> <a class="btn" href="${esc(hashDaBusca(b.name))}">Buscar “${esc(b.name)}” no texto</a></p>`;return}
+  let ch;try{ch=await chapter(b,p.c)}
+  catch(e){const x=caixa();if(x)x.innerHTML=`${failed}<p class="p-acao"><button class="btn tentar" type="button" data-t="${i}">Tentar de novo</button></p>`;return}
+  const x=caixa();if(!x)return;
+  const max=ch.v.length?ch.v[ch.v.length-1][0]:0,a=p.tipo=='vers'?p.v:1,z=p.tipo=='vers'?Math.min(p.w,max):max;
+  if(a>max){x.innerHTML=`<div class="err">${esc(b.name)} ${p.c} tem ${max} versículos. Tente um número de 1 a ${max}.</div>`;return}
+  const ns=ch.n.filter(n=>n[0]>=a&&n[0]<=z);
+  // com vários trechos, o título de cada um é h2; os títulos dos salmos descem para h3
+  const vs=partes.length>1?verses(ch,a,z,false).replace(/<h2 class="vh">([\s\S]*?)<\/h2>/g,'<h3 class="vh">$1</h3>'):verses(ch,a,z,false);
+  x.innerHTML=`<div class="small sub sm">Nova Bíblia Viva</div>${vs}
+  ${ns.length?`<div class="notes"><strong>Notas</strong><ol>${ns.map(n=>`<li>${esc(n[1]||p.c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
+  <p class="p-acao"><a class="btn main" href="#${b.id}-${p.c}${p.tipo=='vers'?'.'+a:''}">Ler no capítulo</a></p>`;
 }

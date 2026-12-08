@@ -21,6 +21,9 @@ document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();c
 // quando o sistema pede menos movimento (feature 006)
 const rolar=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 view.addEventListener('click',e=>{
+  // Tela #ver-…: um livro que falhou é carregado de novo só no trecho dele
+  const tt=e.target.closest('.tentar[data-t]');
+  if(tt){const ps=lerHashDeVer(location.hash),i=+tt.dataset.t,c=tt.closest('.corpo');if(c)c.innerHTML=loading;preencherTrecho(ticket,ps[i],i,ps);return}
   const v=e.target.closest('.volta[data-volta]');
   if(v){const f=document.getElementById('fr'+v.dataset.volta);if(f){f.scrollIntoView({behavior:rolar(),block:'center'});f.focus({preventScroll:true})}return}
   const f=e.target.closest('.fn');if(!f)return;const li=document.getElementById('n'+f.dataset.fn);
