@@ -21,7 +21,7 @@ quickstart.md.
 
 **Purpose**: a verificação que guia a implementação.
 
-- [ ] T001 Em `scripts/verificar.js`, criar a regra `referencias` (research.md R9), que carrega `js/texto.js` + `js/referencias.js` com `new Function` (como a regra `busca`) e confere, contra contracts/interface.md "Entrada": os exemplos da spec; continuação do livro; número sozinho depois de versículo e de capítulo; livro de um capítulo (`Judas 3`, `Fm 4-6`, `Jd 1:3`); Jó e Jo; parte inválida no meio (com `sugestao`); começo sem livro; "e" solto depois de `;` (`Jo 3:16; e Rm 8:28`); número depois de livro sozinho (`Salmos; 23`); faixa entre capítulos; limite de 20 (`cortadas`); `amor` e `pão da vida` com `temReferencia` falso; ida e volta de `hashDeVer`/`lerHashDeVer` (com parte de erro e livro com hífen, `1-samuel`); `textoDaPesquisa`. Rodar e confirmar que falha (o arquivo ainda não existe)
+- [X] T001 Em `scripts/verificar.js`, criar a regra `referencias` (research.md R9), que carrega `js/texto.js` + `js/referencias.js` com `new Function` (como a regra `busca`) e confere, contra contracts/interface.md "Entrada": os exemplos da spec; continuação do livro; número sozinho depois de versículo e de capítulo; livro de um capítulo (`Judas 3`, `Fm 4-6`, `Jd 1:3`); Jó e Jo; parte inválida no meio (com `sugestao`); começo sem livro; "e" solto depois de `;` (`Jo 3:16; e Rm 8:28`); número depois de livro sozinho (`Salmos; 23`); faixa entre capítulos; limite de 20 (`cortadas`); `amor` e `pão da vida` com `temReferencia` falso; ida e volta de `hashDeVer`/`lerHashDeVer` (com parte de erro e livro com hífen, `1-samuel`); `textoDaPesquisa`. Rodar e confirmar que falha (o arquivo ainda não existe)
 
 ---
 
@@ -31,9 +31,9 @@ quickstart.md.
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase.
 
-- [ ] T002 Criar `js/referencias.js` e mover para ele, sem mudar o comportamento, o índice de nomes do topo de `js/biblia.js` (`EXACT`, `LOOSE`, `findBook`, `distancia`, `sugerirLivro`); em `index.html`, carregar `js/referencias.js` entre `texto.js` e `biblia.js`; conferir no navegador que a pesquisa atual (`Jo 3:16`, `Jó 1`, `Atos`, `Jao 3`) continua igual
-- [ ] T003 Em `js/referencias.js`, escrever `lerPesquisa(q)` pela gramática de research.md R2, devolvendo `{partes, cortadas, temReferencia}` com as partes de data-model.md `Parte` (`Parte.tipo`, `Parte.livro`, `Parte.c`, `Parte.v`, `Parte.w`, `Parte.texto`, `Parte.msg`, `Parte.sugestao`); as mensagens com o texto de contracts/interface.md
-- [ ] T004 Em `js/referencias.js`, escrever `hashDeVer(partes)`, `lerHashDeVer(hashCru)` e `textoDaPesquisa(partes)` (data-model.md `Endereço` e `Texto da pesquisa`; research.md R4); `node scripts/verificar.js` com a regra `referencias` passando; commit da fase
+- [X] T002 Criar `js/referencias.js` e mover para ele, sem mudar o comportamento, o índice de nomes do topo de `js/biblia.js` (`EXACT`, `LOOSE`, `findBook`, `distancia`, `sugerirLivro`); em `index.html`, carregar `js/referencias.js` entre `texto.js` e `biblia.js`; conferir no navegador que a pesquisa atual (`Jo 3:16`, `Jó 1`, `Atos`, `Jao 3`) continua igual
+- [X] T003 Em `js/referencias.js`, escrever `lerPesquisa(q)` pela gramática de research.md R2, devolvendo `{partes, cortadas, temReferencia}` com as partes de data-model.md `Parte` (`Parte.tipo`, `Parte.livro`, `Parte.c`, `Parte.v`, `Parte.w`, `Parte.texto`, `Parte.msg`, `Parte.sugestao`); as mensagens com o texto de contracts/interface.md
+- [X] T004 Em `js/referencias.js`, escrever `hashDeVer(partes)`, `lerHashDeVer(hashCru)` e `textoDaPesquisa(partes)` (data-model.md `Endereço` e `Texto da pesquisa`; research.md R4); `node scripts/verificar.js` com a regra `referencias` passando; commit da fase
 
 **Checkpoint**: a leitura das referências está pronta e verificada.
 
@@ -63,7 +63,7 @@ quickstart.md.
 
 - [ ] T010 [US2] Em `js/biblia.js` (`telaVer`), a parte `livro` (contracts/interface.md): número de capítulos, "Abrir catálogo de capítulos" e "Buscar “<nome>” no texto"
 - [ ] T011 [US2] Remover o painel (research.md R6): o `#drawer` de `index.html`; a seção `.drawer` de `css/estilo.css`; `abrirPainel`, `fecharPainel`, `origemPainel`, `fundoDoPainel` e os ouvintes do painel e do Esc em `js/iniciar.js`; a chamada `fecharPainel()` do roteador em `js/biblia.js`
-- [ ] T012 [US2] Botão de sugestão: um ouvinte único de `.sug` na área de conteúdo em `js/iniciar.js` (preenche o campo e chama `search`), e remover o ouvinte próprio de `js/busca.js`; conferir a sugestão na busca (`#busca-jao`) e na tela nova (`Jao 3:16; Rm 8:28`)
+- [ ] T012 [US2] Botão de sugestão: um ouvinte único de `.sug` na área de conteúdo em `js/iniciar.js` (preenche o campo e chama `search`), e remover o ouvinte próprio de `js/busca.js`; conferir a sugestão na busca (`#busca-romanus`) e na tela nova (`Romanus 8:28; Jo 3:16`)
 - [ ] T013 [US2] Campo de pesquisa (research.md R7, FR-008a): no roteador de `js/biblia.js`, escrever `textoDaPesquisa(partes)` no campo na tela `#ver-…`, o termo buscado na tela `#busca-…` e esvaziá-lo nas outras telas
 - [ ] T014 [US2] Em `scripts/verificar.js`, a regra `acessibilidade` passa a acusar `id="drawer"` no `index.html`
 - [ ] T015 [US2] Conferir quickstart.md seção 2 (itens 8 e 9) e seção 3 (endereço em aba nova, "Voltar", `/ler/joao/3/`, `#ver-xyz`) em 1280 e 360 px; `node scripts/verificar.js` e `node scripts/gerar-paginas.js` (as páginas não devem mudar); commit da fase

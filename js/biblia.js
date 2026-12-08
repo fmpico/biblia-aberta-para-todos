@@ -2,10 +2,7 @@
 // Usa js/texto.js (livros e montagem do texto), carregado antes.
 // Scripts clássicos (sem módulos e sem build): as constantes ficam no escopo global e os arquivos são carregados em ordem pelo index.html.
 
-// índice de nomes: com acento primeiro (distingue Jó de Jo/João), depois sem acento
-const EXACT={},LOOSE={};
-BOOKS.forEach(b=>{const lc=s=>s.toLowerCase().replace(/\s/g,'');EXACT[lc(b.name)]=EXACT[lc(b.ab)]=b;LOOSE[key(b.name)]??=b;LOOSE[key(b.ab)]??=b});
-Object.assign(LOOSE,{cantares:BY.canticodoscanticos,canticos:BY.canticodoscanticos,jo:BY.joao});
+// O índice de nomes dos livros e a leitura das referências ficam em js/referencias.js (carregado antes).
 
 // Texto: um arquivo data/<livro>.json por livro, carregado quando necessário
 const CACHE={};
@@ -154,20 +151,6 @@ function route(){
 }
 
 // Pesquisa: mostra só o que foi pedido
-function findBook(s){
-  const raw=s.toLowerCase().replace(/\s/g,'');if(EXACT[raw])return EXACT[raw];
-  const k=key(s);if(LOOSE[k])return LOOSE[k];
-  if(k.length>=3)return BOOKS.find(b=>key(b.name).startsWith(k));
-}
-// "Você quis dizer…?": livro com nome ou abreviação a até 2 letras de distância (1 se a entrada for curta); empate não sugere
-function distancia(a,b){const d=Array.from({length:b.length+1},(_,j)=>j);
-  for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]}
-function sugerirLivro(s){
-  const k=key(s);if(!k)return null;let melhor=null,md=Infinity,empate=false;
-  for(const b of BOOKS)for(const c of new Set([key(b.name),key(b.ab)])){const d=distancia(k,c);
-    if(d<md){md=d;melhor=b;empate=false}else if(d==md&&melhor!==b)empate=true}
-  return md<=(k.length<=4?1:2)&&!empate?melhor:null;
-}
 async function search(q){
   const res=document.getElementById('res');q=q.trim();
   const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
