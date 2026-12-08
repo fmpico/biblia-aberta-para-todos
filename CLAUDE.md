@@ -34,7 +34,8 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
   - O dia atual segue o ritmo do leitor (primeiro dia não concluído), com uma linha discreta do dia pelo calendário.
   - A capa mostra a leitura de hoje ao lado de "Continuar". O plano tem marcas próprias: "Li este capítulo" marca no plano e no site, e deixar, trocar ou recomeçar nunca apaga os capítulos lidos do site.
 - **Pesquisa:** aceita formatos como `João 3:16`, `Jo 3.16`, `Sl 23`, `1 Coríntios 13:4-7` e `Gn 1`.
-  - O resultado abre num painel lateral só com o que foi pedido, incluindo as notas desses versículos.
+  - Aceita vários trechos de uma vez, separados por `;` ou "e": `João 2,6-10; Marcos 5,2-8`, `Jo 3:16 e Rm 8:28`. Sem livro, o trecho continua o anterior (`Jo 3:16; 5:24`, `Jo 3:16; 18`, `Sl 23; 91`). Em livros de um capítulo, o número é versículo (`Judas 3`).
+  - O resultado abre numa tela própria (`#ver-…`), um trecho depois do outro, cada um com as notas desses versículos e "Ler no capítulo". Um trecho com erro mostra a mensagem só nele. O endereço pode ser compartilhado, e o campo de pesquisa mostra a pesquisa da tela.
   - Distingue Jó (`Jó`) de João (`Jo`).
   - Só o nome de um livro (`Atos`) mostra o livro e o botão "Buscar “Atos” no texto".
 - **Busca por palavra** em todo o texto, no mesmo campo: o que não é referência vira busca numa tela própria (`#busca-<termo>`).
@@ -64,7 +65,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Acessível com leitor de tela e teclado:**
   - "Pular para o conteúdo" no começo de cada página. A cada troca de tela, o foco vai para o título.
   - Anúncios curtos numa região única (`anunciar()` em `biblia.js`): capítulo marcado, dia do plano concluído, total da busca, passo do mapa.
-  - Notas de ida e volta ("↩ voltar"). O painel de pesquisa funciona como diálogo, com o fundo inerte e o foco devolvido.
+  - Notas de ida e volta ("↩ voltar"). A tela de pesquisa anuncia quantos trechos mostrou.
   - Nos mapas, o desenho fica escondido do leitor de tela. A caixa tem um resumo, e o bloco "Ver a rota em texto" traz cada passo com "Ver no mapa".
   - Os mapas do atlas têm descrição e a lista "O que aparece neste mapa".
   - Alvos de toque com 44 px, contraste AA nos dois temas e sem animação quando o sistema pede menos movimento.
@@ -102,12 +103,13 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 │   └── estilo.css        Todos os estilos (claro e escuro), organizados por seção
 ├── js/                   Carregados nesta ordem pelo index.html:
 │   ├── texto.js          1. Livros e montagem do texto (versículos, notas); usado também pelo gerador
-│   ├── biblia.js         2. Índice de nomes, leitura, progresso, sumário, roteador (#hash), título da aba, pesquisa, Compartilhar
-│   ├── planos.js         3. Planos de leitura: definição e cálculo dos dias, andamento, telas, bloco da capa, confirmações
-│   ├── busca.js          4. Busca por palavra: normalização, termo, destaque, endereço, download do texto, tela #busca-…
-│   ├── mapas-dados.js    5. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
-│   ├── mapas.js          6. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
-│   └── iniciar.js        7. Eventos (pesquisa, painel, notas), pesquisa vinda de ?q= e a primeira chamada de route()
+│   ├── referencias.js    2. Índice de nomes dos livros e leitura das referências pesquisadas (funções puras) e endereço #ver-…
+│   ├── biblia.js         3. Leitura, progresso, sumário, roteador (#hash), título da aba, pesquisa e tela #ver-…, Compartilhar
+│   ├── planos.js         4. Planos de leitura: definição e cálculo dos dias, andamento, telas, bloco da capa, confirmações
+│   ├── busca.js          5. Busca por palavra: normalização, termo, destaque, endereço, download do texto, tela #busca-…
+│   ├── mapas-dados.js    6. Dados dos mapas: litorais desenhados, mapas de base, rotas, passos, atlas
+│   ├── mapas.js          7. Telas de mapas: lista, visualizador com zoom, rotas passo a passo, atlas
+│   └── iniciar.js        8. Eventos (pesquisa, sugestões, notas), pesquisa vinda de ?q= e a primeira chamada de route()
 ├── ler/                  1.189 páginas <livro>/<cap>/index.html geradas (não edite à mão)
 ├── data/                 66 arquivos <livro>.json com o texto bíblico (CC BY-SA 4.0)
 ├── mapas/                7 mapas de Shepherd (.jpg) e as miniaturas (-mini.jpg)
@@ -133,6 +135,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 | `#plano-<id>-dia-<n>` (ex.: `#plano-evangelhos-dia-3`) | Um dia do plano |
 | `#busca-<termo>` (ex.: `#busca-p%C3%A3o+da+vida`) | Busca por palavra; filtro opcional depois de `~`: `~at`, `~nt` ou `~<livro>` |
 | `#<livro>-<cap>.<v>` (ex.: `#joao-3.16`) | Leitura do capítulo com o versículo em evidência |
+| `#ver-<trechos>` (ex.: `#ver-joao-2.6-10;marcos-5.2-8`) | Resultado da pesquisa: trechos separados por `;`, cada um `<livro>`, `<livro>-<cap>` ou `<livro>-<cap>.<v>[-<w>]`; um trecho com erro vai como `!<texto>` |
 
 Os planos ficam em `PLANOS`, no topo de `js/planos.js`. Cada plano tem trilhas (faixas de livros) que o site reparte pelos dias, sem lista gravada. Os identificadores de plano não podem terminar em dígito, para não se confundir com `#<livro>-<cap>`. Para criar um plano novo, acrescente-o em `PLANOS` e na lista `esperados` da regra `planos` do `verificar.js`.
 
@@ -229,7 +232,7 @@ Antes de cada commit, rode a verificação automática (Node 18+, sem instalar n
 node scripts/verificar.js
 ```
 
-Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados) e a busca por palavra (10 termos comparados com uma contagem direta no texto, acentos, aspas, asterisco, palavras comuns, destaque que não altera o texto e o endereço `#busca-…`). A regra `acessibilidade` confere:
+Ela confere títulos dos passos, narrações de até 30 palavras e 2 frases, lugares dentro do mapa, percursos que apontam para lugares existentes, grupos dos mapas, versículos dos passos, textos antigos, estilos inline, o `vercel.json`, os metadados, o sitemap, as páginas geradas os planos de leitura (cada plano cobre seus capítulos, na ordem, sem repetir e com dias equilibrados) e a busca por palavra (10 termos comparados com uma contagem direta no texto, acentos, aspas, asterisco, palavras comuns, destaque que não altera o texto e o endereço `#busca-…`) e a pesquisa por várias referências (regra `referencias`: exemplos da spec 007, continuação do livro, livros de um capítulo, Jó e Jo, mensagens de erro, limite de 20 trechos e o endereço `#ver-…` de ida e volta). A regra `acessibilidade` confere:
 - nas páginas estáticas: "Pular para o conteúdo", `main#conteudo`, regiões, um `h1`, nomes de links e botões, `alt`, notas com volta;
 - nos modelos de HTML em `js/`: os mesmos nomes e `alt`, sem `tabindex` positivo e com `aria-*` e `role` de uma lista permitida;
 - nos dados: `desc` e `itens` do atlas e passos completos para a rota em texto.
@@ -377,13 +380,15 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 6. ~~**Busca por palavra**~~ — feito na feature `005-busca-palavra` (tela `#busca-…`, filtro por Testamento e livro, texto baixado só na primeira busca, sem índice).
 7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
 8. ~~**Acessibilidade**~~ — feito na feature `006-acessibilidade-leitor-tela` (leitor de tela, teclado, mapas com rota em texto, atlas descrito). A conferência com NVDA e com o leitor do celular fica a cargo do responsável, pelo roteiro da seção 4 do quickstart.
-9. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
+9. ~~**Pesquisa por várias referências**~~ — feito na feature `007-pesquisa-varias-referencias` (vários trechos numa tela própria `#ver-…`, sem o painel lateral).
+10. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
 
 ## 7. Limitações conhecidas
 
 - **Progresso de leitura:** fica no navegador. Se o leitor trocar de aparelho ou limpar os dados, perde o progresso e o plano de leitura.
 - **Planos de leitura:** são divididos por número de capítulos, não pelo tamanho deles; um dia com o Salmo 119 é mais longo que os outros. Não há lembretes nem notificações.
 - **Busca por palavra:** procura só no texto dos versículos (não em títulos nem notas) e não conhece sinônimos nem variações da palavra ("amar" não acha "amou"; use `am*`). A primeira busca baixa o texto completo, o que pode levar alguns segundos numa conexão lenta.
+- **Pesquisa por referências:** um trecho não passa de um capítulo para outro (`Jo 3:16-4:2` pede para separar em `Jo 3:16-36; 4:1-2`). A pesquisa mostra no máximo 20 trechos.
 - **Acessibilidade:** a conferência automática não substitui um leitor de tela de verdade. O desenho dos mapas não é explorável pelo leitor de tela; a rota em texto é a alternativa. Os nomes nas imagens do atlas continuam em inglês.
 - **Fontes:** vêm do Google Fonts. Sem internet, o site usa fontes do sistema.
 - **Mapas desenhados:** os litorais foram traçados à mão, ponto a ponto, a partir de coordenadas aproximadas.
