@@ -8,6 +8,14 @@
 
 **Input**: User description: "Pesquisa por várias referências e em tela própria. 1) O campo de pesquisa aceita mais de uma referência na mesma busca, separadas por ponto e vírgula ou "e" (ex.: "João 2,6-10; Marcos 5,2-8", "Jo 2:6-10 e Mc 5:2-8"); aceita a vírgula entre capítulo e versículo (costume brasileiro), além de ":" e "."; uma referência sem livro continua o livro anterior ("Jo 3:16; 5:24"). Os trechos aparecem na mesma tela, um após o outro, cada um com título, texto, notas e link para o capítulo; um trecho com erro mostra a mensagem (com "Você quis dizer…?") no lugar dele, sem impedir os outros. 2) O resultado da pesquisa por referência passa a abrir numa tela própria, com endereço compartilhável (#ver-…), em vez do painel lateral à direita, que deixa de existir; o caso de só o nome de um livro ("Atos", com o botão "Buscar no texto") também vai para essa tela; a busca por palavra continua na tela #busca-…. Manter a acessibilidade da feature 006 (foco no título, anúncios), a arquitetura sem build, a CSP sem inline e o guia de voz 5.4."
 
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: Numa referência com versículo seguida de um número sozinho (`Jo 3:16; 18`), o número é outro capítulo ou outro versículo? → A: Depende do anterior: depois de um versículo, é outro versículo do mesmo capítulo (`Jo 3:16; 18` = João 3:16 e 3:18); depois de um capítulo inteiro, é outro capítulo (`Sl 23; 91`).
+- Q: O link de cada trecho abre o capítulo no topo ou com o versículo em evidência? → A: "Ler no capítulo" abre o capítulo com o primeiro versículo do trecho em evidência; para um capítulo pedido inteiro, abre no topo.
+- Q: Depois da pesquisa, o campo do cabeçalho mostra o que foi digitado ou fica vazio? → A: Na tela de resultado, o campo mostra a pesquisa da tela (também ao abrir um endereço compartilhado); nas outras telas, fica vazio.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ver vários trechos de uma vez (Priority: P1)
@@ -31,13 +39,17 @@ na ordem escrita, cada um com seu título, seu texto e suas notas.
 3. **Given** a pesquisa `Jo 3:16; 5:24`, **When** a pessoa pesquisa, **Then** o segundo trecho é João 5:24
    (a referência sem livro continua o livro anterior).
 4. **Given** a pesquisa `Sl 23; 91`, **When** a pessoa pesquisa, **Then** aparecem os Salmos 23 e 91
-   inteiros (um número sozinho depois de uma referência é outro capítulo do mesmo livro).
-5. **Given** um trecho com notas de rodapé, **When** ele aparece, **Then** as notas desses versículos
-   aparecem logo abaixo dele, e cada trecho tem o link "Ler o capítulo inteiro".
-6. **Given** a pesquisa `Jo 3:16; Xyz 4:1; Rm 8:28`, **When** a pessoa pesquisa, **Then** João 3:16 e
+   inteiros (um número sozinho depois de um capítulo inteiro é outro capítulo do mesmo livro).
+5. **Given** a pesquisa `Jo 3:16; 18`, **When** a pessoa pesquisa, **Then** aparecem João 3:16 e João 3:18
+   (um número sozinho depois de um versículo é outro versículo do mesmo capítulo); `Jo 3:16; 18-20` mostra
+   João 3:18-20.
+6. **Given** um trecho com notas de rodapé, **When** ele aparece, **Then** as notas desses versículos
+   aparecem logo abaixo dele, e cada trecho tem o link "Ler no capítulo", que abre o capítulo com o
+   primeiro versículo do trecho em evidência (no topo, quando o trecho é o capítulo inteiro).
+7. **Given** a pesquisa `Jo 3:16; Xyz 4:1; Rm 8:28`, **When** a pessoa pesquisa, **Then** João 3:16 e
    Romanos 8:28 aparecem normalmente e, no lugar do segundo trecho, aparece a mensagem
    "Não encontrei o livro “Xyz”." (com "Você quis dizer…?" quando houver um livro parecido).
-7. **Given** uma pesquisa de um só trecho, como `Jo 3:16`, **When** a pessoa pesquisa, **Then** a tela
+8. **Given** uma pesquisa de um só trecho, como `Jo 3:16`, **When** a pessoa pesquisa, **Then** a tela
    mostra só esse trecho, como hoje, agora na tela própria.
 
 ---
@@ -69,7 +81,10 @@ voltar à tela anterior.
    "Buscar “Atos” no texto".
 5. **Given** uma pesquisa que não tem nenhuma referência, como `amor`, **When** a pessoa pesquisa,
    **Then** vai para a busca por palavra, como hoje.
-6. **Given** uma página estática de capítulo (`/ler/…`), **When** a pessoa pesquisa ali uma ou várias
+6. **Given** o resultado de `Jo 3:16; Rm 8:28` aberto, **When** a pessoa olha o campo de pesquisa, **Then** ele
+   mostra a pesquisa dessa tela, pronta para acrescentar ou corrigir um trecho; o mesmo vale ao abrir o
+   endereço compartilhado. Em qualquer outra tela, o campo fica vazio.
+7. **Given** uma página estática de capítulo (`/ler/…`), **When** a pessoa pesquisa ali uma ou várias
    referências, **Then** chega ao leitor já na tela do resultado.
 
 ---
@@ -131,17 +146,23 @@ ao outro.
   vírgula (`;`) ou pela palavra "e" entre espaços.
 - **FR-002**: Cada referência MUST aceitar `:`, `.` ou `,` entre capítulo e versículo, e `-` para faixas de
   versículos, como `Jo 2,6-10`, `Jo 2:6-10` e `Jo 2.6-10`.
-- **FR-003**: Uma referência sem nome de livro MUST usar o livro da referência anterior: `capítulo:versículo`
-  (`5:24`) ou só um número (`91`, lido como capítulo, salvo em livro de um só capítulo).
+- **FR-003**: Uma referência sem nome de livro MUST usar o livro da referência anterior. `capítulo:versículo`
+  (`5:24`) é outro capítulo e versículo. Um número ou faixa sozinhos (`18`, `18-20`) dependem da referência
+  anterior: depois de um versículo ou faixa de versículos, são versículos do mesmo capítulo
+  (`Jo 3:16; 18` = João 3:18); depois de um capítulo inteiro, são capítulos (`Sl 23; 91` = Salmo 91). Em livro
+  de um só capítulo, são sempre versículos.
 - **FR-004**: Os trechos MUST aparecer na ordem em que foram escritos, um depois do outro, na mesma tela.
 - **FR-005**: Cada trecho MUST mostrar o título da referência normalizada (por exemplo "João 2:6-10"), os
-  versículos, as notas de rodapé desses versículos e o link "Ler o capítulo inteiro".
+  versículos, as notas de rodapé desses versículos e o link "Ler no capítulo", que abre o capítulo com o
+  primeiro versículo do trecho em evidência, ou no topo quando o trecho é o capítulo inteiro.
 - **FR-006**: Um trecho com problema (livro não encontrado, capítulo ou versículo inexistente, falha de
   carregamento) MUST mostrar, no lugar dele, a mesma mensagem que a pesquisa de um trecho mostra hoje,
   incluindo "Você quis dizer…?", sem impedir os outros trechos.
 - **FR-007**: Uma pesquisa MUST mostrar no máximo 20 trechos; além disso, mostra os 20 primeiros e um aviso.
 - **FR-008**: O resultado da pesquisa por referência MUST abrir numa tela própria, na área de leitura, no
   lugar da tela anterior.
+- **FR-008a**: Na tela de resultado, o campo de pesquisa MUST mostrar a pesquisa da tela, também quando ela é
+  aberta por um endereço compartilhado; nas outras telas, o campo MUST ficar vazio.
 - **FR-009**: O painel lateral de pesquisa MUST deixar de existir; nenhum resultado abre à direita da tela.
 - **FR-010**: A tela de resultado MUST ter um endereço próprio que, aberto em outra aba ou aparelho, mostra
   os mesmos trechos; o "Voltar" do navegador MUST levar à tela anterior.
@@ -190,7 +211,7 @@ ao outro.
   separa trechos, para não confundir `Jo 2,6` (capítulo 2, versículo 6) com dois trechos.
 - Trechos que atravessam capítulos (`Jo 3:16-4:2`) ficam fora desta feature; aparecem como erro com o
   exemplo de uso, e a pessoa pode pedir `Jo 3:16-36; 4:1-2`.
-- A tela de resultado não marca capítulos como lidos; "Ler o capítulo inteiro" leva ao leitor, onde isso
+- A tela de resultado não marca capítulos como lidos; "Ler no capítulo" leva ao leitor, onde isso
   acontece.
 - O endereço segue o padrão das outras telas (`#ver-…`), sem servidor e sem páginas geradas novas.
 - Livros já baixados não são baixados de novo; os livros de uma pesquisa podem ser carregados ao mesmo
