@@ -79,7 +79,7 @@ ${fontes}
 
 ${bloco(index, 'cabecalho')}
 
-<main class="band"><div class="wrap">
+<main class="band" id="conteudo" tabindex="-1"><div class="wrap">
 ${corpo}
 </div></main>
 
