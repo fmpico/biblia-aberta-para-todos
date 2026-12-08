@@ -87,7 +87,7 @@ quickstart.md.
 
 - [X] T018 [P] Atualizar `CLAUDE.md`: seção 2 (pesquisa com vários trechos, tela própria), 3.2 (`js/referencias.js` como 2º script, renumerando), 3.3 (rota `#ver-…`), 3.6 (regra `referencias`) e 7 (trechos entre capítulos não são aceitos; limite de 20)
 - [X] T019 Rodar `node scripts/verificar.js`, commit, push e PR. Se o PR #8 (006) já estiver na `main`, abrir o PR para a `main`; senão, para a branch `006-acessibilidade-leitor-tela`, e avisar o responsável. No PR, avisar que os itens do painel de pesquisa no roteiro com leitor de tela da 006 deixam de valer
-- [ ] T020 Conferir a prévia da Vercel pelo quickstart.md seção 5 (CSP real, console limpo) e marcar no PR
+- [X] T020 Conferir a prévia da Vercel pelo quickstart.md seção 5 (CSP real, console limpo) e marcar no PR
 - [ ] T021 Depois da aprovação do responsável: merge, conferir a produção e apagar a branch
 
 ---
