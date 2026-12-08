@@ -78,8 +78,8 @@ quickstart.md.
 
 **Independent Test**: quickstart.md seção 4.
 
-- [ ] T016 [US3] Em `js/biblia.js` (`telaVer`): `h1` conforme contracts/interface.md ("Título (`h1`)") e `h2` por trecho quando há 2 ou mais; `anunciar("1 trecho"/"N trechos")` quando o esqueleto aparece; confirmar que o foco pendente da 006 vai ao `h1` (também ao abrir pelo endereço, exceto na primeira carga)
-- [ ] T017 [US3] Conferir por script no navegador (como na 006): um só `h1`, sem saltos de nível, nomes em links e botões, alvos de 44 px e contraste AA dos itens novos nos dois temas, foco no `h1` e anúncio; Esc sem efeito e nada inerte; commit da fase
+- [X] T016 [US3] Em `js/biblia.js` (`telaVer`): `h1` conforme contracts/interface.md ("Título (`h1`)") e `h2` por trecho quando há 2 ou mais; `anunciar("1 trecho"/"N trechos")` quando o esqueleto aparece; confirmar que o foco pendente da 006 vai ao `h1` (também ao abrir pelo endereço, exceto na primeira carga)
+- [X] T017 [US3] Conferir por script no navegador (como na 006): um só `h1`, sem saltos de nível, nomes em links e botões, alvos de 44 px e contraste AA dos itens novos nos dois temas, foco no `h1` e anúncio; Esc sem efeito e nada inerte; commit da fase
 
 ---
 
