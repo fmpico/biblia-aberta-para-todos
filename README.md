@@ -72,6 +72,8 @@ O guia completo do projeto, com decisões, arquitetura, formato dos dados, mapas
 
 ## Licenças e créditos
 
+**Código do site.** O código (HTML, CSS, JavaScript e os scripts em `scripts/`) está sob a [licença MIT](LICENSE): pode ser usado, modificado e distribuído, desde que se mantenha o aviso de copyright. A licença MIT não vale para o texto bíblico nem para os mapas, que têm as licenças abaixo.
+
 **Texto bíblico.** Biblica® Open Nova Bíblia Viva™, Copyright © 2007, 2010 by Biblica, Inc. Licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR). "Biblica" é uma marca registrada da Biblica, Inc. Usado com permissão.
 
 - O texto foi só convertido de formato (do USFM do [eBible.org](https://ebible.org) para JSON), sem alterações.
