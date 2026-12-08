@@ -378,10 +378,11 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 4. ~~**Novas rotas**~~ — feito na feature `004-novas-rotas` (Elias e Eliseu, os reinos de Israel e Judá, o exílio e o retorno, as sete igrejas do Apocalipse).
 5. ~~**Plano de leitura**~~ — feito na feature `003-plano-leitura` (três planos, leitura de hoje na capa, item "Planos" no cabeçalho).
 6. ~~**Busca por palavra**~~ — feito na feature `005-busca-palavra` (tela `#busca-…`, filtro por Testamento e livro, texto baixado só na primeira busca, sem índice).
-7. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
-8. ~~**Acessibilidade**~~ — feito na feature `006-acessibilidade-leitor-tela` (leitor de tela, teclado, mapas com rota em texto, atlas descrito). A conferência com NVDA e com o leitor do celular fica a cargo do responsável, pelo roteiro da seção 4 do quickstart.
-9. ~~**Pesquisa por várias referências**~~ — feito na feature `007-pesquisa-varias-referencias` (vários trechos numa tela própria `#ver-…`, sem o painel lateral).
-10. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
+7. **Teste no celular com leitor de tela** (VoiceOver no iPhone, TalkBack no Android) por alguém que use leitor de tela no dia a dia, por exemplo de uma associação de pessoas com deficiência visual. Seguir o roteiro da seção 4 de `specs/006-acessibilidade-leitor-tela/quickstart.md`: pesquisa com vários trechos, passos de um mapa e notas de um capítulo. Fazer antes de divulgar o site amplamente.
+8. **Revisão dos mapas** por alguém com formação em geografia bíblica: litorais, fronteiras das tribos e do reino, posições na planta de Jerusalém.
+9. ~~**Acessibilidade**~~ — feito na feature `006-acessibilidade-leitor-tela` (leitor de tela, teclado, mapas com rota em texto, atlas descrito). A conferência com NVDA foi feita pelo responsável, e os ajustes dela entraram na feature `008-ajustes-leitor-tela` (referências faladas como "Gênesis 18, versículo 24", nomes únicos, anúncio limpo a cada tela).
+10. ~~**Pesquisa por várias referências**~~ — feito na feature `007-pesquisa-varias-referencias` (vários trechos numa tela própria `#ver-…`, sem o painel lateral).
+11. **Versões de mapa sem texto:** os mapas de Shepherd têm nomes em inglês. Para mapas totalmente em português, redesenhar como os mapas em `DRAWN`.
 
 ## 7. Limitações conhecidas
 
@@ -389,7 +390,7 @@ A revisão segue princípios defendidos por referências reconhecidas em redaç�
 - **Planos de leitura:** são divididos por número de capítulos, não pelo tamanho deles; um dia com o Salmo 119 é mais longo que os outros. Não há lembretes nem notificações.
 - **Busca por palavra:** procura só no texto dos versículos (não em títulos nem notas) e não conhece sinônimos nem variações da palavra ("amar" não acha "amou"; use `am*`). A primeira busca baixa o texto completo, o que pode levar alguns segundos numa conexão lenta.
 - **Pesquisa por referências:** um trecho não passa de um capítulo para outro (`Jo 3:16-4:2` pede para separar em `Jo 3:16-36; 4:1-2`). A pesquisa mostra no máximo 20 trechos.
-- **Acessibilidade:** a conferência automática não substitui um leitor de tela de verdade. O desenho dos mapas não é explorável pelo leitor de tela; a rota em texto é a alternativa. Os nomes nas imagens do atlas continuam em inglês.
+- **Acessibilidade:** a conferência automática não substitui um leitor de tela de verdade. O site foi testado com NVDA no computador, mas ainda não com o leitor de tela do celular. O desenho dos mapas não é explorável pelo leitor de tela; a rota em texto é a alternativa. Os nomes nas imagens do atlas continuam em inglês.
 - **Fontes:** vêm do Google Fonts. Sem internet, o site usa fontes do sistema.
 - **Mapas desenhados:** os litorais foram traçados à mão, ponto a ponto, a partir de coordenadas aproximadas.
 - **Texto da ONBV:** a grafia de alguns nomes é diferente da mais comum (por exemplo "Galiléia" em alguns versículos). O site não altera o texto, por causa da licença.
