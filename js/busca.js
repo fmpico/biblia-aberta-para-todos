@@ -133,7 +133,6 @@ async function telaBusca(){
   if(!R.itens.length){
     const m=q.match(/^(.+?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?$/),s=m&&sugerirLivro(m[1]),corr=s&&s.name+q.slice(m[1].length);
     view.innerHTML=topo+`<div class="err bvazio">Nenhum versículo tem ${esc(entreAspas(q))}. Confira a grafia, use menos palavras ou tente outra forma da palavra (por exemplo, “amou” em vez de “amar”).${/\d/.test(q)?' Para ir a um versículo, use formatos como <b>João 3:16</b> ou <b>Sl 23</b>.':''}${s?`<br><button class="sug" data-q="${esc(corr)}">Você quis dizer ${esc(s.name)}?</button>`:''}</div>${DICA}`;
-    const b=view.querySelector('.sug');if(b)b.addEventListener('click',()=>{document.getElementById('q').value=b.dataset.q;search(b.dataset.q)});
     anunciar(`Nenhum versículo tem ${entreAspas(q)}.`);return focar();
   }
   const nome=filtro=='at'?'no Antigo Testamento':filtro=='nt'?'no Novo Testamento':filtro!='toda'?'em '+BY[filtro].name:'';

@@ -468,6 +468,8 @@ regra('acessibilidade', c => {
     for (const [re, n] of [[/<header\b/g, 'header'], [/<footer\b/g, 'footer'], [/role="search"/g, 'role="search"']]) if (conta(corpo, re) !== 1) anota(f, `${n} deveria aparecer uma vez`);
     if (conta(corpo, /<nav\b/g) !== 1 || !/<nav\b[^>]*aria-label=/.test(corpo)) anota(f, 'falta uma navegação principal com nome');
     if (f !== 'index.html' && conta(corpo, /<h1\b/g) !== 1) anota(f, 'deveria ter exatamente um <h1>');
+    // 007: a pesquisa abre a tela #ver-…; o painel lateral não volta
+    if (f === 'index.html' && /id="drawer"/.test(corpo)) anota(f, 'não deveria ter o painel lateral (id="drawer"); a pesquisa abre a tela #ver-…');
     const locais = [];conferirMarcacao(f, corpo, locais);locais.forEach(m => anota(f, m.replace(f + ': ', '')));
     if (f.startsWith('ler/')) for (const m of corpo.matchAll(/<li id="n(\d+)">([\s\S]*?)<\/li>/g)) {
       if (!m[2].includes(`href="#fr${m[1]}"`)) anota(f, 'nota sem volta ao versículo (#fr<i>)');
@@ -486,6 +488,71 @@ regra('acessibilidade', c => {
     R.S.forEach((s, i) => { if (!(R.P[s[0]] && R.P[s[0]][0] && s[1] && s[2] && s[3])) erros.push(`${id}: passo ${i + 1} incompleto para a versão em texto`); });
   }
   return erros.length > 40 ? erros.slice(0, 40).concat(`… e mais ${erros.length - 40} falha(s)`) : erros;
+});
+
+// 007 · referencias — leitura da pesquisa por várias referências (js/referencias.js) e o endereço #ver-…
+// de ida e volta (FR-001 a FR-003, FR-007, FR-012, FR-013, FR-018; SC-002; research R2, R4, R9).
+regra('referencias', c => {
+  if (!fs.existsSync(path.join(RAIZ, 'js/referencias.js'))) return ['js/referencias.js não existe'];
+  const nomes = ['findBook', 'sugerirLivro', 'lerPesquisa', 'hashDeVer', 'lerHashDeVer', 'textoDaPesquisa'];
+  const R = new Function(ler('js/texto.js') + '\n' + ler('js/referencias.js') + ';return {' +
+    nomes.map(n => `${n}:typeof ${n}!=="undefined"?${n}:undefined`).join(',') + '};')();
+  const faltam = nomes.filter(k => !R[k]);
+  if (faltam.length) return ['js/referencias.js não define: ' + faltam.join(', ')];
+  const erros = [];
+  const hash = q => R.hashDeVer(R.lerPesquisa(q).partes);
+  // contracts/interface.md "Entrada" e os casos da spec
+  const casos = [
+    ['Jo 3:16', 'joao-3.16'],
+    ['João 2,6-10; Marcos 5,2-8', 'joao-2.6-10;marcos-5.2-8'],
+    ['Jo 2:6-10 e Mc 5:2-8', 'joao-2.6-10;marcos-5.2-8'],
+    ['Jo 2.6-10; Mc 5.2-8', 'joao-2.6-10;marcos-5.2-8'],
+    ['Jo 3:16; 5:24', 'joao-3.16;joao-5.24'],
+    ['Jo 3:16; 18', 'joao-3.16;joao-3.18'],
+    ['Jo 3:16; 18-20', 'joao-3.16;joao-3.18-20'],
+    ['Sl 23; 91', 'salmos-23;salmos-91'],
+    ['Salmos; 23', 'salmos;salmos-23'],
+    ['Judas 3', 'judas-1.3'], ['Fm 4-6', 'filemom-1.4-6'], ['Jd 1:3', 'judas-1.3'],
+    ['Atos', 'atos'],
+    ['Jó 1:1; Jo 1:1', 'jo-1.1;joao-1.1'],
+    ['1 Coríntios 13:4-7', '1-corintios-13.4-7'],
+    ['Jo 3:16 ;; Rm 8:28', 'joao-3.16;romanos-8.28'],
+    ['Jo 3:16; e Rm 8:28', 'joao-3.16;romanos-8.28'],
+    ['Jo 3:16;', 'joao-3.16'],
+    ['Jo 3:16; Jo 3:16', 'joao-3.16;joao-3.16'],
+    ['Jo 3:18-16', 'joao-3.18'],
+    ['Jo 3:99', 'joao-3.99'],
+    ['Jo 3:16; Xyz 4:1; Rm 8:28', 'joao-3.16;!Xyz%204%3A1;romanos-8.28'],
+  ];
+  for (const [q, h] of casos) { const r = hash(q); if (r !== '#ver-' + h) erros.push(`"${q}" deu ${r}, esperado #ver-${h}`); }
+  // mensagens de erro e sugestão
+  const erro = (q, i) => R.lerPesquisa(q).partes[i] || {};
+  const msgs = [
+    ['Jo 30', 0, 'João tem 21 capítulos. Tente um número de 1 a 21.'],
+    ['3:16; Rm 8:28', 0, 'Comece pelo nome do livro, como Jo 3:16.'],
+    ['Jo 3:16-4:2', 0, 'Use um trecho por capítulo, como Jo 3:16-36; 4:1-2.'],
+    ['Jo 3:16; amor', 1, 'Não encontrei o livro “amor”.'],
+    ['Jo 3:16; Xyz 4:1', 1, 'Não encontrei o livro “Xyz”.'],
+  ];
+  for (const [q, i, m] of msgs) { const p = erro(q, i); if (p.tipo !== 'erro' || p.msg !== m) erros.push(`"${q}", parte ${i + 1}: esperado o erro "${m}", veio ${JSON.stringify(p)}`); }
+  if (erro('Romanus 8:28; Jo 3:16', 0).sugestao !== 'romanos') erros.push('"Romanus 8:28" deveria sugerir Romanos');
+  if (erro('Jo 3:16; amor', 1).texto !== 'amor') erros.push('a parte com erro deveria guardar o texto original');
+  // sem referência: busca por palavra (FR-012)
+  for (const q of ['amor', 'pão da vida', 'pão e vinho', '"o que"']) if (R.lerPesquisa(q).temReferencia) erros.push(`"${q}" não deveria contar como referência`);
+  if (!R.lerPesquisa('Jo 3:16; amor').temReferencia) erros.push('"Jo 3:16; amor" tem uma referência');
+  // limite de 20 (FR-007)
+  const muitos = R.lerPesquisa(Array.from({ length: 25 }, (_, i) => 'Sl ' + (i + 1)).join('; '));
+  if (muitos.partes.length !== 20 || muitos.cortadas !== 5) erros.push(`25 trechos: esperado 20 e 5 cortados, veio ${muitos.partes.length} e ${muitos.cortadas}`);
+  // texto da pesquisa (campo e título)
+  const textos = [['Jo 2,6-10; Mc 5,2-8', 'João 2:6-10; Marcos 5:2-8'], ['Sl 23; Atos', 'Salmos 23; Atos'], ['Jo 3:16; Xyz 4:1; Rm 8:28', 'João 3:16; Xyz 4:1; Romanos 8:28']];
+  for (const [q, t] of textos) { const r = R.textoDaPesquisa(R.lerPesquisa(q).partes); if (r !== t) erros.push(`texto de "${q}": "${r}", esperado "${t}"`); }
+  // endereço de ida e volta (FR-010, SC-003)
+  for (const [q] of casos.concat([['Jo 30; 1 Sm 3:4-10; Jo 3:16-4:2; Atos']])) {
+    const p = R.lerPesquisa(q).partes, h = R.hashDeVer(p), volta = R.lerHashDeVer(h);
+    if (R.hashDeVer(volta) !== h || JSON.stringify(volta) !== JSON.stringify(p)) erros.push(`endereço de "${q}" não faz ida e volta: ${h}`);
+  }
+  for (const h of ['#ver-xyz', '#ver-', '#ver-joao-99', '#ver-joao-3.x']) { const p = R.lerHashDeVer(h); if (!p.length || p.some(x => !x.tipo)) erros.push(`${h} deveria dar uma parte com erro, nunca uma tela vazia`); }
+  return erros;
 });
 
 // ---- Execução ---------------------------------------------------------------------------
