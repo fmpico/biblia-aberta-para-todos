@@ -468,6 +468,8 @@ regra('acessibilidade', c => {
     for (const [re, n] of [[/<header\b/g, 'header'], [/<footer\b/g, 'footer'], [/role="search"/g, 'role="search"']]) if (conta(corpo, re) !== 1) anota(f, `${n} deveria aparecer uma vez`);
     if (conta(corpo, /<nav\b/g) !== 1 || !/<nav\b[^>]*aria-label=/.test(corpo)) anota(f, 'falta uma navegação principal com nome');
     if (f !== 'index.html' && conta(corpo, /<h1\b/g) !== 1) anota(f, 'deveria ter exatamente um <h1>');
+    // 007: a pesquisa abre a tela #ver-…; o painel lateral não volta
+    if (f === 'index.html' && /id="drawer"/.test(corpo)) anota(f, 'não deveria ter o painel lateral (id="drawer"); a pesquisa abre a tela #ver-…');
     const locais = [];conferirMarcacao(f, corpo, locais);locais.forEach(m => anota(f, m.replace(f + ': ', '')));
     if (f.startsWith('ler/')) for (const m of corpo.matchAll(/<li id="n(\d+)">([\s\S]*?)<\/li>/g)) {
       if (!m[2].includes(`href="#fr${m[1]}"`)) anota(f, 'nota sem volta ao versículo (#fr<i>)');

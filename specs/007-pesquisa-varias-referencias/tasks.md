@@ -61,12 +61,12 @@ quickstart.md.
 
 **Independent Test**: quickstart.md seção 2, itens 8 e 9, e seção 3 inteira.
 
-- [ ] T010 [US2] Em `js/biblia.js` (`telaVer`), a parte `livro` (contracts/interface.md): número de capítulos, "Abrir catálogo de capítulos" e "Buscar “<nome>” no texto"
-- [ ] T011 [US2] Remover o painel (research.md R6): o `#drawer` de `index.html`; a seção `.drawer` de `css/estilo.css`; `abrirPainel`, `fecharPainel`, `origemPainel`, `fundoDoPainel` e os ouvintes do painel e do Esc em `js/iniciar.js`; a chamada `fecharPainel()` do roteador em `js/biblia.js`
-- [ ] T012 [US2] Botão de sugestão: um ouvinte único de `.sug` na área de conteúdo em `js/iniciar.js` (preenche o campo e chama `search`), e remover o ouvinte próprio de `js/busca.js`; conferir a sugestão na busca (`#busca-romanus`) e na tela nova (`Romanus 8:28; Jo 3:16`)
-- [ ] T013 [US2] Campo de pesquisa (research.md R7, FR-008a): no roteador de `js/biblia.js`, escrever `textoDaPesquisa(partes)` no campo na tela `#ver-…`, o termo buscado na tela `#busca-…` e esvaziá-lo nas outras telas
-- [ ] T014 [US2] Em `scripts/verificar.js`, a regra `acessibilidade` passa a acusar `id="drawer"` no `index.html`
-- [ ] T015 [US2] Conferir quickstart.md seção 2 (itens 8 e 9) e seção 3 (endereço em aba nova, "Voltar", `/ler/joao/3/`, `#ver-xyz`) em 1280 e 360 px; `node scripts/verificar.js` e `node scripts/gerar-paginas.js` (as páginas não devem mudar); commit da fase
+- [X] T010 [US2] Em `js/biblia.js` (`telaVer`), a parte `livro` (contracts/interface.md): número de capítulos, "Abrir catálogo de capítulos" e "Buscar “<nome>” no texto"
+- [X] T011 [US2] Remover o painel (research.md R6): o `#drawer` de `index.html`; a seção `.drawer` de `css/estilo.css`; `abrirPainel`, `fecharPainel`, `origemPainel`, `fundoDoPainel` e os ouvintes do painel e do Esc em `js/iniciar.js`; a chamada `fecharPainel()` do roteador em `js/biblia.js`
+- [X] T012 [US2] Botão de sugestão: um ouvinte único de `.sug` na área de conteúdo em `js/iniciar.js` (preenche o campo e chama `search`), e remover o ouvinte próprio de `js/busca.js`; conferir a sugestão na busca (`#busca-romanus`) e na tela nova (`Romanus 8:28; Jo 3:16`)
+- [X] T013 [US2] Campo de pesquisa (research.md R7, FR-008a): no roteador de `js/biblia.js`, escrever `textoDaPesquisa(partes)` no campo na tela `#ver-…`, o termo buscado na tela `#busca-…` e esvaziá-lo nas outras telas
+- [X] T014 [US2] Em `scripts/verificar.js`, a regra `acessibilidade` passa a acusar `id="drawer"` no `index.html`
+- [X] T015 [US2] Conferir quickstart.md seção 2 (itens 8 e 9) e seção 3 (endereço em aba nova, "Voltar", `/ler/joao/3/`, `#ver-xyz`) em 1280 e 360 px; `node scripts/verificar.js` e `node scripts/gerar-paginas.js` (as páginas não devem mudar); commit da fase
 
 **Checkpoint**: nenhum resultado abre à direita; o endereço reconstrói a tela.
 

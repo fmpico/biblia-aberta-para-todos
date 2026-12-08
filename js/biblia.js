@@ -139,7 +139,9 @@ function route(){
   document.querySelectorAll('nav a[data-n]').forEach(a=>{const on=a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'));
     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   focoPendente=!primeiraTela;primeiraTela=false;
-  ticket++;fecharPainel();if(curViewer){curViewer.stop();curViewer=null}
+  // campo de pesquisa (FR-008a): a pesquisa da tela #ver-…, o termo da busca por palavra; vazio nas outras telas
+  document.getElementById('q').value=h.startsWith('ver-')?textoDaPesquisa(lerHashDeVer(location.hash)):h.startsWith('busca-')?lerHashDaBusca(location.hash).termo:'';
+  ticket++;if(curViewer){curViewer.stop();curViewer=null}
   const m=h.match(/^(.+)-(\d+)$/),mv=h.match(/^(.+)-(\d+)\.(\d+)$/);
   if(h=='planos'||h.startsWith('plano-'))rotaPlano(h);
   else if(h.startsWith('busca-'))telaBusca();
