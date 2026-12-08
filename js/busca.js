@@ -111,7 +111,7 @@ const nVers=n=>n==1?'1 versículo':n.toLocaleString('pt-BR')+' versículos';
 const DICA='<p class="small bdica">Dica: use aspas para achar uma expressão exata, como “pão da vida”, e o asterisco para achar o começo de uma palavra, como <b>amor*</b> (amor, amoroso, amores).</p>';
 function itemBusca(i,k){
   const v=PREP.vs[i],html=vtext(destacar(v.t,faixasDe(v.s,k)),false).replace(/\uE000/g,'<mark>').replace(/\uE001/g,'</mark>');
-  return `<li><a class="bref" href="#${v.b}-${v.c}.${v.n}">${esc(BY[v.b].name)} ${v.c}:${v.n}</a><p class="v">${html}</p></li>`;
+  return `<li><a class="bref" href="#${v.b}-${v.c}.${v.n}" aria-label="${esc(BY[v.b].name)} ${v.c}, versículo ${v.n}">${esc(BY[v.b].name)} ${v.c}:${v.n}</a><p class="v">${html}</p></li>`;
 }
 async function telaBusca(){
   const t=ticket,{termo,filtro}=lerHashDaBusca(location.hash),k=lerConsulta(termo),q=termo.trim();

@@ -494,7 +494,7 @@ regra('acessibilidade', c => {
 // de ida e volta (FR-001 a FR-003, FR-007, FR-012, FR-013, FR-018; SC-002; research R2, R4, R9).
 regra('referencias', c => {
   if (!fs.existsSync(path.join(RAIZ, 'js/referencias.js'))) return ['js/referencias.js não existe'];
-  const nomes = ['findBook', 'sugerirLivro', 'lerPesquisa', 'hashDeVer', 'lerHashDeVer', 'textoDaPesquisa'];
+  const nomes = ['findBook', 'sugerirLivro', 'lerPesquisa', 'hashDeVer', 'lerHashDeVer', 'textoDaPesquisa', 'falarRef'];
   const R = new Function(ler('js/texto.js') + '\n' + ler('js/referencias.js') + ';return {' +
     nomes.map(n => `${n}:typeof ${n}!=="undefined"?${n}:undefined`).join(',') + '};')();
   const faltam = nomes.filter(k => !R[k]);
@@ -552,6 +552,10 @@ regra('referencias', c => {
     if (R.hashDeVer(volta) !== h || JSON.stringify(volta) !== JSON.stringify(p)) erros.push(`endereço de "${q}" não faz ida e volta: ${h}`);
   }
   for (const h of ['#ver-xyz', '#ver-', '#ver-joao-99', '#ver-joao-3.x']) { const p = R.lerHashDeVer(h); if (!p.length || p.some(x => !x.tipo)) erros.push(`${h} deveria dar uma parte com erro, nunca uma tela vazia`); }
+  // 008: referência falada, para o sintetizador não ler "18:24" como horas
+  const falas = [['Gênesis 18:24', 'Gênesis 18, versículo 24'], ['João 2:6-10; Marcos 5:2-8', 'João 2, versículos 6 a 10; Marcos 5, versículos 2 a 8'],
+    ['Salmos 23', 'Salmos 23'], ['2 trechos', '2 trechos'], ['1 Coríntios 13:4-7', '1 Coríntios 13, versículos 4 a 7']];
+  for (const [a, b] of falas) { const r = R.falarRef(a); if (r !== b) erros.push(`falarRef("${a}") deu "${r}", esperado "${b}"`); }
   return erros;
 });
 

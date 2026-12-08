@@ -97,3 +97,9 @@ function textoDaParte(p){
   return`${n} ${p.c}:${p.v}${p.w>p.v?'-'+p.w:''}`;
 }
 const textoDaPesquisa=partes=>partes.map(textoDaParte).join('; ');
+
+// Referência falada (feature 008): o sintetizador lê "18:24" como horas; o leitor de tela ouve
+// "18, versículo 24" e "2, versículos 6 a 10". O texto visível continua "18:24".
+const falarRef=s=>String(s).replace(/(\d+):(\d+)(?:-(\d+))?/g,(m,c,v,w)=>w?`${c}, versículos ${v} a ${w}`:`${c}, versículo ${v}`);
+// Para títulos e linhas inteiras: o visível fica escondido do leitor, e o leitor ouve a forma falada
+const refHtml=s=>falarRef(s)==String(s)?esc(s):`<span aria-hidden="true">${esc(s)}</span><span class="oculto">${esc(falarRef(s))}</span>`;

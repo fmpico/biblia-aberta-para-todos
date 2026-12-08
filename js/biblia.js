@@ -139,6 +139,8 @@ function route(){
   document.querySelectorAll('nav a[data-n]').forEach(a=>{const on=a.dataset.n==h||(a.dataset.n=='mapas'&&!!(ROUTES[h]||ATLAS[h]))||(a.dataset.n=='planos'&&h.startsWith('plano-'));
     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   focoPendente=!primeiraTela;primeiraTela=false;
+  // o último anúncio não fica no fim da página da tela nova (feature 008)
+  document.getElementById('anuncio').textContent='';
   // campo de pesquisa (FR-008a): a pesquisa da tela #ver-…, o termo da busca por palavra; vazio nas outras telas
   document.getElementById('q').value=h.startsWith('ver-')?textoDaPesquisa(lerHashDeVer(location.hash)):h.startsWith('busca-')?lerHashDaBusca(location.hash).termo:'';
   ticket++;if(curViewer){curViewer.stop();curViewer=null}
@@ -168,10 +170,10 @@ const pluralTrechos=n=>n==1?'1 trecho':n+' trechos';
 const tituloVer=partes=>partes.length>1?pluralTrechos(partes.length):textoDaParte(partes[0])||'Pesquisa';
 function telaVer(){
   const t=ticket,partes=lerHashDeVer(location.hash),varios=partes.length>1,corte=avisoCorte;avisoCorte=0;
-  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">${esc(tituloVer(partes))}</h1>
-  ${varios?`<p class="small sub">${esc(textoDaPesquisa(partes))}</p>`:''}
+  view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a></div><h1 class="bt">${refHtml(tituloVer(partes))}</h1>
+  ${varios?`<p class="small sub">${refHtml(textoDaPesquisa(partes))}</p>`:''}
   ${corte?'<div class="err">Mostrei os 20 primeiros trechos. Pesquise os outros em seguida.</div>':''}
-  <div class="trechos">${partes.map((p,i)=>`<div class="trecho" id="t${i}">${varios?`<h2>${esc(textoDaParte(p)||'Pesquisa')}</h2>`:''}<div class="corpo">${p.tipo=='erro'||p.tipo=='livro'?'':loading}</div></div>`).join('')}</div>`;
+  <div class="trechos">${partes.map((p,i)=>`<div class="trecho" id="t${i}">${varios?`<h2>${refHtml(textoDaParte(p)||'Pesquisa')}</h2>`:''}<div class="corpo">${p.tipo=='erro'||p.tipo=='livro'?'':loading}</div></div>`).join('')}</div>`;
   anunciar(pluralTrechos(partes.length));
   partes.forEach((p,i)=>preencherTrecho(t,p,i,partes));
 }
@@ -180,7 +182,7 @@ function erroDoTrecho(p,i,partes){
   const livro=p.msg.match(/^Não encontrei o livro “(.*)”\.$/),sug=p.sugestao&&BY[p.sugestao];
   const corr=sug&&livro?textoDaPesquisa(partes.map((x,k)=>k==i?{tipo:'erro',texto:sug.name+p.texto.slice(livro[1].length)}:x)):'';
   return`<div class="err">${esc(p.msg)}${sug&&livro?`<br><button class="sug" type="button" data-q="${esc(corr)}">Você quis dizer ${esc(sug.name)}?</button>`:''}</div>
-  ${livro&&p.texto?`<p class="p-acao"><a class="btn" href="${esc(hashDaBusca(p.texto))}">Buscar “${esc(p.texto)}” no texto</a></p>`:''}`;
+  ${livro&&p.texto?`<p class="p-acao"><a class="btn" href="${esc(hashDaBusca(p.texto))}" aria-label="${esc(`Buscar “${falarRef(p.texto)}” no texto`)}">Buscar “${esc(p.texto)}” no texto</a></p>`:''}`;
 }
 async function preencherTrecho(t,p,i,partes){
   const caixa=()=>t==ticket?view.querySelector(`#t${i} .corpo`):null;
@@ -199,5 +201,5 @@ async function preencherTrecho(t,p,i,partes){
   const vs=partes.length>1?verses(ch,a,z,false).replace(/<h2 class="vh">([\s\S]*?)<\/h2>/g,'<h3 class="vh">$1</h3>'):verses(ch,a,z,false);
   x.innerHTML=`<div class="small sub sm">Nova Bíblia Viva</div>${vs}
   ${ns.length?`<div class="notes"><strong>Notas</strong><ol>${ns.map(n=>`<li>${esc(n[1]||p.c+'.'+n[0])} — ${vtext(n[2],false)}</li>`).join('')}</ol></div>`:''}
-  <p class="p-acao"><a class="btn main" href="#${b.id}-${p.c}${p.tipo=='vers'?'.'+a:''}">Ler no capítulo</a></p>`;
+  <p class="p-acao"><a class="btn main" href="#${b.id}-${p.c}${p.tipo=='vers'?'.'+a:''}" aria-label="${esc('Ler no capítulo: '+falarRef(textoDaParte(p)))}">Ler no capítulo</a></p>`;
 }

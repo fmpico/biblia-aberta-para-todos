@@ -55,7 +55,7 @@ function rotaEmTexto(R){
   if(R.legend)leg.push(R.legend);
   return`<details class="rota-texto"><summary>Ver a rota em texto</summary>${leg.map(t=>`<p class="small">${esc(t)}</p>`).join('')}
   <ol>${R.S.map((s,i)=>{const p=R.P[s[0]],r=s[3];return`<li><h3>Passo ${i+1}: ${esc(p[0])}${p[3]?'':' <span class="small">(localização incerta)</span>'}</h3>
-    <p><b>${esc(s[1])}.</b> ${esc(s[2])}</p><p class="small">Versículo: <a href="#${r[0]}-${r[1]}.${r[2]}">${esc(refName(r))}</a></p>
+    <p><b>${esc(s[1])}.</b> ${esc(s[2])}</p><p class="small">Versículo: <a href="#${r[0]}-${r[1]}.${r[2]}" aria-label="${esc(falarRef(refName(r)))}">${esc(refName(r))}</a></p>
     <button class="btn vermapa" type="button" data-ver="${i}" aria-label="Ver no mapa o passo ${i+1}, ${esc(p[0])}">Ver no mapa</button></li>`}).join('')}</ol></details>`}
 const related=bs=>bs.map(id=>`<a href="#${id}">${esc(BY[id].name)}</a>`).join(', ');
 
@@ -64,7 +64,7 @@ function routeView(id){
   view.innerHTML=`<div class="crumb"><a href="#sumario">← Todos os livros</a><a href="#mapas">Todos os mapas</a></div>
   <h1 class="bt">${esc(R.t)}</h1><p class="lead">${esc(R.intro)}</p>
   <div class="mapwrap">${mapShell}
-   <aside class="steps"><div class="stepcard" id="sc" tabindex="-1"></div>
+   <aside class="steps" aria-label="Passos da rota"><div class="stepcard" id="sc" tabindex="-1"></div>
     <div class="nav2"><button class="btn" id="pv">← Anterior</button><span id="pc" class="small"></span><button class="btn main" id="nx">Próximo →</button></div>
     <ol class="slist" id="sl">${R.S.map((s,i)=>`<li><button data-i="${i}"><b>${i+1}</b> ${esc(R.P[s[0]][0])}</button></li>`).join('')}</ol>
    </aside></div>
@@ -113,8 +113,8 @@ function routeView(id){
       <blockquote id="vq"><p class="small">Carregando o versículo…</p></blockquote>`;
     v.fly(p[1],p[2],R.zoom?v.min()*R.zoom:0);
     try{const ch=await chapter(BY[r[0]],r[1]);if(R.S[cur]!==s)return;
-      document.getElementById('vq').innerHTML=`${verses(ch,r[2],r[3],false)}<a class="vref" href="#${r[0]}-${r[1]}">${esc(refName(r))} · ler o capítulo →</a>`}
-    catch(e){document.getElementById('vq').innerHTML=`<a class="vref" href="#${r[0]}-${r[1]}">${esc(refName(r))} →</a>`}};
+      document.getElementById('vq').innerHTML=`${verses(ch,r[2],r[3],false)}<a class="vref" href="#${r[0]}-${r[1]}" aria-label="${esc(falarRef(refName(r)))}, ler o capítulo">${esc(refName(r))} · ler o capítulo →</a>`}
+    catch(e){document.getElementById('vq').innerHTML=`<a class="vref" href="#${r[0]}-${r[1]}" aria-label="${esc(falarRef(refName(r)))}">${esc(refName(r))} →</a>`}};
   const v=curViewer=viewer(box,R.base,s=>{K=1/s;draw()});
   ov.addEventListener('click',e=>{const g=e.target.closest('.pt,.ar');if(g)show(+g.dataset.i)});
   document.getElementById('pv').onclick=()=>show(cur-1);document.getElementById('nx').onclick=()=>show(cur+1);
@@ -135,7 +135,7 @@ function atlasView(id){
    <ul>${A.itens.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></section>
   <p class="small cred">Mapa: ${esc(B.cr)}</p><p class="small">Livros relacionados: ${related(A.books)}</p>`;
   // A imagem fica escondida (desenho em .mz); a caixa diz o que o mapa mostra (feature 006, research R8)
-  const box=view.querySelector('.mv');box.setAttribute('role','img');box.setAttribute('aria-label',`${A.t}: ${A.desc}`);
+  const box=view.querySelector('.mv');box.setAttribute('role','img');box.setAttribute('aria-label',`Mapa: ${A.t}. A descrição e os nomes estão logo abaixo.`);
   curViewer=viewer(box,A.base,null);
 }
 
