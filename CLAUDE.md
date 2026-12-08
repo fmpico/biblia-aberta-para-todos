@@ -65,7 +65,7 @@ Este arquivo reúne tudo o que foi decidido e construído até agora, para conti
 - **Acessível com leitor de tela e teclado:**
   - "Pular para o conteúdo" no começo de cada página. A cada troca de tela, o foco vai para o título.
   - Anúncios curtos numa região única (`anunciar()` em `biblia.js`): capítulo marcado, dia do plano concluído, total da busca, passo do mapa.
-  - Notas de ida e volta ("↩ voltar"). A tela de pesquisa anuncia quantos trechos mostrou.
+  - Notas de ida e volta ("↩ voltar"). A tela de pesquisa anuncia quantos trechos mostrou. O leitor de tela ouve as referências como "Gênesis 18, versículo 24" (`falarRef` em `js/referencias.js`), porque o sintetizador lê "18:24" como horas; o texto visível não muda.
   - Nos mapas, o desenho fica escondido do leitor de tela. A caixa tem um resumo, e o bloco "Ver a rota em texto" traz cada passo com "Ver no mapa".
   - Os mapas do atlas têm descrição e a lista "O que aparece neste mapa".
   - Alvos de toque com 44 px, contraste AA nos dois temas e sem animação quando o sistema pede menos movimento.

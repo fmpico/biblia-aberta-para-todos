@@ -93,7 +93,7 @@ function telaPlanos(){
     return`<section class="plano-card${em?' em':''}"><h2>${esc(p.t)}</h2><p>${esc(p.frase)}</p>
     <p class="small">${p.dias} dias · cerca de ${mediaPorDia(p)} capítulos por dia</p>
     ${em?`<p class="small"><b>Em andamento:</b> ${porcentagem(p)} concluído</p><a class="btn main" href="#plano-${id}">Ver o plano</a>`
-      :`<button class="btn main" type="button" data-comecar="${id}">Começar este plano</button>`}</section>`}).join('')}</div>
+      :`<button class="btn main" type="button" data-comecar="${id}" aria-label="Começar este plano: ${esc(p.t)}">Começar este plano</button>`}</section>`}).join('')}</div>
   <div id="confirmacao"></div>`;
   view.querySelectorAll('[data-comecar]').forEach(b=>b.onclick=()=>pedirComeco(b.dataset.comecar,b));
 }
