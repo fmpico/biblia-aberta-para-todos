@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers the site's code only (HTML, CSS, JavaScript and the scripts
-in scripts/). It does not cover:
-
-- the Bible text in data/ and in the generated pages in ler/: Biblica® Open
-  Nova Bíblia Viva™, Copyright © 2007, 2010 by Biblica, Inc., licensed under
-  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/);
-- the historical maps in mapas/: William R. Shepherd, Historical Atlas, 1923,
-  public domain.
