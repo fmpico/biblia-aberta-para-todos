@@ -33,7 +33,7 @@
 | Faixa entre capítulos | "Use um trecho por capítulo, como Jo 3:16-36; 4:1-2." |
 | Mais de 20 | "Mostrei os 20 primeiros trechos. Pesquise os outros em seguida." (só logo depois da pesquisa) |
 | Aba do navegador | "<título> · Bíblia Aberta para Todos" |
-| Campo de pesquisa | Mostra "João 2:6-10; Marcos 5:2-8"; vazio nas outras telas (a busca por palavra mantém o seu comportamento) |
+| Campo de pesquisa | Mostra "João 2:6-10; Marcos 5:2-8"; na busca por palavra, o termo buscado; vazio nas outras telas |
 | Foco e anúncio | Foco no `h1`; anúncio "1 trecho" / "N trechos" |
 | Painel lateral | Não existe mais |
 

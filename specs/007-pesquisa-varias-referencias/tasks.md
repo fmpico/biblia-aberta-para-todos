@@ -21,7 +21,7 @@ quickstart.md.
 
 **Purpose**: a verificação que guia a implementação.
 
-- [ ] T001 Em `scripts/verificar.js`, criar a regra `referencias` (research.md R9), que carrega `js/texto.js` + `js/referencias.js` com `new Function` (como a regra `busca`) e confere, contra contracts/interface.md "Entrada": os exemplos da spec; continuação do livro; número sozinho depois de versículo e de capítulo; livro de um capítulo (`Judas 3`, `Fm 4-6`, `Jd 1:3`); Jó e Jo; parte inválida no meio (com `sugestao`); começo sem livro; faixa entre capítulos; limite de 20 (`cortadas`); `amor` e `pão da vida` com `temReferencia` falso; ida e volta de `hashDeVer`/`lerHashDeVer` (com parte de erro e livro com hífen, `1-samuel`); `textoDaPesquisa`. Rodar e confirmar que falha (o arquivo ainda não existe)
+- [ ] T001 Em `scripts/verificar.js`, criar a regra `referencias` (research.md R9), que carrega `js/texto.js` + `js/referencias.js` com `new Function` (como a regra `busca`) e confere, contra contracts/interface.md "Entrada": os exemplos da spec; continuação do livro; número sozinho depois de versículo e de capítulo; livro de um capítulo (`Judas 3`, `Fm 4-6`, `Jd 1:3`); Jó e Jo; parte inválida no meio (com `sugestao`); começo sem livro; "e" solto depois de `;` (`Jo 3:16; e Rm 8:28`); número depois de livro sozinho (`Salmos; 23`); faixa entre capítulos; limite de 20 (`cortadas`); `amor` e `pão da vida` com `temReferencia` falso; ida e volta de `hashDeVer`/`lerHashDeVer` (com parte de erro e livro com hífen, `1-samuel`); `textoDaPesquisa`. Rodar e confirmar que falha (o arquivo ainda não existe)
 
 ---
 
@@ -47,9 +47,9 @@ quickstart.md.
 
 - [ ] T005 [US1] Em `js/biblia.js`, reescrever `search(q)`: `lerPesquisa`; sem referência → `#busca-…` (como hoje); com referência → `location.hash=hashDeVer(partes)` (ou `route()` se o hash já for esse); guardar `cortadas` numa variável da tela para o aviso de "Mostrei os 20 primeiros trechos"
 - [ ] T006 [US1] Em `js/biblia.js`, escrever `telaVer()` (research.md R5): lê o hash cru com `lerHashDeVer`; desenha o esqueleto (trilha, título, "Carregando o texto…" por trecho); carrega os livros distintos com `Promise.all` sobre `loadBook`; preenche cada trecho (data-model.md `Trecho na tela`: título, `verses(ch,v,w,false)`, notas desses versículos sem `id`, "Ler no capítulo" → `#<livro>-<c>.<v>` ou `#<livro>-<c>`); versículo inexistente e falha de livro (com "Tentar de novo") só no trecho; mensagens de erro com sugestão (`.sug`) e "Buscar “<texto>” no texto"; tudo protegido pelo `ticket`
-- [ ] T007 [US1] Em `js/biblia.js`, no roteador: tratar `ver-…` antes dos casos `<livro>-<cap>`; em `tituloTela`, o título da tela (contracts/interface.md "Aba do navegador")
+- [ ] T007 [US1] Em `js/biblia.js`, no roteador: tratar `ver-…` antes dos casos `<livro>-<cap>`; em `tituloTela`, o título da tela (contracts/interface.md "Aba do navegador"), montado com `lerHashDeVer(location.hash)` (o hash cru, research.md R4), não com o hash decodificado
 - [ ] T008 [P] [US1] Em `css/estilo.css`, o bloco `.trechos` (espaço entre trechos, título de cada um, notas e link), legível em 360 px, nos dois temas
-- [ ] T009 [US1] Conferir quickstart.md seção 2 (itens 1 a 7 e 10) em 1280 px; `node scripts/verificar.js`; commit da fase
+- [ ] T009 [US1] Conferir quickstart.md seção 2 (itens 1 a 7 e 10) em 1280 px; medir no navegador o tempo de uma pesquisa de 3 trechos com livros já carregados (SC-005: menos de 1 s) e anotar; `node scripts/verificar.js`; commit da fase
 
 **Checkpoint**: vários trechos na tela própria (o painel ainda existe, mas não é mais aberto pela pesquisa).
 
@@ -64,7 +64,7 @@ quickstart.md.
 - [ ] T010 [US2] Em `js/biblia.js` (`telaVer`), a parte `livro` (contracts/interface.md): número de capítulos, "Abrir catálogo de capítulos" e "Buscar “<nome>” no texto"
 - [ ] T011 [US2] Remover o painel (research.md R6): o `#drawer` de `index.html`; a seção `.drawer` de `css/estilo.css`; `abrirPainel`, `fecharPainel`, `origemPainel`, `fundoDoPainel` e os ouvintes do painel e do Esc em `js/iniciar.js`; a chamada `fecharPainel()` do roteador em `js/biblia.js`
 - [ ] T012 [US2] Botão de sugestão: um ouvinte único de `.sug` na área de conteúdo em `js/iniciar.js` (preenche o campo e chama `search`), e remover o ouvinte próprio de `js/busca.js`; conferir a sugestão na busca (`#busca-jao`) e na tela nova (`Jao 3:16; Rm 8:28`)
-- [ ] T013 [US2] Campo de pesquisa (research.md R7, FR-008a): no roteador de `js/biblia.js`, escrever `textoDaPesquisa(partes)` no campo na tela `#ver-…` e esvaziá-lo nas outras telas (a busca por palavra mantém o seu comportamento)
+- [ ] T013 [US2] Campo de pesquisa (research.md R7, FR-008a): no roteador de `js/biblia.js`, escrever `textoDaPesquisa(partes)` no campo na tela `#ver-…`, o termo buscado na tela `#busca-…` e esvaziá-lo nas outras telas
 - [ ] T014 [US2] Em `scripts/verificar.js`, a regra `acessibilidade` passa a acusar `id="drawer"` no `index.html`
 - [ ] T015 [US2] Conferir quickstart.md seção 2 (itens 8 e 9) e seção 3 (endereço em aba nova, "Voltar", `/ler/joao/3/`, `#ver-xyz`) em 1280 e 360 px; `node scripts/verificar.js` e `node scripts/gerar-paginas.js` (as páginas não devem mudar); commit da fase
 
@@ -86,7 +86,7 @@ quickstart.md.
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 - [ ] T018 [P] Atualizar `CLAUDE.md`: seção 2 (pesquisa com vários trechos, tela própria), 3.2 (`js/referencias.js` como 2º script, renumerando), 3.3 (rota `#ver-…`), 3.6 (regra `referencias`) e 7 (trechos entre capítulos não são aceitos; limite de 20)
-- [ ] T019 Rodar `node scripts/verificar.js`, commit, push e PR. Se o PR #8 (006) já estiver na `main`, abrir o PR para a `main`; senão, para a branch `006-acessibilidade-leitor-tela`, e avisar o responsável
+- [ ] T019 Rodar `node scripts/verificar.js`, commit, push e PR. Se o PR #8 (006) já estiver na `main`, abrir o PR para a `main`; senão, para a branch `006-acessibilidade-leitor-tela`, e avisar o responsável. No PR, avisar que os itens do painel de pesquisa no roteiro com leitor de tela da 006 deixam de valer
 - [ ] T020 Conferir a prévia da Vercel pelo quickstart.md seção 5 (CSP real, console limpo) e marcar no PR
 - [ ] T021 Depois da aprovação do responsável: merge, conferir a produção e apagar a branch
 

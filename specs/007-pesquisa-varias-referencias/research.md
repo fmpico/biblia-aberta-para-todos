@@ -15,16 +15,16 @@
 ## R2. Gramática da pesquisa
 
 - **Decision**:
-  1. Dividir o texto em partes por `;` e pela palavra `e` entre espaços (`/\s*;\s*|\s+e\s+/i`); partes
-     vazias são descartadas.
+  1. Dividir o texto em partes por `;` e pela palavra `e` entre espaços (`/\s*;\s*|\s+e\s+/i`); depois,
+     retirar um "e " solto no começo de cada parte (`Jo 3:16; e Rm 8:28`); partes vazias são descartadas.
   2. Cada parte é lida com a expressão de hoje, ampliada: `livro? cap? ([:.,] v (- w)?)?`, ou só
      `n(-m)?` sem livro.
   3. **Com livro**: igual a hoje (`Jo 3`, `Jo 3:16`, `Jo 3,16-18`, só `Atos`). Em livro de um só
      capítulo, `Jd 3` e `Fm 4-6` são versículos; `Jd 1:3` continua valendo.
   4. **Sem livro, com `c:v`**: livro da parte anterior, capítulo `c`, versículos `v(-w)`.
   5. **Sem livro, só `n(-m)`**: se a parte anterior tinha versículo, são versículos do mesmo capítulo
-     (`Jo 3:16; 18` → 3:18); se era capítulo inteiro, são capítulos (`Sl 23; 91`); em livro de um só
-     capítulo, são versículos.
+     (`Jo 3:16; 18` → 3:18); se era capítulo inteiro ou um livro sozinho, são capítulos (`Sl 23; 91`,
+     `Salmos; 23`); em livro de um só capítulo, são versículos.
   6. **Sem livro e sem parte anterior válida** (`3:16; Rm 8:28`): erro "Comece pelo nome do livro, como
      Jo 3:16."
   7. **Texto que não é referência** (livro não encontrado): erro com a parte original, sugestão
@@ -93,8 +93,8 @@
 ## R7. Campo de pesquisa
 
 - **Decision**: o roteador escreve no campo `textoDaPesquisa(partes)` (por exemplo
-  "João 2:6-10; Marcos 5:2-8") na tela `#ver-…` e o esvazia nas outras telas, exceto `#busca-…`, que
-  mantém o comportamento atual.
+  "João 2:6-10; Marcos 5:2-8") na tela `#ver-…`, o termo buscado na tela `#busca-…` (de `lerHashDaBusca`)
+  e o esvazia nas outras telas. Hoje o campo nunca é esvaziado; passa a refletir a tela aberta.
 - **Rationale**: FR-008a; vale também para o endereço aberto de fora. A forma normalizada é a mesma do
   título, o que ajuda a conferir o que foi entendido.
 

@@ -127,7 +127,8 @@ ao outro.
 - **Parte que não é referência no meio de referências** (`Jo 3:16; amor`): no lugar dela, a mensagem de
   livro não encontrado, com o botão "Buscar “amor” no texto".
 - **Muitos trechos**: até 20 trechos por pesquisa; além disso, aparecem os 20 primeiros e o aviso
-  "Mostrei os 20 primeiros trechos. Pesquise os outros em seguida."
+  "Mostrei os 20 primeiros trechos. Pesquise os outros em seguida." O endereço guarda só os 20 primeiros;
+  por isso, o aviso aparece logo depois da pesquisa, e não ao abrir o endereço compartilhado.
 - **Capítulos inteiros longos** (`Sl 119; Sl 119`): aparecem inteiros; a tela pode ficar longa.
 - **Livro com um só capítulo** (`Judas 3`, `Fm 4-6`): o número é lido como versículo (Judas 1:3,
   Filemom 1:4-6), como se costuma citar esses livros. Hoje a pesquisa acusa "só 1 capítulo"; isso muda.
@@ -162,7 +163,8 @@ ao outro.
 - **FR-008**: O resultado da pesquisa por referência MUST abrir numa tela própria, na área de leitura, no
   lugar da tela anterior.
 - **FR-008a**: Na tela de resultado, o campo de pesquisa MUST mostrar a pesquisa da tela, também quando ela é
-  aberta por um endereço compartilhado; nas outras telas, o campo MUST ficar vazio.
+  aberta por um endereço compartilhado; na busca por palavra, MUST mostrar o termo buscado (também por
+  endereço compartilhado); nas outras telas, o campo MUST ficar vazio.
 - **FR-009**: O painel lateral de pesquisa MUST deixar de existir; nenhum resultado abre à direita da tela.
 - **FR-010**: A tela de resultado MUST ter um endereço próprio que, aberto em outra aba ou aparelho, mostra
   os mesmos trechos; o "Voltar" do navegador MUST levar à tela anterior.
@@ -185,7 +187,7 @@ ao outro.
 ### Key Entities
 
 - **Pesquisa**: o texto digitado; dividido em partes pelos separadores.
-- **Trecho pedido**: livro, capítulo e, opcionalmente, versículo inicial e final; ou um erro com a parte
+- **Trecho pedido** (no modelo de dados: Parte): livro, capítulo e, opcionalmente, versículo inicial e final; ou um erro com a parte
   original e uma sugestão de livro; ou só um livro.
 - **Endereço do resultado**: forma compartilhável da lista de trechos pedidos, que reconstrói a mesma tela.
 
